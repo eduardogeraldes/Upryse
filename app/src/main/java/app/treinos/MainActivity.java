@@ -23,29 +23,32 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import java.io.File;
+import java.io.IOException;
 import java.security.GeneralSecurityException;
 import java.time.LocalDate;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import org.json.JSONObject;
 
-/** O ecrã é uma página incluída na app; a parte Android trata das chaves, da internet e dos ficheiros. */
+/** The screen is a page included in the app; the Android side handles the keys, the internet and the files. */
 public final class MainActivity extends Activity {
     private static final ExecutorService FILA = Executors.newSingleThreadExecutor(), CURVAS = Executors.newSingleThreadExecutor(), EXTRAS = Executors.newSingleThreadExecutor();
-    private static final int ENTRAR = 2;
+    private static final int ENTRAR = 2, GUARDAR = 3, REPOR = 4;
+    private static final int PEDIR_AVISO = 1, PEDIR_DESCANSO = 2;
     private static long ultimaQueda;
-    private static int tarefa = -1; // onde a app já está aberta
+    private static int tarefa = -1; // where the app is already open
     private WebView web;
     private boolean pronta;
+    private String porDizer; // what the page was not ready to hear yet
     private volatile boolean ocupada;
 
     @Override
-    @SuppressLint("SetJavaScriptEnabled") // só carrega a página incluída na app, sem acesso à internet
+    @SuppressLint("SetJavaScriptEnabled") // loads only the page included in the app, with no internet access
     protected void onCreate(Bundle estado) {
         super.onCreate(estado);
         if (!isTaskRoot() && getTaskId() == tarefa) {
-            // O Android abriu-a outra vez por cima dela própria, o que acontece ao voltar pelo ícone se a primeira vez foi pelo instalador.
-            finish(); // fica o que lá estava, por exemplo a página de entrada na conta a meio
+            // Android opened it again on top of itself, which happens when coming back through the icon if the first time was from the installer.
+            finish(); // whatever was there stays, for example the sign-in page halfway through
             return;
         }
         tarefa = getTaskId();
@@ -64,10 +67,10 @@ public final class MainActivity extends Activity {
         web.setWebViewClient(new WebViewClient() {
             @Override
             public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
-                return true; // a página nunca sai de onde está
+                return true; // the page never leaves where it is
             }
 
-            /** O Android fecha às vezes o motor da página, por exemplo por falta de memória. Sem isto a app caía. */
+            /** Android sometimes shuts down the page's engine, for example when memory runs out. Without this the app would crash. */
             @Override
             public boolean onRenderProcessGone(WebView v, RenderProcessGoneDetail d) {
                 boolean repetido = System.currentTimeMillis() - ultimaQueda < 30_000;
@@ -89,7 +92,7 @@ public final class MainActivity extends Activity {
         web.loadUrl("file:///android_asset/app.html");
     }
 
-    /** A página usa coisas que só há a partir do motor 97, de 2022. Num mais antigo, ficava em branco sem se perceber porquê. */
+    /** The page uses things that exist only from engine 97 on, from 2022. On an older one it would stay blank without saying why. */
     static boolean motorAntigo(String versao) {
         return versao != null && versao.matches("\\d{1,3}\\..*") && Integer.parseInt(versao.substring(0, versao.indexOf('.'))) < 97;
     }
@@ -108,7 +111,8 @@ public final class MainActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
-        Trabalho.confirmar(this); // pode vir das definições do Android, onde ligou as notificações
+        Trabalho.confirmar(this); // may be coming from the Android settings, where notifications were turned on
+        Descanso.vista(this);
         if (pronta) atualizarSeAntigo();
     }
 
@@ -135,7 +139,7 @@ public final class MainActivity extends Activity {
     }
 
     private void atualizarSeAntigo() {
-        js("redesenhar()"); // o trabalho em segundo plano ou as definições do Android podem ter mudado alguma coisa
+        js("redesenhar()"); // background work or the Android settings may have changed something
         if (ocupada) return;
         long quando = Dados.objeto(new File(getFilesDir(), Dados.ESTADO)).optLong("quando");
         if (Dados.temChaves(this) && Math.abs(System.currentTimeMillis() - quando) > 20 * 60_000) atualizar();
@@ -152,11 +156,16 @@ public final class MainActivity extends Activity {
         });
     }
 
-    /** Acabou de entrar na conta: vai já buscar os gráficos que faltavam. */
     @Override
     protected void onActivityResult(int pedido, int resposta, Intent dados) {
         super.onActivityResult(pedido, resposta, dados);
-        if (pedido != ENTRAR || resposta != RESULT_OK) return;
+        if (resposta != RESULT_OK) return;
+        if (pedido == ENTRAR) entrou();
+        else if (dados != null && dados.getData() != null) copiar(pedido == GUARDAR, dados.getData());
+    }
+
+    /** Just signed in to the account: fetches the missing charts right away. */
+    private void entrou() {
         ocupada = true;
         js("redesenhar();progresso('A ler o stress e as fases do sono…')");
         FILA.execute(() -> {
@@ -166,31 +175,74 @@ public final class MainActivity extends Activity {
         });
     }
 
+    /** Opens Android's files so the person can choose where the workout backup goes, or where it comes from. */
+    @SuppressWarnings("deprecation")
+    private void escolherFicheiro(boolean guardar) {
+        Intent i = new Intent(guardar ? Intent.ACTION_CREATE_DOCUMENT : Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
+                .setType(guardar ? "application/json" : "*/*"); // when opening, some apps give the same file another type
+        if (guardar) i.putExtra(Intent.EXTRA_TITLE, "treinos-" + LocalDate.now() + ".json");
+        try {
+            startActivityForResult(i, guardar ? GUARDAR : REPOR);
+        } catch (ActivityNotFoundException erro) {
+            dizer("copiaFeita('Este telemóvel não tem onde escolher ficheiros.')");
+        }
+    }
+
+    private void copiar(boolean guardar, Uri onde) {
+        new Thread(() -> {
+            String frase = guardar ? Meus.guardarEm(getApplicationContext(), onde) : Meus.reporDe(getApplicationContext(), onde);
+            if (!guardar) juntarMeus();
+            dizer("copiaFeita(" + JSONObject.quote(frase) + ")");
+        }, "copia").start();
+    }
+
+    /** A workout from the app that changed may already have its heart rate on the phone. */
+    private void juntarMeus() {
+        FILA.execute(() -> {
+            try {
+                if (Meus.juntar(getFilesDir())) js("redesenhar()");
+            } catch (IOException | RuntimeException erro) {
+                Registo.erro("treinos da app por juntar", erro);
+            }
+        });
+    }
+
+    /** While the file is being chosen, Android may have closed the app: the page hears about it when it is back. */
+    private void dizer(String codigo) {
+        runOnUiThread(() -> {
+            if (pronta) js(codigo);
+            else porDizer = codigo;
+        });
+    }
+
     @Override
     public void onRequestPermissionsResult(int pedido, String[] nomes, int[] respostas) {
         super.onRequestPermissionsResult(pedido, nomes, respostas);
-        if (respostas.length == 0) return; // já havia uma pergunta aberta: a resposta que conta é a dela
+        if (respostas.length == 0) return; // there was already a question open: the answer that counts is the one to that
         Trabalho.confirmar(this);
-        js("redesenhar()"); // se não deixou, a página explica e tem um botão para as definições
+        js("redesenhar()"); // if it was not allowed, the page explains and has a button to the settings
     }
 
-    /** O Android só pergunta uma ou duas vezes. Depois responde logo que não, sem mostrar nada, e só se liga nas definições. */
+    /** Android asks only once or twice. After that it says no straight away, showing nothing, and it can be turned on only in the settings. Returns false if there was already permission. */
+    private boolean pedirNotificacoes(int pedido) {
+        if (Build.VERSION.SDK_INT < 33 || checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED) return false;
+        requestPermissions(new String[] {Manifest.permission.POST_NOTIFICATIONS}, pedido);
+        return true;
+    }
+
     private void pedirAviso() {
         Trabalho.criarCanal(this);
-        if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
-            requestPermissions(new String[] {Manifest.permission.POST_NOTIFICATIONS}, 1);
-            return;
-        }
+        if (pedirNotificacoes(PEDIR_AVISO)) return;
         Trabalho.confirmar(this);
         js("redesenhar()");
     }
 
-    /** Ao colar, vêm às vezes espaços e caracteres invisíveis que uma chave nunca tem. */
+    /** Pasting sometimes brings spaces and invisible characters that a key never has. */
     static String limpa(String chave) {
         return chave.replaceAll("[^\\x21-\\x7e]", "");
     }
 
-    /** O que a página pode pedir à app. Corre fora do fio principal. */
+    /** What the page can ask the app for. Runs outside the main thread. */
     final class Ponte {
         @JavascriptInterface
         public String dados() {
@@ -202,7 +254,7 @@ public final class MainActivity extends Activity {
             return Dados.curvas(getApplicationContext(), LocalDate.parse(dia));
         }
 
-        /** Atualiza as curvas de um dia, se fizer falta, e avisa a página quando acabar. */
+        /** Updates a day's curves, if needed, and tells the page when it is done. */
         @JavascriptInterface
         public void pedirCurvas(String dia) {
             LocalDate d = LocalDate.parse(dia);
@@ -217,7 +269,7 @@ public final class MainActivity extends Activity {
             return Conta.extras(getApplicationContext(), LocalDate.parse(dia));
         }
 
-        /** O mesmo para o que só vem com a conta Garmin. */
+        /** The same for what comes only with the Garmin account. */
         @JavascriptInterface
         public void pedirExtras(String dia) {
             LocalDate d = LocalDate.parse(dia);
@@ -244,6 +296,8 @@ public final class MainActivity extends Activity {
                 if (Dados.temChaves(MainActivity.this)) Trabalho.agendar(getApplicationContext());
                 pronta = true;
                 atualizarSeAntigo();
+                if (porDizer != null) js(porDizer);
+                porDizer = null;
             });
         }
 
@@ -270,7 +324,7 @@ public final class MainActivity extends Activity {
         @JavascriptInterface
         public void abrirPagina(String qual) {
             Uri url = Uri.parse("garmin".equals(qual) ? "https://connect.garmin.com/app/settings/personalApiToken" : "https://my.lyfta.app/community/api");
-            // Abre no browser e não na app do Garmin ou do Lyfta, que não têm esta página.
+            // Opens in the browser and not in the Garmin or Lyfta app, which do not have this page.
             Intent browser = Intent.makeMainSelectorActivity(Intent.ACTION_MAIN, Intent.CATEGORY_APP_BROWSER).setData(url).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             try {
                 startActivity(browser);
@@ -288,6 +342,52 @@ public final class MainActivity extends Activity {
             Dados.opcoes(MainActivity.this).edit().putBoolean("aviso", ligar).putBoolean("por_confirmar", ligar).commit();
             if (ligar) runOnUiThread(MainActivity.this::pedirAviso);
             else js("redesenhar()");
+        }
+
+        /** Workout logging in the app. The permission is for the notice at the end of the rest; without it, logging works all the same. */
+        @JavascriptInterface
+        public void registo(boolean ligar) {
+            Dados.opcoes(MainActivity.this).edit().putBoolean("registo", ligar).commit();
+            if (ligar) {
+                Descanso.criarCanais(getApplicationContext());
+                runOnUiThread(() -> pedirNotificacoes(PEDIR_DESCANSO));
+            } else Descanso.cancelar(getApplicationContext());
+            js("redesenhar()");
+        }
+
+        /** Called at every tap: what has been entered so far is not lost if the app closes. */
+        @JavascriptInterface
+        public void guardarAtual(String json) {
+            Meus.guardarAtual(getFilesDir(), json);
+        }
+
+        /** Returns empty text if it was saved, or what is wrong. */
+        @JavascriptInterface
+        public String guardarTreino(String json) {
+            String erro = Meus.guardar(getFilesDir(), json);
+            if (erro.isEmpty()) juntarMeus();
+            return erro;
+        }
+
+        @JavascriptInterface
+        public void apagarTreino(String id) {
+            Meus.apagar(getFilesDir(), id);
+        }
+
+        @JavascriptInterface
+        public void descanso(int segundos, String titulo, String texto) {
+            Descanso.comecar(getApplicationContext(), segundos, titulo, texto);
+        }
+
+        @JavascriptInterface
+        public void guardarCopia() {
+            if (Meus.ler(getFilesDir()).isEmpty()) dizer("copiaFeita('Ainda não há treinos para guardar.')");
+            else runOnUiThread(() -> escolherFicheiro(true));
+        }
+
+        @JavascriptInterface
+        public void reporCopia() {
+            runOnUiThread(() -> escolherFicheiro(false));
         }
 
         @JavascriptInterface

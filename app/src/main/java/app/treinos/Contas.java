@@ -9,11 +9,11 @@ import java.util.TreeMap;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-/** As contas feitas sobre os dados do Garmin: carga, forma, fadiga e comparação com o normal. */
+/** The calculations on the Garmin data: load, fitness, fatigue and comparison with your normal. */
 final class Contas {
     private Contas() {}
 
-    /** Carga de Edwards: minutos em cada zona a multiplicar pelo número da zona (1 a 5). */
+    /** Edwards load: minutes in each zone multiplied by the zone's number (1 to 5). */
     static Double esforco(JSONObject a, JSONArray limites) {
         JSONArray zonas = a.optJSONArray("zonas_s");
         if (zonas != null) {
@@ -28,7 +28,7 @@ final class Contas {
         return J.arredondar(a.optDouble("duracao_s") / 60 * zona, 0);
     }
 
-    /** Forma física (média de 42 dias) e fadiga (7 dias), em médias exponenciais. */
+    /** Fitness (42-day average) and fatigue (7-day average), as exponential averages. */
     static JSONArray carga(List<JSONObject> atividades, JSONArray limites, LocalDate hoje) {
         TreeMap<String, Double> porDia = new TreeMap<>();
         for (JSONObject a : atividades) {
@@ -48,7 +48,7 @@ final class Contas {
         return saida;
     }
 
-    /** O valor de hoje ou, se ainda não houver, o de ontem. */
+    /** Today's value or, if there is none yet, yesterday's. */
     static Double ultimo(JSONObject dias, LocalDate hoje, String campo) {
         for (int n = 0; n < 2; n++) {
             Double v = J.num(dias.optJSONObject(hoje.minusDays(n).toString()), 4, campo);
@@ -67,7 +67,7 @@ final class Contas {
                 n++;
             }
         }
-        return n >= 7 ? soma / n : null; // menos de uma semana ainda não é um "normal"
+        return n >= 7 ? soma / n : null; // less than a week is not a "normal" yet
     }
 
     static String horas(double h) {
@@ -79,7 +79,7 @@ final class Contas {
         return (long) J.arredondar(v, 0);
     }
 
-    /** Compara a última noite com o teu normal. Só usa dados de hoje ou de ontem. */
+    /** Compares last night with your normal. Uses only data from today or yesterday. */
     static JSONArray sinais(JSONObject dias, LocalDate hoje) {
         JSONArray saida = new JSONArray();
         Double hrv = ultimo(dias, hoje, "hrv"), minimo = ultimo(dias, hoje, "hrv_min"), media = normal(dias, hoje, "hrv");
@@ -110,7 +110,7 @@ final class Contas {
         return v;
     }
 
-    /** Média e desvio padrão de v[de..ate[, ou null se houver menos de "minimo" valores. */
+    /** Mean and standard deviation of v[de..ate[, or null if there are fewer than "minimo" values. */
     private static double[] base(double[] v, int de, int ate, int minimo) {
         double soma = 0, quadrados = 0;
         int n = 0;
@@ -129,9 +129,9 @@ final class Contas {
     }
 
     /**
-     * Prontidão para treinar, de 0 a 100, para cada dia. Uma noite igual às tuas dá cerca de 70.
-     * Sono 30 %, HRV 25 %, carga recente 20 %, FC em repouso 15 % e as três noites anteriores 10 %; o que faltar reparte-se pelo resto.
-     * HRV e FC comparam-se com os teus 60 dias anteriores; a carga é a dos dias anteriores, para a nota não mudar durante o treino.
+     * Readiness to train, from 0 to 100, for each day. A night like your usual ones gives about 70.
+     * Sleep 30%, HRV 25%, recent load 20%, resting HR 15% and the previous three nights 10%; whatever is missing is shared among the rest.
+     * HRV and HR are compared with your previous 60 days; the load is from the days before, so the score does not change during a workout.
      */
     static JSONArray prontidao(JSONObject dias, JSONArray carga, LocalDate hoje) {
         JSONArray saida = new JSONArray();
@@ -157,9 +157,9 @@ final class Contas {
             if (b != null && !Double.isNaN(fc[i])) J.por(partes, "fc", nota(65 - 25 * (fc[i] - b[0]) / Math.max(b[1], 1)));
             b = base(sono, i - 3, i, 2);
             if (b != null) J.por(partes, "historico", nota(b[0]));
-            int k = inicioCarga == null ? 0 : (int) ChronoUnit.DAYS.between(inicioCarga, dia); // dias de carga até ontem
+            int k = inicioCarga == null ? 0 : (int) ChronoUnit.DAYS.between(inicioCarga, dia); // days of load up to yesterday
             if (k >= 14) {
-                // As médias começam em zero; a divisão corrige isso enquanto há poucas semanas de dados.
+                // The averages start at zero; the division corrects that while there are only a few weeks of data.
                 JSONObject c = carga.optJSONObject(k - 1);
                 double fisica = c.optDouble("fisica") / (1 - Math.exp(-k / 42.0)), fadiga = c.optDouble("fadiga") / (1 - Math.exp(-k / 7.0));
                 if (fisica >= 3) {
@@ -189,7 +189,7 @@ final class Contas {
         return nota >= 85 ? "Em grande forma" : nota >= 65 ? "Pronto para treinar" : nota >= 40 ? "Vai com calma" : "Dia de recuperar";
     }
 
-    /** "Prontidão 78: pronto para treinar", ou null enquanto não houver nota de hoje. */
+    /** "Readiness 78: ready to train", or null while there is no score for today. */
     static String frase(JSONObject dados, LocalDate hoje) {
         JSONArray p = resumo(dados, hoje).optJSONArray("prontidao");
         JSONObject u = p == null || p.length() == 0 ? null : p.optJSONObject(p.length() - 1);
@@ -198,7 +198,7 @@ final class Contas {
         return "Prontidão " + inteiro(u.optDouble("nota")) + ": " + nivel.substring(0, 1).toLowerCase(java.util.Locale.ROOT) + nivel.substring(1);
     }
 
-    /** O que o ecrã mostra do Garmin. */
+    /** What the screen shows from Garmin. */
     static JSONObject resumo(JSONObject dados, LocalDate hoje) {
         JSONObject dias = dados.optJSONObject("dias"), guardadas = dados.optJSONObject("atividades");
         JSONArray limites = dados.optJSONArray("limites");

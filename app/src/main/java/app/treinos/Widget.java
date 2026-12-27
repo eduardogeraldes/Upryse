@@ -11,7 +11,7 @@ import java.util.ArrayList;
 import java.util.List;
 import org.json.JSONObject;
 
-/** Sono, HRV, frequência em repouso e Body Battery no ecrã principal. */
+/** Sleep, HRV, resting heart rate and Body Battery on the home screen. */
 public final class Widget extends AppWidgetProvider {
     @Override
     public void onUpdate(Context c, AppWidgetManager m, int[] ids) {

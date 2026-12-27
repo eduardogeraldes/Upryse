@@ -73,6 +73,38 @@ pre{margin:0;font:12px/1.55 ui-monospace,monospace;white-space:pre-wrap;overflow
 .ir{color:var(--texto2);font-weight:400;margin-left:4px}.musc{padding:7px 0;min-height:48px}.musc .legal{margin:0!important}.exercicio>button{display:flex;align-items:center;gap:4px;min-height:44px;width:100%;font-size:15.5px;font-weight:700}.exercicio{margin-top:8px}.exercicio .seta{font-weight:400}.exercicio+.nota{margin-top:-6px}.legal.toca{align-items:center;min-height:44px}.legal.toca span:first-child{flex:1;min-width:0}.linha.larga .meio b,.linha.larga .meio span{white-space:normal}.linha svg.mini{width:58px;height:30px;flex:none}.mini+.dir{min-width:78px}
 .lado{display:flex;align-items:center;gap:14px}.lado .corpo{flex:none;gap:6px;margin:0}.lado .corpo svg{width:62px;max-width:none}.lado>div:last-child{flex:1;min-width:0}.lado .simples{display:flex;width:100%;justify-content:space-between;align-items:center;color:var(--texto);font-weight:600;border-top:1px solid var(--grelha);min-height:48px;gap:8px}.lado .simples:first-child{border-top:0}.lado .simples small{color:var(--texto2);font-weight:400;font-size:13px}.lado p{margin:2px 0 8px}.lado b.grande{font-size:26px;line-height:1.2;display:block}.corpo [data-m]{cursor:pointer}.subt{font-size:14px;font-weight:600;margin:14px 0 0}.mes .cheio.toca{cursor:pointer}
 @media (max-width:380px){.lado{gap:8px}.lado .corpo{gap:4px}.lado .corpo svg{width:52px}.lado .simples{gap:4px}}
+.pl-ex{display:flex;gap:12px;align-items:center;width:100%;padding:13px 0;border-top:1px solid var(--grelha);text-align:left}.pl-ex>div{flex:1;min-width:0}.pl-ex b,.pl-ex strong,.pl-ex div>span{display:block}.pl-ex b{font-size:14.5px;font-weight:600}.pl-ex strong{font-size:21px;line-height:1.25;font-weight:700;margin:1px 0 2px}.pl-ex div>span{font-size:13.5px;line-height:1.35;color:var(--texto2)}.pl-ex strong span,.pl-vez>strong span{display:inline-block}.pl-ex em{font-style:normal;font-weight:600;color:var(--texto)}.pl-ex div>.pl-antes{display:flex;flex-wrap:wrap;column-gap:9px}.pl-ex:active{opacity:.55}
+.pl-vez>strong{display:block;font-size:27px;line-height:1.2;font-weight:700}.pl-vez>p{margin:6px 0 0;font-size:15.5px}.pl-vez>.nota{font-size:14px}.pl-vez .topo .nota{font-size:15px;font-weight:600;color:var(--texto)}
+@media (max-width:340px){.pl-ex{gap:8px}}
+.pl-selos{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.pl-selos span{font-size:13px;font-weight:600;padding:4px 10px;border-radius:12px;background:var(--faixa);background:color-mix(in srgb,var(--k) 18%,transparent)}
+.pl-tags{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}.pl-tags button{min-height:44px;padding:4px 12px;border-radius:14px;background:var(--faixa);background:color-mix(in srgb,var(--normal) 14%,transparent);line-height:1.2}.pl-tags b,.pl-tags small{display:block}.pl-tags b{font-size:14.5px;font-weight:600}.pl-tags small{font-size:12.5px;color:var(--texto2)}.pl-tags button:active{opacity:.55}.pl-centro{justify-content:center}
+.pl-curta{flex-wrap:wrap;gap:0 10px;padding:6px 0;border-top:1px solid var(--grelha)}.pl-curta b{margin-left:auto;text-align:right}
+.pl-var{display:block;width:100%;padding:8px 0;min-height:48px}.pl-var>span{display:flex;justify-content:space-between;gap:10px;font-size:14.5px;margin-bottom:5px}.pl-var>span span:first-child{min-width:0}.pl-var b{white-space:nowrap;font-weight:600}.pl-var .eixo{display:block;position:relative;height:12px;border-radius:4px;background:var(--faixa)}.pl-var .eixo::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;margin-left:-1px;background:var(--texto2)}.pl-var .eixo i{position:absolute;top:0;bottom:0;border-radius:4px;background:var(--k)}.pl-var:active{opacity:.55}
+.pl-falta{margin-top:10px}
+.pl-ex strong small,.pl-vez>strong small{font-size:14px;font-weight:400;color:var(--texto2);white-space:nowrap;margin-left:5px}
+.rg-grande{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:62px;border-radius:18px;font-size:18px;font-weight:650;text-align:center;touch-action:manipulation}.rg-topo{margin:0 0 12px}.rg-acabar{background:var(--faixa);margin-top:12px}.rg-centro{display:flex;justify-content:center;width:100%;margin-top:4px}.rg-opcao{min-height:68px}.rg-opcao>div{flex:1;min-width:0}.nota+.rg-opcao{border-top:0}
+.rg-campo{font:inherit;color:inherit;background:var(--cartao);border:1px solid var(--grelha);border-radius:14px;height:54px;padding:0 14px;width:100%;min-width:0}section .rg-campo{background:var(--fundo)}.rg-campo::placeholder{color:var(--texto2);opacity:1}
+.rg-avanco{display:flex;gap:4px;margin:2px 0 14px}.rg-avanco i{flex:1 1 0;height:8px;border-radius:4px;background:var(--faixa);overflow:hidden}.rg-avanco u{display:block;height:100%;border-radius:4px;background:var(--c2)}
+.rg-fechado{display:flex;align-items:center;gap:12px;width:100%;min-height:68px;padding:12px 16px;margin-bottom:10px;border-radius:20px;background:var(--cartao)}.rg-fechado>div{flex:1;min-width:0}.rg-fechado b{display:block;font-size:16px;font-weight:600;line-height:1.3;overflow-wrap:anywhere}.rg-fechado>.icone{flex:none;color:var(--texto2)}.rg-fechado:active{opacity:.6}
+.rg-pontos{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}.rg-pontos i{width:20px;height:20px;border-radius:10px;border:2px solid var(--grelha);display:grid;place-items:center}.rg-pontos .feita{border:0;background:var(--c2);color:#fff}.rg-pontos .icone{width:14px;height:14px;stroke-width:3}
+.rg-aberto{padding:16px 16px 18px}.rg-aberto h2{font-size:20px;overflow-wrap:anywhere}.rg-ultima{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:44px;color:var(--texto2);font-size:14.5px}.rg-ultima:active{opacity:.55}
+.rg-alvo{display:flex;gap:10px;padding:11px 12px;margin:2px 0 10px;border-radius:14px;background:var(--faixa);background:color-mix(in srgb,var(--c2) 13%,var(--cartao))}.rg-alvo>.icone{flex:none;color:var(--c2)}.rg-alvo p{display:flex;flex-wrap:wrap;align-items:center;gap:3px 8px;margin:0 0 3px}.rg-alvo b{font-size:16.5px}.rg-alvo small{padding:1px 9px;border-radius:10px;background:var(--cartao);font-size:13px;font-weight:600;white-space:nowrap}.rg-alvo span{display:block;font-size:14px;line-height:1.35;color:var(--texto2)}
+.rg-series{display:grid;grid-template-columns:repeat(auto-fill,minmax(49px,1fr));gap:4px;margin:0 -6px}.rg-series.largas{grid-template-columns:repeat(auto-fill,minmax(66px,1fr))}.rg-series button{min-height:66px;padding:6px 0 4px;border-radius:14px;text-align:center;font-size:12px;line-height:16px;color:var(--texto2);white-space:nowrap;touch-action:manipulation}.rg-series span{display:block;height:16px}
+.rg-series i{display:grid;place-items:center;width:36px;height:36px;margin:0 auto 4px;border-radius:18px;border:2px solid var(--grelha);font-style:normal;font-size:16px;font-weight:600}.rg-series .feita i{border:0;background:var(--c2);color:#fff}.rg-series .nova i{border-style:dashed}.rg-series .icone{width:20px;height:20px}.rg-series [aria-pressed=true]{background:var(--faixa);color:var(--texto);font-weight:650}.rg-series [aria-pressed=true]:not(.feita) i{border-color:var(--c2);color:var(--texto);background:var(--cartao)}
+.rg-qual{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;margin-top:4px}.rg-qual .simples{font-size:15px}
+.rg-numero{display:grid;grid-template-columns:68px 1fr 68px;align-items:center;gap:6px;margin-bottom:10px}.rg-numero button{height:64px;border-radius:18px;background:var(--faixa);display:grid;place-items:center;touch-action:manipulation;-webkit-user-select:none;user-select:none}.rg-numero button:active{background:var(--grelha)}.rg-numero button:disabled{opacity:.35}.rg-numero button .icone{width:28px;height:28px;stroke-width:2.6}
+.rg-numero label{margin:0;text-align:center;line-height:1.2}.rg-numero label span{display:block;margin-top:3px}.rg-numero input{display:block;width:100%;max-width:130px;margin:0 auto;height:46px;padding:0;border:0;border-bottom:2px solid var(--grelha);border-radius:0;background:none;color:var(--texto);font:inherit;font-size:36px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums}.rg-numero input:focus{outline:0;border-color:var(--c1)}
+.rg-ainda p{display:flex;align-items:center;justify-content:space-between;min-height:30px;margin:0 0 6px}.rg-ainda b{font-weight:600}.rg-aberto .rg-ainda{margin:14px 0 4px}.rg-chips{display:flex;gap:8px}.rg-chips button{flex:1;height:52px;border-radius:14px;border:1px solid var(--grelha);background:var(--fundo);text-align:center;font-size:18px;font-weight:600;touch-action:manipulation}.rg-chips [aria-pressed=true]{background:var(--texto);color:var(--cartao);border-color:var(--texto)}
+.rg-fundos{display:flex;gap:10px;margin-top:2px}.rg-fundos button{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:8px;height:54px;border-radius:16px;background:var(--cartao);font-weight:600}.rg-fundos .icone{width:20px;height:20px;flex:none}.rg-fundos button:active,.rg-acabar:active{opacity:.6}
+.rg-ordem{display:flex;align-items:center;border-top:1px solid var(--grelha);min-height:60px;padding:4px 0}h2+.rg-ordem{border-top:0}.rg-ordem b{flex:1;min-width:0;font-weight:600;font-size:15.5px;line-height:1.3;overflow-wrap:anywhere}.rg-ordem button{flex:none;min-width:46px;height:52px;display:grid;place-items:center;font-size:14.5px;font-weight:600}.rg-ordem button:disabled{opacity:.25}
+.rg-procura{position:sticky;top:66px;z-index:3;margin:0 -16px;padding:0 16px 10px;background:var(--fundo)}.rg-lista b{overflow-wrap:anywhere}.linha>.icone{flex:none;color:var(--texto2)}
+.rg-tipo{display:flex;align-items:center;gap:14px;width:100%;min-height:76px;padding:14px 16px;margin-bottom:10px;border-radius:20px;background:var(--cartao)}.rg-tipo:active{opacity:.6}.rg-tipo>div:not(.corpo){flex:1;min-width:0}.rg-tipo b,.rg-tipo span:not(.seta),.rg-tipo small,.rg-tipo em{display:block}.rg-tipo b{font-size:17px;line-height:1.25;overflow-wrap:anywhere}.rg-tipo span:not(.seta){font-size:14px;color:var(--texto2)}.rg-tipo small{font-size:13px;line-height:1.35;color:var(--texto2);margin-top:3px}.rg-tipo em{font-style:normal;font-size:13px;font-weight:600;margin-bottom:2px}.rg-tipo .corpo{flex:none;gap:4px;margin:0;pointer-events:none}.rg-tipo .corpo svg{width:38px}
+.rg-contra{padding:9px 0;border-top:1px solid var(--grelha)}h2+.rg-contra{border-top:0}.rg-contra span{min-width:0;overflow-wrap:anywhere}.rg-contra b{white-space:nowrap}.rg-meu .simples{display:flex;width:100%}.rg-meu .simples+.simples{border-top:1px solid var(--grelha)}.rg-copia{display:flex;flex-wrap:wrap;gap:0 28px}.rg-frase{margin:4px 0 0;font-size:15px;font-weight:600}td small{display:block;font-size:13px;color:var(--texto2)}
+#rg-rodape{position:fixed;left:0;right:0;z-index:5;background:var(--cartao);border-top:1px solid var(--grelha)}.rg-fundo main{padding-bottom:calc(var(--rg) + 96px)}.rg-teclado #rg-rodape{display:none}
+.rg-faixa{bottom:61px;display:flex;align-items:center;gap:10px;height:56px;padding:0 16px}.rg-faixa>.icone{flex:none;color:var(--c2)}.rg-faixa span:not(.seta){flex:1;min-width:0;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rg-faixa b{font-variant-numeric:tabular-nums}.rg-faixa:active{background:var(--faixa)}
+.rg-descanso{bottom:0;padding:0 16px 14px}.rg-descanso>div:not(.rg-esvazia){max-width:608px;margin-left:auto;margin-right:auto}.rg-esvazia{height:8px;margin:0 -16px 12px;background:var(--faixa)}.rg-esvazia i{display:block;height:100%;background:var(--c1)}.fim .rg-esvazia{background:var(--normal)}.rg-descanso>.rg-ainda{margin-bottom:12px}.rg-descanso>.rg-ainda:first-child{padding-top:12px}
+.rg-conta{display:flex;align-items:center;gap:8px}.rg-conta>div{flex:1;min-width:0}.rg-conta b{display:block;font-size:38px;line-height:1;font-variant-numeric:tabular-nums}.rg-conta span{display:block;font-size:17px;font-weight:650}.fim .rg-conta b{font-size:15px;font-weight:400;line-height:1.3;color:var(--texto2)}.rg-conta button{flex:none;min-width:58px;height:54px;padding:0 12px;border-radius:16px;background:var(--faixa);text-align:center;font-weight:600;font-variant-numeric:tabular-nums;touch-action:manipulation}.rg-conta button:active{background:var(--grelha)}
+@media (max-width:340px){.rg-numero input{font-size:32px}.rg-series button{font-size:11.5px}.rg-numero{grid-template-columns:60px 1fr 60px}.rg-conta b{font-size:32px}.rg-conta button{min-width:52px;padding:0 8px}.rg-tipo{gap:10px;padding:14px 12px}.rg-tipo .corpo svg{width:32px}.rg-chips{gap:6px}}
 </style>
 </head>
 <body>
@@ -120,12 +152,12 @@ const media = v => { const x = v.filter(y => y != null); return x.length ? x.red
 const DIAS = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"];
 const quandoFoi = d => { const n = Math.round((Date.parse(HOJE) - Date.parse(d.slice(0, 10))) / 864e5), h = d.slice(11, 16); return (n === 0 ? "Hoje" : n === 1 ? "Ontem" : n > 1 && n < 7 ? DIAS[new Date(d.slice(0, 10)).getUTCDay()] : d.slice(0, 4) === HOJE.slice(0, 4) ? curto(d) : dma(d.slice(0, 10))) + (h ? ", " + h : ""); };
 
-let DIA, PR, RECORDES, cortes = 0, APP, G, HOJE, porDia, primeiroDia, periodo = 90, quantos = 12;
+const aoCarregar = []; let DIA, PR, RECORDES, cortes = 0, APP, G, HOJE, porDia, primeiroDia, periodo = 90, quantos = 12;
 function carregar() {
-  const antes = HOJE; APP = JSON.parse(Android.dados()); G = APP.garmin; HOJE = G.hoje; BASE.limpar(); EXTRA.limpar(); if (!DIA || DIA === antes || DIA > HOJE) DIA = HOJE; PR = Object.fromEntries((G.prontidao || []).map(x => [x.dia, x])); RECORDES = recordes(); porDia = Object.fromEntries(G.dias.map(d => [d.dia, d])); primeiroDia = G.dias[0]?.dia;
+  const antes = HOJE; APP = JSON.parse(Android.dados()); G = APP.garmin; APP.registo ??= { ligado: false, atual: null, treinos: [] }; if (APP.registo.treinos.length) APP.lyfta = [...APP.lyfta, ...APP.registo.treinos].sort((a, b) => a.data < b.data ? -1 : 1); HOJE = G.hoje; BASE.limpar(); EXTRA.limpar(); if (!DIA || DIA === antes || DIA > HOJE) DIA = HOJE; PR = Object.fromEntries((G.prontidao || []).map(x => [x.dia, x])); RECORDES = recordes(); aoCarregar.forEach(f => f()); porDia = Object.fromEntries(G.dias.map(d => [d.dia, d])); primeiroDia = G.dias[0]?.dia;
 }
 
-// Faz de um pedaço do ecrã um botão, com a seta que diz que abre qualquer coisa.
+// Turns a piece of the screen into a button, with the arrow that says it opens something.
 const toca = (e, f, semSeta) => { e.classList.add("toca"); e.tabIndex = 0; e.setAttribute("role", "button"); e.onclick = f; e.onkeydown = ev => { if (ev.key === "Enter") f(); }; if (!semSeta) el("span", "›", e, "seta").setAttribute("aria-hidden", "true"); return e; };
 const abreM = (qual, dia) => abrir("metrica", qual + "|" + (dia || HOJE));
 function topo(s, titulo, ic, cor, valor, sub) { const t = el("div", null, s, "topo"); chip(ic, cor, t); const m = el("div", null, t); el("h2", titulo, m); if (valor) { const v = el("div", null, t, "valor"); el("b", valor, v); if (sub) el("span", sub, v); } return m; }
@@ -135,17 +167,17 @@ function linha(pai, grupo, nome, sub, dir, sub2, abrir) {
   const b = el("button", null, pai, "linha"); chip(grupo, COR[grupo], b);
   const m = el("div", null, b, "meio"); el("b", nome, m); el("span", sub, m); const d = el("div", null, b, "dir"); el("b", dir, d); if (sub2) el("span", sub2, d); b.onclick = abrir; return b;
 }
-// Barra com nome e valor; se houver "antes", uma barra fina por baixo mostra-o na mesma escala.
+// Bar with a name and a value; if there is an "antes", a thin bar below shows it on the same scale.
 function barra(pai, nome, texto, v, max, cor, antes) { const b = pinta(el("div", null, pai, "barra"), cor), p = el("p", null, b), larg = x => (max ? Math.min(1, x / max) * 100 : 0) + "%"; el("span", nome, p); const t = el("span", null, p); el("b", texto, t); if (antes) el("small", " " + antes.texto, t); el("i", null, el("div", null, b)).style.width = larg(v); if (antes) el("i", null, el("div", null, b)).style.width = larg(antes.v); return b; }
 
-function anel(pai, a, ativo, abrir) { // a: {nome, cor, v, max, texto, sub}
+function anel(pai, a, ativo, abrir) { // a: {name, colour, v, max, text, sub}
   const b = pinta(el("button", null, pai, "anel"), a.cor), s = svg("svg", { viewBox: "0 0 100 100", "aria-hidden": "true" }, b), r = 43, c = 2 * Math.PI * r, base = { cx: 50, cy: 50, r, fill: "none", stroke: a.cor, "stroke-width": 11 };
   svg("circle", { ...base, opacity: .18 }, s); if (a.v > 0) svg("circle", { ...base, class: "arco", "stroke-linecap": "round", "stroke-dasharray": `${Math.min(1, a.v / a.max) * c} 999`, transform: "rotate(-90 50 50)" }, s);
-  const t = svg("text", { x: 50, y: 58 }, s, a.v == null ? "–" : a.texto); if (t.textContent.length > 5) t.style.fontSize = "19px"; // «16 304» não cabe com a letra das outras
+  const t = svg("text", { x: 50, y: 58 }, s, a.v == null ? "–" : a.texto); if (t.textContent.length > 5) t.style.fontSize = "19px"; // "16 304" does not fit in the size the others use
   el("b", a.nome, b); el("span", a.sub, b); b.setAttribute("aria-pressed", ativo); b.setAttribute("aria-label", `${a.nome}: ${a.v == null ? "sem dados" : a.texto}, ${a.sub}`); b.onclick = abrir;
 }
 const nomeDia = d => { const q = quandoFoi(d); return q[0].toUpperCase() + q.slice(1); };
-// Os últimos 7 dias em colunas. Tocar numa coluna mostra os valores desse dia.
+// The last 7 days as columns. Tapping a column shows that day's values.
 function seteDias(pai, qual, escolhido) {
   pai.replaceChildren(); const ds = Array.from({ length: 7 }, (_, k) => mais(DIA, k - 6)), v = ds.map(d => porDia[d] || {}), tem = v.map(x => x[{ sono: "sono", bateria: "bateria_max", passos: "passos" }[qual]] != null);
   const i = escolhido ?? tem.lastIndexOf(true), meta = v.findLast(x => x.passos_meta)?.passos_meta; if (i < 0) { el("p", "Sem dados nos últimos 7 dias.", pai, "nota"); return; }
@@ -159,9 +191,13 @@ function seteDias(pai, qual, escolhido) {
   const lb = Math.min(24, w - 14); partes.forEach((ps, k) => { const x0 = m.e + (k + .5) * w - lb / 2; ps.forEach(([a, b, cor], q) => { const h = Math.max(2, y(a) - y(b) - (q ? 2 : 0)), y1 = y(b), topo = q === ps.length - 1 ? Math.min(4, h) : 0, fundo = qual === "bateria" ? Math.min(4, h) : 0; svg("path", { d: `M${x0} ${y1 + h - fundo}V${y1 + topo}q0 ${-topo} ${topo} ${-topo}h${lb - 2 * topo}q${topo} 0 ${topo} ${topo}V${y1 + h - fundo}q0 ${fundo} ${-fundo} ${fundo}h${2 * fundo - lb}q${-fundo} 0 ${-fundo} ${-fundo}Z`, fill: cor }, g); }); svg("text", { x: x0 + lb / 2, y: A - 8, "text-anchor": "middle", ...(k === i && { class: "forte" }) }, g, ds[k] === HOJE ? "hoje" : DIAS[new Date(ds[k]).getUTCDay()].slice(0, 3)); });
   ds.forEach((_, k) => svg("rect", { x: m.e + k * w, y: 0, width: w, height: A, fill: "transparent" }, g).onclick = () => seteDias(pai, qual, k));
 }
-// ---------- músculos: o Lyfta só dá o nome do exercício, por isso o músculo sai do nome. Conta a primeira regra que servir.
+// ---------- muscles: Lyfta gives only the exercise name, so the muscle comes from the name. The first rule that fits counts.
 const MUSCULOS = { peito: "Peito", costas: "Costas", ombros: "Ombros", trapezio: "Trapézio", biceps: "Bíceps", triceps: "Tríceps", antebracos: "Antebraços", abdominais: "Abdominais", lombar: "Lombar", gluteos: "Glúteos", quadriceps: "Quadríceps", posteriores: "Posteriores da coxa", adutores: "Adutores", gemeos: "Gémeos" };
 const REGRAS = [
+  [/g[ée]meo|calcanhar/, "gemeos"], [/punho/, "antebracos"], [/(curl|rosca).* inver(s|tid)[ao]/, "antebracos", "biceps"], [/curl (de )?pernas?|curl femoral|flex[ãa]o d[aeo]s? (perna|joelho)/, "posteriores"], [/extens[ãa]o d[aeo]s? (perna|joelho)/, "quadriceps"], [/adu[çc][ãa]o/, "adutores"],
+  [/abdu([çc][ãa]o|tor)|eleva[çc].* (anca|p[ée]lvica)|eleva[çc].*lateral.* perna|ponte de gl/, "gluteos"], [/romeno/, "posteriores", "gluteos", "lombar"], [/bons dias|hiperext|extens[ãa]o do tronco|super.homem/, "lombar", "gluteos", "posteriores"],
+  [/(abertura|crucifixo|voador|voo|peck?).* invertid|p[áa]ssaro/, "ombros", "trapezio"], [/eleva[çc].*(latera|fronta)|voos? latera|remada alta|rota[çc][ãa]o (ex|in)terna/, "ombros"], [/press (de )?ombros?|press militar|press acima da/, "ombros", "triceps"], [/eleva[çc].* (perna|joelho)|abdominais|obl[íi]quos|rota[çc][ãa]o d[eo] tronco|russ[ao]\b/, "abdominais"],
+  [/\bfundos\b|(press|supino).* pega fechad|(press|supino) fechad|press franc|extens[ãa]o acima da|[àa] testa\b/, "triceps"], [/avan[çc]os?\b|passadas?\b|subidas? (ao|no|[àa]) /, "quadriceps", "gluteos"], [/\babertura|cruzamento/, "peito"], [/flex[ãa]o de bra[çc]o|press (plano|inclinado|declinado|(de )?banca)\b/, "peito", "triceps", "ombros"],
   [/wrist|forearm|antebra/, "antebracos"], [/calf|calves|g[ée]meo|panturr/, "gemeos"], [/leg curl|hamstring|nordic|flexora/, "posteriores"], [/adduct|adutor/, "adutores"],
   [/chest dip/, "peito", "triceps"], [/tr[ií]cep|pushdown|skull|close.?grip.*press|jm press|\bdips?\b/, "triceps"], [/abduct|glute|hip thrust|bridge|kickback|gl[úu]teo/, "gluteos"],
   [/reverse.* curl|revers.* curl|zottman/, "antebracos", "biceps"], [/reverse fly|reverse pec|rear delt|rear lateral|face pull/, "ombros", "trapezio"], [/shrug|encolh/, "trapezio"],
@@ -170,22 +206,23 @@ const REGRAS = [
   [/leg extension|extensora/, "quadriceps"], [/squat|leg press|leg wide press|stance|lunge|step.?up|hack|split|agachamento|prensa|afundo|jump|salto/, "quadriceps", "gluteos"], [/crunch|sit.?up|plank|abdominal|\babs?\b|leg raise|knee raise|russian|prancha/, "abdominais"],
   [/pull.?up|chin.?up|pull.?down|pullover|\brow\b|lat pull|remada|puxad|elevaç/, "costas", "biceps"], [/fl(y|ye|ies)\b|pec |crossover|crucifixo/, "peito"], [/bench|chest|push.?up|incline.*press|decline.*press|supino|flex[õo]e/, "peito", "triceps", "ombros"],
   [/hammer|martelo/, "biceps", "antebracos"], [/curl|bicep|rosca/, "biceps"],
+  [/\bpeito\b|peitora|\bpeck\b|voador/, "peito"], [/\bcostas\b|\bdorsais\b|\bdorsal (n[ao]|com) /, "costas"], [/\bremo\b|barra fixa|serrote|elevac/, "costas", "biceps"], [/\bombros?\b|delt[óo]ide/, "ombros"], [/mergulho|paralelas/, "triceps"], [/\bcoices?\b/, "gluteos"], [/b[íi]ceps\b/, "biceps"], [/quadríceps|\b(d[eo]s?|para|nos) quadriceps/, "quadriceps"], [/posteriores|isquio|femorais|femoral (deitad|sentad|em p|n[ao] |com )/, "posteriores"], [/trap[ée]zio/, "trapezio"],
 ];
-const memoria = {}, musculosDe = nome => memoria[nome] ??= (REGRAS.find(r => r[0].test(nome.toLowerCase())) || []).slice(1);
-// Séries por músculo: conta 1 no principal e meia nos que ajudam.
+const memoria = Object.create(null), musculosDe = nome => memoria[nome] ??= (REGRAS.find(r => r[0].test(nome.toLowerCase())) || []).slice(1);
+// Sets per muscle: counts 1 for the main one and half for the ones that help.
 function seriesPorMusculo(treinos) { const s = {}; treinos.forEach(t => t.series.forEach(x => musculosDe(x[0]).forEach((m, k) => s[m] = (s[m] || 0) + (k ? .5 : 1)))); return s; }
 const principais = t => { const s = {}; t.series.forEach(x => { const m = musculosDe(x[0])[0]; if (m) s[m] = (s[m] || 0) + 1; }); return Object.entries(s).sort((a, b) => b[1] - a[1]).map(x => x[0]); };
 const juntar = l => l.length < 2 ? l.join("") : l.slice(0, -1).join(", ") + " e " + l.at(-1);
 const PERNAS = ["quadriceps", "posteriores", "gluteos", "adutores", "gemeos"], nomeMusculos = t => { const p = principais(t), n = p.filter(m => PERNAS.includes(m)).length, l = [...new Set(p.map(m => n >= 2 && PERNAS.includes(m) ? "Pernas" : MUSCULOS[m]))].slice(0, 2).map((x, i) => i ? x.toLowerCase() : x); return juntar(l); };
-// "Treino noturno" não diz nada: nesses casos o nome passa a ser o que treinaste.
+// "Evening workout" says nothing: in those cases the name becomes what you trained.
 const GENERICO = /^(treino( matinal| diurno| vespertino| noturno| da (manhã|tarde|noite))?|(early |late )?(morning|midday|noon|afternoon|evening|night|lunch\w*) (session|workout|training)|workout)(\s*[-–:]\s*.+)?$/i;
 const nomeTreino = t => { const g = t.titulo.trim().match(GENERICO), m = g && nomeMusculos(t); return m ? m + (g[7] || "") : t.titulo; };
 
-// Recorde: a melhor repetição máxima estimada num exercício que já tinhas feito pelo menos duas vezes.
+// Record: the best estimated one-rep max in an exercise you had already done at least twice.
 function recordes() { const melhor = {}, vezes = {}, l = []; APP.lyfta.forEach(t => { const m = {}; t.series.forEach(x => { if (x[3] && (!m[x[0]] || x[3] > m[x[0]][3])) m[x[0]] = x; }); Object.entries(m).forEach(([nome, x]) => { if (vezes[nome] >= 2 && x[3] > melhor[nome]) l.push({ data: t.data, nome, x, antes: melhor[nome] }); melhor[nome] = Math.max(melhor[nome] || 0, x[3]); vezes[nome] = (vezes[nome] || 0) + 1; }); }); return l.reverse(); }
 
-// Corpo de frente e de costas; cada músculo pinta-se com as séries que levou.
-const CORPO = [[ // frente: metade esquerda, a direita é o espelho
+// Body from the front and the back; each muscle is coloured by the sets it got.
+const CORPO = [[ // front: left half, the right one is its mirror image
   ["trapezio", "M45.500 26.500Q42 32 33 34.500L45 36Z"], ["ombros", "M33.500 35.500Q22.500 35 20.500 47Q21 51.500 24.500 52Q28 45.500 35 41Z"], ["peito", "M49 37.500L37 37.500Q31.500 43 30 50.500Q37 59.500 49 56Z"], ["abdominais", "M49 59L39.500 60.500Q38 71 40 84Q43 92 49 96Z"],
   ["biceps", "M20.300 53.500Q25 55.500 28.800 50.500Q30 61 26.500 69.500Q21.500 71 18.300 67.500Q17.500 59 20.300 53.500Z"], ["antebracos", "M17.800 70Q22 73.500 26 72Q25 85 19.500 95.500L14.300 94.500Q13.500 81 17.800 70Z"], ["quadriceps", "M36 98Q31.500 109 33 125Q35 139.500 39.500 143Q44.500 143.500 46.200 136Q45.500 117 41 100Z"], ["adutores", "M43.300 100.500L49.300 103Q49.300 119 47.300 129Q45.500 113 43.300 100.500Z"], ["gemeos", "M36.300 151Q33.500 165 37 183L43 184Q47 168 46 151Q41 155 36.300 151Z"],
 ], [
@@ -199,15 +236,15 @@ function corpo(pai, s, texto = n => n1(s[n] || 0, 1) + " séries") {
     g.addEventListener("click", ev => { let perto = null, min = 22; g.querySelectorAll("[data-m]").forEach(q => { const c = q.getBoundingClientRect(), d = q === ev.target ? -1 : Math.hypot(Math.max(c.left - ev.clientX, 0, ev.clientX - c.right), Math.max(c.top - ev.clientY, 0, ev.clientY - c.bottom)); if (d < min) { min = d; perto = q.dataset.m; } }); const aberto = pilha.at(-1); if (perto && !(aberto?.tipo === "musculo" && aberto.id === perto)) abrir("musculo", perto); });
     [0, 1].forEach(espelho => { const m = svg("g", espelho ? { transform: "translate(100 0) scale(-1 1)" } : {}, g); svg("path", { d: "M14 97.500L19 98.500Q19.500 105 16 107Q12.500 104 14 97.500ZM37.500 186L43.500 186.500L44.500 194Q38 196 33.500 193.500Z", fill: "var(--faixa)" }, m); musculos.forEach(([n, d]) => { const p = svg("path", { d, fill: corSeries(s[n]), "data-m": n }, m); svg("title", {}, p, MUSCULOS[n] + ": " + texto(n)); }); }); });
 }
-// Barra com uma zona ideal marcada a verde.
+// Bar with a target zone marked in green.
 function bala(pai, nome, texto, v, max, lo, hi, cor) { const l = el("div", null, pai, "legal"); el("span", nome, l); el("b", texto, l); const b = pinta(el("div", null, pai, "bala"), cor), z = el("u", null, b); z.style.left = lo / max * 100 + "%"; z.style.width = (Math.min(hi, max) - lo) / max * 100 + "%"; el("i", null, b).style.width = Math.min(1, v / max) * 100 + "%"; }
 
-// ---------- prontidão
+// ---------- readiness
 const NIVEIS = [[85, "Em grande forma", "Bom dia para um treino forte.", "var(--normal)"], [65, "Pronto para treinar", "Podes treinar como tinhas pensado.", "var(--normal)"], [40, "Vai com calma", "Treina mais leve ou mais curto do que o costume.", "var(--aviso)"], [0, "Dia de recuperar", "Descansa, ou faz só algo leve, como caminhar.", "var(--critico)"]];
 const nivel = n => NIVEIS.find(x => n >= x[0]), PARTES = [["sono", "Sono", "sono", "var(--sono)", "Como dormiste esta noite."], ["hrv", "HRV", "pulso", "var(--hrv)", "A tua HRV contra os últimos 60 dias. Mais alta costuma ser melhor."], ["carga", "Carga", "tendencia", "var(--c1)", "O que treinaste na última semana contra o teu costume."], ["fc", "FC", "coracao", "var(--fc)", "A FC em repouso contra os últimos 60 dias. Mais baixa costuma ser melhor."], ["historico", "3 noites", "calendario", "var(--sono)", "As três noites antes desta."]];
 function anelNota(pai, nota, cor, fracao, texto) { const s = svg("svg", { viewBox: "0 0 128 128", "aria-hidden": "true" }, pai), r = 55, c = 2 * Math.PI * r, b = { cx: 64, cy: 64, r, fill: "none", stroke: cor, "stroke-width": 13 }; svg("circle", { ...b, opacity: .2 }, s); if (fracao > 0) svg("circle", { ...b, class: "arco", "stroke-linecap": "round", "stroke-dasharray": `${Math.min(1, fracao) * c} 999`, transform: "rotate(-90 64 64)" }, s); svg("text", { x: 64, y: texto ? 72 : 80, style: `font-size:${texto ? 36 : 46}px;font-weight:700` }, s, nota); if (texto) svg("text", { x: 64, y: 91, style: "font-size:13px" }, s, texto); }
 function barrinhas(pai, partes) { const d = el("div", null, pai, "partes"); PARTES.forEach(([c, nome, , cor]) => { if (partes[c] == null) return; const x = pinta(el("div", null, d), cor); el("u", null, el("i", null, x)).style.height = Math.max(6, partes[c]) + "%"; x.append(nome); }); }
-function sinaisDe(dia) { // as mesmas regras dos avisos, para qualquer dia
+function sinaisDe(dia) { // the same rules as the notices, for any day
   if (dia === HOJE) return G.sinais; const x = porDia[dia] || {}, l = [], nh = normal("hrv"), nf = normal("fc_repouso"), lim = x.hrv_min ?? (nh == null ? null : nh * .9);
   if (x.hrv != null && lim != null) l.push({ nome: "HRV", bom: x.hrv >= lim, texto: `${n1(x.hrv)} ms; o teu normal começa em ${n1(Math.round(lim))} ms` }); if (x.fc_repouso != null && nf != null) l.push({ nome: "FC em repouso", bom: x.fc_repouso <= nf + 3, texto: `${n1(x.fc_repouso)} bpm; a tua média é ${n1(Math.round(nf))} bpm` });
   if (x.sono_nota != null || x.sono != null) l.push({ nome: "Sono", bom: (x.sono_nota == null || x.sono_nota >= 70) && (x.sono == null || x.sono >= 6), texto: [x.sono != null && horas(x.sono), x.sono_nota != null && "nota " + n1(x.sono_nota) + " em 100"].filter(Boolean).join("; ") }); return l;
@@ -219,14 +256,14 @@ function cartaoProntidao(p) {
   const n = nivel(x.nota), maus = sinaisDe(DIA).filter(q => !q.bom); pinta(s, n[3]); anelNota(cima, n1(x.nota), n[3], x.nota / 100); const t = el("div", null, cima); el("small", "Prontidão" + (dia !== DIA ? " de ontem" : ""), t); el("b", n[1], t); el("span", dia !== DIA ? "Sincroniza o relógio para veres a de hoje." : maus.length ? "A ter em conta: " + juntar(maus.map(q => q.nome === "Sono" ? "sono" : q.nome)) + " fora do normal." : n[2], t);
   barrinhas(s, x.partes); el("span", "Ver porquê ›", s, "mais"); b.onclick = () => abrir("prontidao", dia);
 }
-// Dias com o anel da prontidão; tocar mostra esse dia.
+// Days with the readiness ring; tapping one shows that day.
 function tiraDias(p) {
   const t = el("div", null, p, "tira"), ini = [mais(HOJE, -27), primeiroDia].sort().at(-1), n = Math.max(7, Math.round((Date.parse(HOJE) - Date.parse(ini)) / 864e5) + 1); let ativo;
   for (let k = n - 1; k >= 0; k--) { const d = mais(HOJE, -k), x = PR[d]?.nota, b = el("button", DIAS[new Date(d).getUTCDay()].slice(0, 3), t), s = svg("svg", { viewBox: "0 0 40 40", "aria-hidden": "true" }, b), c = { cx: 20, cy: 20, r: 17, fill: "none", "stroke-width": 4 }; svg("circle", { ...c, stroke: "var(--grelha)" }, s); if (x != null) svg("circle", { ...c, stroke: nivel(x)[3], "stroke-linecap": "round", "stroke-dasharray": `${x / 100 * 106.8} 999`, transform: "rotate(-90 20 20)" }, s); svg("text", { x: 20, y: 24.500 }, s, +d.slice(8)); b.setAttribute("aria-pressed", d === DIA); b.setAttribute("aria-label", quandoFoi(d) + (x != null ? ", prontidão " + n1(x) : "")); if (d === DIA) ativo = b; b.onclick = () => { DIA = d; const y = scrollY, l = t.scrollLeft; desenhar(); scrollTo(0, y); document.querySelector(".tira").scrollLeft = l; }; }
   if (ativo) t.scrollLeft = ativo.offsetLeft - t.clientWidth + ativo.offsetWidth + 10;
 }
 const mediana = v => { const x = [...v].sort((a, b) => a - b); return x.length ? x[Math.floor(x.length / 2)] : null; };
-// Quanto treinar: a carga que deixa a última semana numa boa proporção com o teu costume (a Garmin considera ideal 0,8 a 1,4).
+// How much to train: the load that leaves your last week in good proportion to your usual (Garmin considers 0.8 to 1.4 ideal).
 function alvo(dia) {
   const x = PR[dia]; if (x?.nota == null || !x.fis) return null; const [a, b] = x.nota >= 85 ? [1, 1.35] : x.nota >= 65 ? [.9, 1.2] : x.nota >= 40 ? [.5, .95] : [0, .7], k7 = 1 - Math.exp(-1 / 7), k42 = 1 - Math.exp(-1 / 42), conta = r => Math.max(0, (r * x.fis * (1 - k42) - x.fad * (1 - k7)) / (k7 - r * k42));
   const recentes = G.atividades.filter(q => q.carga > 0 && q.duracao_s > 600 && q.inicio >= mais(dia, -90) && q.inicio < dia), cargas = recentes.map(q => q.carga).sort((q, w) => q - w), teto = cargas.length ? cargas[Math.floor(cargas.length * .9)] * 1.2 : 150, hi = Math.min(teto, conta(b)), lo = Math.min(conta(a), hi * .75);
@@ -234,26 +271,26 @@ function alvo(dia) {
   return { lo, hi, feito: G.carga.find(c => c.dia === dia)?.carga || 0, texto: [min("forca", "força"), min("corrida", "corrida")].filter(Boolean) };
 }
 function cartaoAlvo(p) {
-  const a = alvo(DIA); if (!a) return; const descanso = a.hi < 15, s = cartao(p, DIA === HOJE ? "Treino para hoje" : "Treino desse dia", null, "alvo", "var(--c1)", n1(a.feito), "carga feita"), max = Math.max(a.hi * 1.35, a.feito * 1.08, 40);
+  const a = alvo(DIA); if (!a) return plCartaoHoje(p); const descanso = a.hi < 15, s = cartao(p, DIA === HOJE ? "Treino para hoje" : "Treino desse dia", null, "alvo", "var(--c1)", n1(a.feito), "carga feita"), max = Math.max(a.hi * 1.35, a.feito * 1.08, 40);
   const b = pinta(el("div", null, s, "bala"), "var(--c1)"), z = el("u", null, b); z.style.left = a.lo / max * 100 + "%"; z.style.width = Math.max(1, (a.hi - a.lo) / max * 100) + "%"; el("i", null, b).style.width = a.feito / max * 100 + "%"; if (!a.feito) b.lastChild.style.display = "none";
   const e = el("div", null, s, "legal"); e.style.cssText = "font-size:13px;color:var(--texto2)"; el("span", descanso ? "ideal: descanso" : `ideal: ${a.lo < 3 ? "até" : n1(Math.round(a.lo / 5) * 5) + " a"} ${n1(Math.round(a.hi / 5) * 5)}`, e);
   const muito = a.feito > a.hi * 1.1 && a.feito > 15, certo = !muito && a.feito >= a.lo && a.feito > 15, frase = a.texto.join(", ou ");
-  el("p", DIA !== HOJE ? (muito ? "Passaste do ideal." : certo ? "Ficaste na zona certa." : a.feito > 15 ? "Ficaste abaixo do ideal." : descanso ? "Descansaste, e era o ideal." : "Sem treino com o relógio.") : muito ? "Passaste do ideal. Não faz mal de vez em quando; amanhã a prontidão mostra se pesou." : certo ? "Está feito. O que fizeste chega." : descanso ? "Vens de dias carregados. Hoje ganhas mais em descansar ou caminhar." : frase ? (a.feito > 15 ? "No total do dia: " : "Sugestão: ") + frase + "." : "A zona verde é o que te faz bem hoje.", s, "nota").style.margin = "8px 0 0";
+  el("p", DIA !== HOJE ? (muito ? "Passaste do ideal." : certo ? "Ficaste na zona certa." : a.feito > 15 ? "Ficaste abaixo do ideal." : descanso ? "Descansaste, e era o ideal." : "Sem treino com o relógio.") : muito ? "Passaste do ideal. Não faz mal de vez em quando; amanhã a prontidão mostra se pesou." : certo ? "Está feito. O que fizeste chega." : descanso ? "Vens de dias carregados. Hoje ganhas mais em descansar ou caminhar." : frase ? (a.feito > 15 ? "No total do dia: " : "Sugestão: ") + frase + "." : "A zona verde é o que te faz bem hoje.", s, "nota").style.margin = "8px 0 10px"; plLinhasHoje(s);
 }
 
-// ---------- destaques: o que mudou, sem teres de procurar
+// ---------- highlights: what changed, without having to look for it
 function destaques(p) {
   const l = [], junta = (ic, cor, t, s, ir) => l.push({ ic, cor, t, s, ir }), jan = (c, a, b) => media(Array.from({ length: a - b }, (_, k) => porDia[mais(HOJE, -b - k)]?.[c])), conta = (c, a, b) => Array.from({ length: a - b }, (_, k) => porDia[mais(HOJE, -b - k)]?.[c]).filter(v => v != null).length;
-  const r = RECORDES.filter(x => x.data >= mais(HOJE, -7)); if (r.length) junta("trofeu", "var(--passos)", r.length === 1 ? "Novo recorde" : r.length + " recordes esta semana", `${r[0].nome}: ${n1(r[0].x[1], 2)} kg × ${r[0].x[2]}`, () => ir("Força"));
-  if (conta("hrv", 7, 0) >= 4 && conta("hrv", 42, 7) >= 10) { const a = jan("hrv", 7, 0), b = jan("hrv", 42, 7), d = Math.round((a / b - 1) * 100); if (Math.abs(d) >= 6) junta("pulso", "var(--hrv)", d > 0 ? "A tua HRV está a subir" : "A tua HRV está a descer", `${n1(Math.abs(d))} % ${d > 0 ? "acima" : "abaixo"} das semanas anteriores`, () => abreM("hrv")); }
+  plDestaque(junta, true); const r = RECORDES.filter(x => x.data >= mais(HOJE, -7)); if (r.length) junta("trofeu", "var(--passos)", r.length === 1 ? "Novo recorde" : r.length + " recordes esta semana", `${r[0].nome}: ${n1(r[0].x[1], 2)} kg × ${r[0].x[2]}`, () => ir("Força"));
+  plDestaque(junta, false); if (conta("hrv", 7, 0) >= 4 && conta("hrv", 42, 7) >= 10) { const a = jan("hrv", 7, 0), b = jan("hrv", 42, 7), d = Math.round((a / b - 1) * 100); if (Math.abs(d) >= 6) junta("pulso", "var(--hrv)", d > 0 ? "A tua HRV está a subir" : "A tua HRV está a descer", `${n1(Math.abs(d))} % ${d > 0 ? "acima" : "abaixo"} das semanas anteriores`, () => abreM("hrv")); }
   if (conta("sono", 7, 0) >= 5) { const a = jan("sono", 7, 0); if (a < 6.75) junta("sono", "var(--sono)", "Andas a dormir pouco", `Média de ${horas(a)} por noite esta semana`, () => abreM("sono")); }
-  const todos = treinos(), semana = k => todos.filter(t => { const d = t.data.slice(0, 10), i = mais(segunda(HOJE), -7 * k); return d >= i && d < mais(i, 7); }).length; let sq = 0; for (let k = 1; semana(k) >= 2; k++) sq++; if (semana(0) >= 2) sq++; if (sq >= 3) junta("fogo", "var(--c2)", `${sq} semanas seguidas a treinar`, "Pelo menos 2 treinos em cada uma", () => abrir("mes", HOJE.slice(0, 7)));
+  const todos = treinos(), semana = k => { const i = mais(segunda(HOJE), -7 * k), f = mais(i, 7); return todos.filter(t => t.data >= i && t.data < f).length; }; let sq = 0; for (let k = 1; semana(k) >= 2; k++) sq++; if (semana(0) >= 2) sq++; if (sq >= 3) junta("fogo", "var(--c2)", `${sq} semanas seguidas a treinar`, "Pelo menos 2 treinos em cada uma", () => abrir("mes", HOJE.slice(0, 7)));
   const rec = APP.lyfta.filter(t => t.data >= mais(HOJE, -56)), ultimo = {}, vezes = {}; rec.forEach(t => new Set(t.series.map(x => musculosDe(x[0])[0]).filter(Boolean)).forEach(m => { ultimo[m] = t.data.slice(0, 10); vezes[m] = (vezes[m] || 0) + 1; })); if (rec.length && rec.at(-1).data >= mais(HOJE, -8)) { const m = Object.keys(ultimo).filter(m => vezes[m] >= 4 && ultimo[m] <= mais(HOJE, -9)).sort((a, b) => ultimo[a] < ultimo[b] ? -1 : 1)[0]; if (m) junta("corpo", "var(--c2)", `Há ${Math.round((Date.parse(HOJE) - Date.parse(ultimo[m])) / 864e5)} dias sem treinar ${MUSCULOS[m].toLowerCase()}`, "Costumas treinar mais vezes", () => ir("Força")); }
   if (conta("fc_repouso", 14, 0) >= 8 && conta("fc_repouso", 60, 30) >= 10) { const a = jan("fc_repouso", 14, 0), b = jan("fc_repouso", 60, 30); if (b - a >= 2) junta("coracao", "var(--fc)", "O teu coração trabalha mais calmo", `FC em repouso ${n1(Math.round(b - a))} bpm abaixo de há um mês`, () => abreM("fc")); }
   if (!l.length) return; const s = cartao(p, "Destaques"); l.slice(0, 3).forEach(x => { const b = el("button", null, s, "destaque"); chip(x.ic, x.cor, b); const t = el("div", null, b); el("b", x.t, t); el("span", x.s, t); b.onclick = x.ir; });
 }
 
-// ---------- padrões: compara as noites depois de certos dias com as outras
+// ---------- patterns: compares the nights after certain days with the others
 function padroes(p, soSeHouver) {
   if (G.dias.length < 30) return false; const dia = t => t.data.slice(0, 10), todos = treinos(), forca = new Set(todos.filter(t => t.l || t.a.grupo === "forca").map(dia)), corre = new Set(todos.filter(t => t.a?.grupo === "corrida").map(dia)), tarde = new Set(todos.filter(t => +t.data.slice(11, 13) >= 20).map(dia));
   const cond = [["depois de treino de força", d => forca.has(d), "forca", COR.forca], ["depois de correr", d => corre.has(d), "corrida", COR.corrida], ["quando treinas depois das 20 h", d => tarde.has(d), "tempo", "var(--sono)"], ["depois de um dia com mais de 10 mil passos", d => porDia[d]?.passos == null ? null : porDia[d].passos >= 1e4, "passos", "var(--passos)"]], med = [["hrv", "HRV", "mais alta", "mais baixa", " ms"], ["sono_nota", "nota de sono", "melhor", "pior", ""], ["fc_repouso", "FC em repouso", "mais alta", "mais baixa", " bpm"]], achados = [];
@@ -261,7 +298,7 @@ function padroes(p, soSeHouver) {
   if (soSeHouver && !achados.length) return false; const s = cartao(p, "Padrões", "A app compara as tuas noites sozinha, sem teres de apontar nada. São coincidências nos teus dados, não provas.", "ideia", "var(--passos)"); if (!achados.length) { el("p", "Por agora nada se destaca.", s, "nota"); return true; }
   achados.sort((a, b) => b.t - a.t).slice(0, 4).forEach(x => { const d = el("div", null, s, "destaque"); chip(x.ic, x.cor, d); const t = el("div", null, d); el("b", x.texto, t); el("span", (x.bom ? "✓ " : "! ") + x.sub, t); }); return true;
 }
-// Régua de três zonas: abaixo do teu normal, normal, acima. O lado mau depende da medida.
+// Ruler with three zones: below your normal, normal, above. Which side is bad depends on the metric.
 function medida(pai, o) { // o: {nome, ic, cor, v, unid, faixa: [min, max], mauAcima, bom, escala}
   const d = el("div", null, pai, "medida"), m = topo(d, o.nome, o.ic, o.cor, n1(o.v) + (o.unid || "")); if (o.ir) { toca(d, o.ir, true); el("span", "›", d.firstChild, "seta").setAttribute("aria-hidden", "true"); } const nota = el("span", null, m, "nota"); let pos;
   if (o.escala) { const k = o.v <= 25 ? 0 : o.v <= 50 ? 1 : o.v <= 75 ? 2 : 3; nota.textContent = "média do dia: " + o.escala[k]; pos = o.v; }
@@ -272,14 +309,14 @@ function medida(pai, o) { // o: {nome, ic, cor, v, unid, faixa: [min, max], mauA
   else { el("i", null, r, o.mauAcima ? "alem" : "fora"); pinta(el("i", null, r), "var(--normal)"); el("i", null, r, o.mauAcima ? "fora" : "alem"); el("span", "abaixo", e); el("span", `normal: ${n1(o.faixa[0])} a ${n1(o.faixa[1])}`, e); el("span", "acima", e); }
   el("u", null, r).style.left = Math.max(3, Math.min(97, pos)) + "%";
 }
-// Meio círculo com três zonas: cansado, equilibrado, descansado.
+// Half circle with three zones: tired, balanced, rested.
 function mostrador(pai, v) {
   const g = svg("svg", { class: "g", viewBox: "0 0 300 172", role: "img", "aria-label": "Frescura " + n1(v) }, pai), P = (f, r = 112) => { const a = Math.PI * (1 - f); return [150 + r * Math.cos(a), 132 - r * Math.sin(a)]; }, pos = Math.max(.02, Math.min(.98, (v + 35) / 60)), nome = v < -15 ? "Cansado" : v > 5 ? "Descansado" : "Equilibrado";
   [["var(--c2)", .0, .325], ["var(--normal)", .34, .66], ["var(--c1)", .675, 1]].forEach(([cor, a, b]) => { const p = P(a), q = P(b); svg("path", { d: `M${p}A112 112 0 0 1 ${q}`, fill: "none", stroke: cor, "stroke-width": 20 }, g); });
   const [x, y] = P(pos); svg("circle", { cx: x, cy: y, r: 13, fill: "var(--texto)", stroke: "var(--cartao)", "stroke-width": 4 }, g); svg("text", { x: 150, y: 108, "text-anchor": "middle", class: "forte", style: "font-size:25px" }, g, nome); svg("text", { x: 150, y: 130, "text-anchor": "middle", style: "font-size:14px" }, g, "frescura " + n1(v));
   svg("text", { x: 38, y: 156, "text-anchor": "middle" }, g, "cansado"); svg("text", { x: 262, y: 156, "text-anchor": "middle" }, g, "descansado");
 }
-// Quadradinhos por dia, uma coluna por semana. Mais forte = mais volume.
+// Small squares per day, one column per week. Stronger = more volume.
 function calendario(pai, porData) {
   const N = 16, ini = mais(segunda(HOJE), -7 * (N - 1)), vs = Object.values(porData).map(x => x.v).filter(Boolean).sort((a, b) => a - b), corte = [.25, .5, .75].map(q => vs[Math.floor(q * vs.length)]), T = 20, e = 30, g = svg("svg", { class: "g calendario", viewBox: `0 0 ${e + N * T} ${7 * T + 20}`, role: "img", "aria-label": "Dias com treino de força nas últimas 16 semanas" }, pai), dica = el("div", null, pai, "dica"); dica.hidden = true; dica.esconder = () => dica.hidden = true;
   ["seg", "", "qua", "", "sex", "", "dom"].forEach((n, k) => n && svg("text", { x: e - 5, y: k * T + 13, "text-anchor": "end", style: "font-size:10.5px" }, g, n)); let mes = "";
@@ -287,12 +324,12 @@ function calendario(pai, porData) {
     for (let k = 0; k < 7; k++) { const d = mais(d0, k), x = porData[d]; if (d > HOJE) break; const r = svg("rect", { x: e + s * T, y: k * T, width: T - 3, height: T - 3, fill: x ? `var(--o${1 + corte.filter(c => x.v >= c).length})` : "var(--faixa)" }, g); if (x) r.onclick = () => { dica.replaceChildren(); el("b", x.nome, dica); el("div", `${nomeDia(d)} · ${n1(x.v)} kg`, dica); dica.hidden = false; colocar(pai, g, dica, (e + s * T) / (e + N * T)); }; } }
   const l = el("div", null, pai, "legenda fim"); l.append("menos "); const q = el("span", null, l); [1, 2, 3, 4].forEach(k => { const i = el("i", null, q); i.style.background = `var(--o${k})`; i.style.marginRight = "3px"; }); l.append("mais volume");
 }
-function tabela(pai, cab, linhas) { const t = el("table", null, pai), h = el("tr", null, el("thead", null, t)), c = el("tbody", null, t); cab.forEach(x => el("th", x, h).scope = "col"); linhas.forEach(l => { const tr = el("tr", null, c); l.forEach(x => el("td", x, tr)); }); }
+function tabela(pai, cab, linhas) { const t = el("table", null, pai), h = el("tr", null, el("thead", null, t)), c = el("tbody", null, t); cab.forEach(x => el("th", x, h).scope = "col"); linhas.forEach(l => { const tr = el("tr", null, c); l.forEach(x => { const [t, sub] = [x].flat(), c = el("td", t, tr); if (sub) el("small", sub, c); }); }); }
 function escolherPeriodo(p, medida) { const e = el("div", null, p, "escolha"); [...(medida === "curto" ? [[7, "7 dias"]] : []), [30, "30 dias"], [90, "90 dias"], [180, "6 meses"], [365, "1 ano"], [9999, "Tudo"]].forEach(([v, n]) => { const b = el("button", n, e); b.setAttribute("aria-pressed", periodo === v); b.onclick = () => { if (medida === "curto") periodoM = v; else if (medida) periodoL = v; else periodo = v; const y = scrollY; desenhar(); scrollTo(0, y); }; }); }
 function passoBonito(x) { const p = 10 ** Math.floor(Math.log10(x)); return [1, 2, 5, 10].find(k => k * p >= x) * p; }
 document.addEventListener("pointerdown", ev => document.querySelectorAll(".dica").forEach(d => { if (!d.parentElement.contains(ev.target)) d.esconder?.(); }), true);
 
-// Gráfico com eixo de datas. series: [{nome, cor, v:[...]}]; tipo: linha, barras (empilhadas) ou intervalo (v = [min, max]).
+// Chart with a date axis. series: [{nome, cor, v:[...]}]; tipo: linha (line), barras (stacked bars) or intervalo (range, v = [min, max]).
 function grafico(pai, dias, series, o = {}) {
   const f = o.fmt || (v => n1(v, 1)), tipo = o.tipo || "linha", todos = [];
   dias.forEach((_, i) => { if (tipo === "barras") todos.push(series.reduce((s, z) => s + (z.v[i] || 0), 0)); else series.forEach(z => [].concat(z.v[i]).forEach(v => v != null && todos.push(v))); });
@@ -330,7 +367,7 @@ function grafico(pai, dias, series, o = {}) {
 function colocar(pai, g, dica, fracao) { const c = g.getBoundingClientRect(), q = pai.getBoundingClientRect(), px = c.left - q.left + fracao * c.width; dica.style.top = c.top - q.top + 2 + "px"; dica.style.left = Math.min(q.width - dica.offsetWidth - 6, Math.max(6, px + 14 + dica.offsetWidth > q.width ? px - dica.offsetWidth - 14 : px + 14)) + "px"; }
 function eixo(primeiro) { const ini = [mais(HOJE, 1 - Math.min(periodo, 3650)), (primeiro || HOJE).slice(0, 10)].sort().at(-1), d = []; for (let x = ini; x <= HOJE; x = mais(x, 1)) d.push(x); return d; }
 function semanas(primeiro) { const d = [], e = eixo(primeiro); if (!e.length) return [segunda(HOJE)]; for (let x = segunda(e[0]); x <= HOJE; x = mais(x, 7)) d.push(x); return d; }
-function campos(nomes, limite) { // muitos dias não cabem um a um no telemóvel: passa a médias semanais
+function campos(nomes, limite) { // many days do not fit one by one on a phone: it switches to weekly averages
   const primeiro = G.dias.find(d => nomes.some(n => d[n] != null))?.dia, dias = eixo(primeiro);
   if (dias.length <= limite) return { dias, semanal: false, v: Object.fromEntries(nomes.map(n => [n, dias.map(d => porDia[d]?.[n] ?? null)])) };
   const sem = semanas(primeiro); return { dias: sem, semanal: true, v: Object.fromEntries(nomes.map(n => [n, sem.map(s => media([0, 1, 2, 3, 4, 5, 6].map(k => porDia[mais(s, k)]?.[n])))])) };
@@ -339,24 +376,26 @@ const soma = (sem, itens, data, valor) => { const s = Object.fromEntries(sem.map
 const inicioPeriodo = () => mais(HOJE, 1 - Math.min(periodo, 3650));
 const sessaoDe = data => APP.sessoes.find(s => s.data === data);
 
-// Garmin e Lyfta juntos: o mesmo treino de força aparece uma vez, com o nome do Lyfta.
+// Garmin and Lyfta together: the same strength workout shows up once, with the name from Lyfta.
 function treinos() {
   const ligado = {}, lyfta = APP.lyfta.map(l => { const a = G.atividades.find(a => a.grupo === "forca" && !ligado[a.id] && Math.abs(Date.parse(a.inicio) - Date.parse(l.data)) <= 108e5); if (a) ligado[a.id] = true; return { data: a ? a.inicio : l.data, l, a }; });
   return [...lyfta, ...G.atividades.filter(a => !ligado[a.id]).map(a => ({ data: a.inicio, a }))].sort((x, y) => x.data < y.data ? 1 : -1);
 }
+// A workout with no weights has no volume to show, so it shows the reps.
+const volumeDe = t => t.volume ? ["Volume", n1(t.volume) + " kg"] : ["Repetições", n1(t.series.reduce((s, x) => s + x[2], 0))];
 function linhaTreino(pai, t) {
-  if (t.l) linha(pai, "forca", nomeTreino(t.l), quandoFoi(t.data) + (RECORDES.some(r => r.data === t.l.data) ? " · recorde" : ""), n1(t.l.volume) + " kg", t.a?.fc_media ? n1(t.a.fc_media) + " bpm" : t.l.series.length + " séries", () => abrir("treino", t.l.data));
+  if (t.l) linha(pai, "forca", nomeTreino(t.l), quandoFoi(t.data) + (RECORDES.some(r => r.data === t.l.data) ? " · recorde" : ""), volumeDe(t.l)[1] + (t.l.volume ? "" : " reps"), t.a?.fc_media ? n1(t.a.fc_media) + " bpm" : t.l.series.length + (t.l.series.length === 1 ? " série" : " séries"), () => abrir("treino", t.l.data));
   else linha(pai, t.a.grupo, t.a.nome, quandoFoi(t.data), t.a.km ? ou(t.a.km, " km") : hhmm(t.a.duracao_s), t.a.km ? hhmm(t.a.movimento_s) : ou(t.a.fc_media, " bpm"), () => abrir("atividade", t.a.id));
 }
 function semDados(p, titulo) { const s = cartao(p, titulo, APP.chaves.garmin ? "Ainda não há dados do Garmin. Sincroniza o relógio e carrega em atualizar." : "Falta ligar o Garmin."); if (!APP.chaves.garmin) { const b = el("button", "Ligar o Garmin", s, "simples"); b.onclick = () => abrir("definicoes"); } }
 
 const ult = (c, dia = DIA) => { for (const k of dia === HOJE ? [0, 1] : [0]) { const v = porDia[mais(dia, -k)]?.[c]; if (v != null) return v; } return null; }, deOntem = c => porDia[DIA]?.[c] == null;
-const normal = c => { const v = Array.from({ length: 28 }, (_, k) => porDia[mais(DIA, -k - 2)]?.[c]).filter(x => x != null); return v.length >= 7 ? media(v) : null; }; // as mesmas contas dos avisos
+const normal = c => { const v = Array.from({ length: 28 }, (_, k) => porDia[mais(DIA, -k - 2)]?.[c]).filter(x => x != null); return v.length >= 7 ? media(v) : null; }; // the same calculations as the notices
 let anelAtivo = "sono", janela = 7;
 const CHAVE = { sono: "sono", bateria: "bateria_max", passos: "passos" }, diaCom = c => porDia[DIA]?.[c] != null || DIA !== HOJE ? DIA : porDia[mais(DIA, -1)]?.[c] != null ? mais(DIA, -1) : DIA;
 const MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
-// ---------- o dia ao pormenor: curvas que se pedem ao abrir
-// Duas origens: a ligação oficial do Garmin (BASE) e o que só vem quando se entra na conta (EXTRA).
+// ---------- the day in detail: curves requested when opened
+// Two sources: the official Garmin connection (BASE) and what only comes after signing in to the account (EXTRA).
 let periodoM = 30, periodoL = 180, vista = null; const emUso = new Set();
 function origem(nome, ler, pedir, pode) {
   const lidas = {}, pedidas = {}, falhou = {}, o = {
@@ -370,11 +409,11 @@ function origem(nome, ler, pedir, pode) {
 const BASE = origem("base", d => Android.curvas(d), d => Android.pedirCurvas(d), () => APP.chaves.garmin), EXTRA = origem("extra", d => Android.extras(d), d => Android.pedirExtras(d), () => APP.conta.ligada);
 const curvasDe = d => BASE.de(d), pedirCurvas = d => BASE.pedir(d), curvasLidas = (d, erro) => BASE.chegou(d, erro);
 function extrasLidos(d, erro, conta) { APP.conta = conta; EXTRA.chegou(d, erro); }
-// Mostra a parte da conta se estiver ligada, se tiver de se entrar outra vez ou se este dia já tiver sido lido.
+// Shows the account part if it is connected, if you have to sign in again, or if this day has already been read.
 const comConta = d => APP.conta.ligada || APP.conta.recusada || !!EXTRA.de(d);
 const convite = (pai, texto) => { if (APP.chaves.garmin && !APP.conta.ligada) el("button", texto + " ›", pai, "simples").onclick = () => { abrir("definicoes"); scrollTo(0, $("conta").offsetTop - 76); }; };
 const hora = m => { m = ((Math.round(m) % 1440) + 1440) % 1440; return String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0"); };
-// Curva ao longo das horas. o: {a, b, cor, unid, faixas: [{a, b, cor, nome}], lo, hi, area, buraco, folga, titulo}; em barras: {barras: minutos de cada uma, corDe, todos: os pontos para a tabela}
+// Curve through the hours. o: {a, b, cor, unid, faixas: [{a, b, cor, nome}], lo, hi, area, buraco, folga, titulo}; as bars: {barras: minutes in each one, corDe, todos: the points for the table}
 function curva(pai, pontos, o) {
   const v = pontos.filter(q => q[0] >= o.a && q[0] <= o.b); if (v.length < (o.barras ? 1 : 2)) { el("p", o.vazio || "Sem registos nesta parte do dia.", pai, "nota"); return; }
   const faixas = (o.faixas || []).map(f => ({ ...f, a: Math.max(o.a, f.a), b: Math.min(o.b, f.b) })).filter(f => f.b > f.a), nomes = [...new Map(faixas.map(f => [f.nome, f.cor]))];
@@ -393,13 +432,13 @@ function curva(pai, pontos, o) {
   g.addEventListener("pointerdown", mover); g.addEventListener("pointermove", mover);
   const det = el("details", null, pai); el("summary", "Ver tabela ›", det); det.addEventListener("toggle", () => { if (!det.open || det.children.length > 1) return; if (o.tabela) return tabela(el("div", null, det), ...o.tabela()); const h = {}; (o.todos || v).forEach(q => (h[Math.floor(q[0] / 60)] ??= []).push(q[1])); tabela(el("div", null, det), ["Hora", "Média", "Mín.", "Máx."], Object.keys(h).map(Number).sort((a, b) => a - b).map(k => [hora(k * 60), n1(Math.round(media(h[k]))), n1(Math.min(...h[k])), n1(Math.max(...h[k]))])); });
 }
-// As noites e os treinos que caem num dia, para pintar por trás da curva.
+// The nights and workouts that fall on a day, to paint behind the curve.
 function momentos(d) {
   const l = [], x = porDia[d], z = porDia[mais(d, 1)]; if (x?.deitou != null && x.levantou > x.deitou) l.push({ a: x.deitou, b: x.levantou, cor: "var(--sono)", nome: "A dormir", noite: true }); if (z?.deitou < 0) l.push({ a: 1440 + z.deitou, b: 1440 + Math.min(0, z.levantou ?? 0), cor: "var(--sono)", nome: "A dormir" });
   treinos().filter(t => t.data.slice(0, 10) === d).reverse().forEach(t => { const i = +t.data.slice(11, 13) * 60 + +t.data.slice(14, 16), s = t.a?.duracao_s || (t.l && sessaoDe(t.l.data)?.duracao_s); if (s) l.push({ a: i, b: i + s / 60, cor: COR[t.l ? "forca" : t.a.grupo], nome: t.l ? "Treino de força" : t.a.grupo === "corrida" ? "Corrida" : "Atividade", treino: t.l ? nomeTreino(t.l) : t.a.nome }); }); return l;
 }
 const comVespera = (d, c) => [...(curvasDe(mais(d, -1))?.[c] || []).filter(q => q[0] < 1440).map(q => [q[0] - 1440, q[1]]), ...(curvasDe(d)?.[c] || [])];
-// Diz o que se passa enquanto a curva não chega. Devolve true se já há curva para desenhar.
+// Says what is going on while the curve has not arrived. Returns true if there is already a curve to draw.
 function haCurva(s, d, c, vazio, o = BASE) {
   const x = o.de(d); o.pedir(d); if (x?.[c]?.length > 1) return true; if (o.aLer(d)) { const e = el("p", "A ler o dia ao pormenor…", s, "nota"); e.dataset.aler = o.nome; e.style.minHeight = "60px"; }
   else if (o === EXTRA && APP.conta.recusada) { el("p", "O Garmin pediu para entrares outra vez na conta.", s, "nota"); convite(s, "Entrar outra vez"); }
@@ -410,11 +449,11 @@ function curvaFC(s, d, escolhas) {
   let e; if (escolhas && ops.length > 1) { e = el("div", null, s, "escolha"); ops.forEach(([k, nome]) => { const b = el("button", nome, e); b.dataset.k = k; b.onclick = () => { vista = k; faz(); }; }); } const zona = el("div", null, s); zona.style.position = "relative";
   const faz = () => { const [k, nome, a, b] = ops.find(q => q[0] === vista && escolhas) || ops[0]; if (e) [...e.children].forEach(q => q.setAttribute("aria-pressed", q.dataset.k === k)); zona.replaceChildren(); const todos = comVespera(d, "fc").filter(q => q[0] >= a && q[0] <= b), v = todos.map(q => q[1]); if (escolhas && v.length) { const l = el("p", null, zona, "nota"); l.append("Média "); el("b", n1(Math.round(media(v))), l); l.append(" · mín. "); el("b", n1(Math.min(...v)), l); l.append(" · máx. "); el("b", n1(Math.max(...v)), l); l.append(" bpm"); } curva(zona, todos, { a, b, cor: "var(--fc)", unid: " bpm", faixas: ms, titulo: "Frequência cardíaca, " + nome.toLowerCase(), folga: 40, alto: escolhas ? 220 : 170 }); if (a < 0) pedirCurvas(mais(d, -1)); }; faz();
 }
-// Uma barra partida em bocados e a legenda com os valores.
+// A bar split into pieces and the legend with the values.
 function repartido(pai, partes, f) { const l = partes.filter(x => x[1] > 0), t = l.reduce((s, x) => s + x[1], 0); if (!t) return; const b = el("div", null, pai, "reparte"); l.forEach(([, v, cor]) => { const i = pinta(el("i", null, b), cor); i.style.flex = v / t; }); partes.forEach(([nome, v, cor]) => { if (v == null) return; const e = el("div", null, pai, "legal"), n = el("span", null, e); pinta(el("i", null, n, "ponto"), cor); n.append(nome); const d = el("span", null, e); el("b", f(v), d); el("small", ` ${Math.round(v / t * 100)} %`, d); }); }
-// ---------- o que só vem com a conta Garmin
+// ---------- what only comes with the Garmin account
 const fimDoDia = (d, ultimo) => d === HOJE ? Math.min(1440, Math.max(720, Math.ceil(ultimo / 180) * 180)) : 1440;
-// Junta pontos [minuto, valor] em blocos com a mesma duração; cada bloco fica no seu meio.
+// Groups [minute, value] points into blocks of equal length; each block sits at its middle.
 function blocos(l, n, junta) { const m = {}; l.forEach(([t, v]) => (m[Math.floor(t / n)] ??= []).push(v)); return Object.keys(m).map(Number).sort((a, b) => a - b).map(k => [(k + .5) * n, junta(m[k])]); }
 const NIVEIS_STRESS = ["repouso", "baixo", "médio", "alto"], nivelStress = v => v <= 25 ? 0 : v <= 50 ? 1 : v <= 75 ? 2 : 3;
 function curvaStress(s, d) {
@@ -424,7 +463,7 @@ function passosPorHora(s, d) {
   const l = blocos(EXTRA.de(d).passos.filter(q => q[0] >= 0 && q[0] < 1440), 60, v => v.reduce((a, b) => a + b, 0)), hi = Math.max(100, ...l.map(q => q[1])), p = passoBonito(hi / 4);
   curva(s, l, { a: 0, b: fimDoDia(d, l.at(-1)[0] + 30), lo: 0, hi: Math.ceil(hi / p) * p, barras: 60, cor: "var(--passos)", unid: " passos", eixo: v => v >= 1e3 ? n1(v / 1e3, 1) + "k" : n1(v), faixas: momentos(d), titulo: "Passos por hora", tabela: () => [["Hora", "Passos"], l.map(q => [hora(q[0] - 30), n1(q[1])])] });
 }
-// As fases da noite, uma linha por fase, da mais leve à mais profunda.
+// The stages of the night, one row per stage, from the lightest to the deepest.
 const LINHAS_SONO = [[3, "Acordado", "var(--c3)"], [2, "REM", "var(--rem)"], [1, "Leve", "var(--leve)"], [0, "Profundo", "var(--profundo)"]];
 function noite(pai, l) {
   const a = l[0][0], b = l.at(-1)[1], tela = el("div", null, pai), L = Math.max(260, tela.clientWidth), T = 34, m = { e: 66, d: 8, c: 4, b: 24 }, A = m.c + 4 * T + m.b, x = t => m.e + (t - a) / (b - a) * (L - m.e - m.d), fila = n => LINHAS_SONO.findIndex(q => q[0] === n), y = k => m.c + k * T;
@@ -440,7 +479,7 @@ function noite(pai, l) {
 }
 const PROVAS = ["5 km", "10 km", "Meia maratona", "Maratona"], previsoes = () => APP.previsoes?.dias || []; let prova = 0;
 const tempoProva = s => { s = Math.round(s); return s >= 3600 ? `${Math.floor(s / 3600)}:${String(Math.floor(s % 3600 / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}` : mmss(s); };
-// A previsão de agora em cada distância, com a de há um mês.
+// The current prediction for each distance, with the one from a month ago.
 function quadrosProvas(p, ir) {
   const l = previsoes(), u = l.at(-1), antes = l.findLast(q => q[0] <= mais(u[0], -28));
   quadros(p, PROVAS.map((nome, k) => [nome, u[k + 1], antes?.[k + 1], k]).filter(q => q[1]).map(([nome, v, a, k]) => { const dif = a == null ? null : Math.round(v) - Math.round(a); return [nome, tempoProva(v), "corrida", "var(--c1)", dif == null ? null : !dif ? "igual há um mês" : `${dif < 0 ? "−" : "+"}${tempoProva(Math.abs(dif))} num mês`, ir && (() => { prova = k; ir(); })]; }));
@@ -448,7 +487,7 @@ function quadrosProvas(p, ir) {
 const vo2s = () => { const v = {}; G.atividades.forEach(a => { if (a.vo2) v[a.inicio.slice(0, 10)] = a.vo2; }); G.dias.forEach(d => { if (d.vo2) v[d.dia] = d.vo2; }); return v; };
 const esforco = x => x?.int_moderada == null && x?.int_vigorosa == null ? null : (x.int_moderada || 0) + 2 * (x.int_vigorosa || 0), semanaDe = d => [0, 1, 2, 3, 4, 5, 6].map(k => mais(segunda(d), k));
 const um = (nome, cor) => v => [{ nome, cor, v: Object.values(v)[0] }];
-// Tudo o que tem um valor por dia e se desenha ao longo do tempo.
+// Everything that has one value per day and is drawn over time.
 const EVOLUCAO = {
   sono: { titulo: "Sono", nota: "Horas por noite.", ic: "sono", cor: "var(--sono)", nomes: ["profundo", "rem", "leve"], series: v => FASES.map(z => ({ nome: z.nome, cor: z.cor, v: v[z.c] })), o: { chave: "sono", tipo: "barras", fmt: horas } },
   sono_nota: { titulo: "Nota do sono", nota: "De 0 a 100, dada pelo Garmin.", ic: "sono", cor: "var(--sono)", nomes: ["sono_nota"], series: um("Nota", "var(--sono)"), o: { folga: 20 } },
@@ -469,7 +508,7 @@ function evolucao(p, qual, titulo, ir, abreDia) {
   const s = cartao(p, titulo || t.titulo, null, t.ic, t.cor, x == null || !ir ? null : f(x) + (o.unid || ""), md == null || !ir ? null : "média " + f(md)); if (ir) toca(s.querySelector(".topo"), ir);
   el("p", t.nota + (o.meta ? " A linha tracejada é a tua meta." : "") + (d.semanal ? " Médias semanais." : ""), s, "nota"); grafico(s, d.dias, t.series(d.v), { titulo: t.titulo, semanal: d.semanal, ...o, banda: o.banda && o.banda(d.v), abreDia: d.semanal ? null : abreDia });
 }
-// Média, comparação e extremos do período escolhido.
+// Average, comparison and extremes for the chosen period.
 function numeros(p, c, f, k, d, opc = {}) {
   const n = Math.min(periodo, 3650), val = (a, b) => { const l = []; for (let i = a; i >= b; i--) { if (!i && opc.semHoje) break; const q = mais(HOJE, -i), v = porDia[q]?.[c]; if (v != null) l.push([q, v]); } return l; }, agora = val(n - 1, 0); if (agora.length < 2) return; const m = media(agora.map(q => q[1])), antes = val(2 * n - 1, n), ma = antes.length >= Math.min(5, n / 2) ? media(antes.map(q => q[1])) : null, min = agora.reduce((a, b) => b[1] < a[1] ? b : a), max = agora.reduce((a, b) => b[1] > a[1] ? b : a), casas = c === "sono" ? 60 : c === "peso" ? 10 : 1, certo = v => Math.round(v * casas) / casas, dif = ma == null ? null : certo(certo(m) - certo(ma)), ir = q => () => { pilha.at(-1).id = k + "|" + q; desenhar(); scrollTo(0, 0); };
   quadros(p, [[opc.media || "Média", f(m), opc.ic, opc.cor, `${agora.length} ${agora.length === 1 ? "dia" : "dias"} com dados`], ...(ma == null ? [] : [["Antes", f(ma), "calendario", "var(--c3)", !dif ? "igual" : `agora ${dif > 0 ? "▲" : "▼"} ${f(Math.abs(dif))}`]]), [opc.min || "Mais baixo", f(min[1]), "subida", "var(--c3)", curto(min[0]), ir(min[0])], [opc.max || "Mais alto", f(max[1]), "trofeu", "var(--passos)", curto(max[0]), ir(max[0])]]);
@@ -511,7 +550,7 @@ const METRICAS = {
       const s = cartao(p, PROVAS[prova], "Mais alto é mais rápido.", "tendencia", "var(--c1)"); grafico(s, ds, [{ nome: PROVAS[prova], cor: "var(--c1)", v: ds.map(d => m[d] ?? null) }], { titulo: "Previsão de tempo, " + PROVAS[prova], inverte: true, ligar: true, folga: 60, passos: [15, 30, 60, 120, 300, 600, 900, 1800, 3600], margem: Math.max(...l.map(q => q[prova + 1] || 0)) >= 3600 ? 56 : 44, fmt: tempoProva, eixo: tempoProva, vazio: "Sem previsões neste período." }); } },
   peso: { nome: "Peso", ic: "peso", cor: "var(--c1)", c: "peso", fmt: v => n1(v, 1) + " kg", semDia: true, evo: ["peso"], texto: "Vem do que registas na app do Garmin ou numa balança ligada. Oscila de dia para dia com água e comida: olha para a tendência.", dia(p) { const x = G.dias.findLast(q => q.peso != null); if (!x) return [null]; mosaico(p, [["Última pesagem", x.peso, v => n1(v, 1) + " kg", "peso", "var(--c1)", quandoFoi(x.dia)]]); return [1]; } },
 };
-// Quadros a partir de [nome, valor, formato, ícone, cor, nota, página]; os que não têm valor não aparecem.
+// Tiles from [name, value, format, icon, colour, note, page]; those without a value are not shown.
 function mosaico(p, l, d) { const q = l.filter(x => x[1] != null && x[1] !== false).map(([n, v, f, ic, cor, s, k]) => [n, f(v), ic, cor, s, k && (() => abreM(k, d))]); if (q.length) quadros(p, q); }
 function maisDoDia(p) {
   const x = porDia[DIA] || {}, sem = semanaDe(DIA).filter(d => d <= DIA).map(d => esforco(porDia[d])).filter(v => v != null), v = vo2s(), kv = Object.keys(v).filter(d => d <= DIA).sort().at(-1), pk = G.dias.findLast(d => d.peso != null && d.dia <= DIA), i = G.idade, idade = DIA === HOJE ? i?.fisica : x.idade_fisica;
@@ -546,14 +585,14 @@ const PAGINAS = {
         if (st != null) medida(s, { nome: "Stress", ic: "stress", cor: "var(--stress)", v: st, ir: () => abreM("stress", diaCom("stress")), escala: ["repouso", "baixo", "médio", "alto"] }); }
       maisDoDia(p);
       if (!G.dias.length) semDados(p, "Recuperação");
-    } else semDados(p, "Recuperação");
+    } else { if (DIA === HOJE) destaques(p); plCartaoHoje(p); semDados(p, "Recuperação"); }
     const todos = treinos(), seg = segunda(DIA), entre = (a, b) => todos.filter(t => t.data.slice(0, 10) >= a && t.data.slice(0, 10) < b), esta = entre(seg, mais(seg, 7)), ant = entre(mais(seg, -7), seg), grupo = t => t.l ? "forca" : t.a.grupo;
     let s = cartao(p, seg === segunda(HOJE) ? "Esta semana" : "Semana de " + curto(seg), null, "calendario", "var(--c1)", esta.length === 1 ? "1 treino" : esta.length + " treinos"); const g = el("div", null, s, "sem");
     [0, 1, 2, 3, 4, 5, 6].forEach(k => { const d = mais(seg, k), c = el("div", null, g, d === DIA ? "hoje" : ""), gs = [...new Set(esta.filter(t => t.data.slice(0, 10) === d).map(grupo))]; c.append("STQQSSD"[k]); c.setAttribute("aria-label", DIAS[(k + 1) % 7] + ": " + (gs.map(x => NOMES[x]).join(" e ") || "sem treino")); gs.length ? gs.forEach(x => icone(x, pinta(el("i", null, c, "cheio"), COR[x]))) : el("i", null, c, d > HOJE ? "futuro" : ""); });
     const total = (l, f) => l.reduce((s, t) => s + (f(t) || 0), 0), usados = [["Força", t => t.l?.volume / 1e3, v => n1(v, 1) + " t", COR.forca], ["Distância", t => t.a?.km, v => n1(v, 1) + " km", COR.corrida], ["Tempo no relógio", t => t.a?.duracao_s, hhmm, "var(--bateria)"]].map(([n, f, t, c]) => [n, total(esta, f), total(ant, f), t, c]).filter(x => x[1] || x[2]);
     usados.forEach(([n, a, b, t, c]) => barra(s, n, t(a), a, Math.max(a, b), c, { v: b, texto: "antes " + t(b) })); if (usados.length) el("p", "A barra cinzenta é a semana passada inteira.", s, "nota fim"); else el("p", "Ainda sem treinos nestas duas semanas.", s, "nota");
-    const mostra = DIA === HOJE ? todos.slice(0, 5) : todos.filter(t => t.data.slice(0, 10) === DIA); s = cartao(p, DIA === HOJE ? "Últimos treinos" : "Treinos deste dia"); if (!mostra.length) el("p", DIA === HOJE ? "Ainda nenhum." : "Nenhum.", s, "nota"); mostra.forEach(t => linhaTreino(s, t));
-    if (todos.length || G.dias.length) { const b = el("button", null, el("section", null, p), "destaque"); b.style.cssText = "border:0;padding:0"; chip("calendario", "var(--c1)", b); const x = el("div", null, b); el("b", "Resumo de " + MESES[+DIA.slice(5, 7) - 1], x); el("span", "Treinos, recordes e sono do mês ›", x); b.onclick = () => abrir("mes", DIA.slice(0, 7)); }
+    const mostra = DIA === HOJE ? todos.slice(0, 5) : todos.filter(t => t.data.slice(0, 10) === DIA); s = cartao(p, DIA === HOJE ? "Últimos treinos" : "Treinos deste dia"); if (!mostra.length) el("p", DIA === HOJE ? "Ainda nenhum." : "Nenhum.", s, "nota"); if (!todos.length && APP.registo.ligado) rgBotao(s); mostra.forEach(t => linhaTreino(s, t));
+    if (todos.length || G.dias.length) { const b = el("button", null, el("section", null, p), "destaque"); b.style.cssText = "border:0;padding:0;min-height:44px"; chip("calendario", "var(--c1)", b); const x = el("div", null, b); el("b", "Resumo de " + MESES[+DIA.slice(5, 7) - 1], x); el("span", "Treinos, recordes e sono do mês ›", x); b.onclick = () => abrir("mes", DIA.slice(0, 7)); }
     el("p", "São estimativas feitas com regras simples. Não são conselhos médicos.", p, "nota");
   },
   Recuperação(p) {
@@ -562,7 +601,7 @@ const PAGINAS = {
   },
   Carga(p) {
     if (!G.carga.length) return semDados(p, "Carga de treino");
-    const pouco = G.carga.length < 42, u = G.carga.at(-1), max = Math.max(1, ...G.carga.map(c => Math.max(c.fisica, c.fadiga))); if (pouco) el("div", `Só há ${G.carga.length} dias de atividades. A forma física demora cerca de 6 semanas a ficar fiável.`, p, "aviso");
+    const pouco = G.carga.length < 42, u = G.carga.at(-1), max = Math.max(1, ...G.carga.map(c => Math.max(c.fisica, c.fadiga))); if (pouco) el("div", `Só há ${G.carga.length === 1 ? "1 dia" : G.carga.length + " dias"} de atividades. A forma física demora cerca de 6 semanas a ficar fiável.`, p, "aviso");
     let s = el("section", null, p); if (!pouco) mostrador(s, u.frescura); barra(s, "Forma física", n1(u.fisica), u.fisica, max, "var(--c1)"); barra(s, "Fadiga", n1(u.fadiga), u.fadiga, max, "var(--c2)"); el("p", "Forma é o que treinaste em média nos últimos 42 dias; fadiga, nos últimos 7. A frescura é a diferença.", s, "nota fim");
     escolherPeriodo(p); const dias = eixo(G.carga[0].dia), m = Object.fromEntries(G.carga.map(c => [c.dia, c])), v = c => dias.map(d => m[d]?.[c] ?? null);
     s = cartao(p, "Forma física e fadiga", "É uma estimativa pelos minutos em cada zona de frequência cardíaca, por isso não é igual à dos relógios Garmin que a têm.", "tendencia", "var(--c1)");
@@ -586,11 +625,11 @@ const PAGINAS = {
     lista(cartao(p, "Todas"), [...l].reverse().map(a => ({ data: a.inicio, a })));
   },
   Força(p) {
-    if (!APP.lyfta.length) { const s = cartao(p, "Força", APP.chaves.lyfta ? "Ainda não há treinos do Lyfta." : "Aqui aparecem os treinos que registas no Lyfta. Se não o usas, a app funciona na mesma só com o Garmin.", "forca", COR.forca); if (!APP.chaves.lyfta) el("button", "Ligar o Lyfta", s, "simples").onclick = () => abrir("definicoes"); return; }
-    const porData = {}; APP.lyfta.forEach(t => { const d = t.data.slice(0, 10); porData[d] = porData[d] ? { v: porData[d].v + t.volume, nome: porData[d].nome + " + " + nomeTreino(t) } : { v: t.volume, nome: nomeTreino(t) }; });
-    let s = cartao(p, "Músculos", "Séries por semana. A zona verde, 10 a 20, é a que os estudos apontam para ganhar músculo. Toca num músculo para o abrir.", "corpo", COR.forca); const e7 = el("div", null, s, "escolha"); [[7, "Últimos 7 dias"], [28, "Média do mês"]].forEach(([n, t]) => { const b = el("button", t, e7); b.setAttribute("aria-pressed", janela === n); b.onclick = () => { janela = n; const y = scrollY; desenhar(); scrollTo(0, y); }; });
-    const musc = seriesPorMusculo(APP.lyfta.filter(t => t.data >= mais(HOJE, 1 - janela))); Object.keys(musc).forEach(m => musc[m] = musc[m] * 7 / janela); const usual = seriesPorMusculo(APP.lyfta.filter(t => t.data >= mais(HOJE, -55))); corpo(s, musc);
-    Object.keys(MUSCULOS).filter(m => musc[m] || usual[m] >= 8).forEach(m => balaMusculo(s, m, musc[m] || 0, Math.max(24, ...Object.values(musc)))); if (!Object.keys(usual).length) el("p", "Sem treinos nas últimas 8 semanas.", s, "nota"); el("p", "Cada série conta 1 para o músculo principal e meia para os que ajudam. O músculo é deduzido do nome do exercício.", s, "nota fim");
+    if (rgForca(p)) return;
+    plForcaTopo(p); const porData = {}; APP.lyfta.forEach(t => { const d = t.data.slice(0, 10); porData[d] = porData[d] ? { v: porData[d].v + t.volume, nome: porData[d].nome + " + " + nomeTreino(t) } : { v: t.volume, nome: nomeTreino(t) }; });
+    let s = cartao(p, "Músculos", "Séries por semana. A zona verde, 10 a 20, é a que os estudos apontam para ganhar músculo. Toca num músculo para o abrir.", "corpo", COR.forca); const e7 = el("div", null, s, "escolha"); [[7, "7 dias"], [28, "Mês"], [0, "Prontos hoje"]].forEach(([n, t]) => { const b = el("button", t, e7); b.setAttribute("aria-pressed", janela === n); b.onclick = () => { janela = n; const y = scrollY; desenhar(); scrollTo(0, y); }; });
+    if (!janela) plProntos(s); else { const musc = seriesPorMusculo(APP.lyfta.filter(t => t.data >= mais(HOJE, 1 - janela))); Object.keys(musc).forEach(m => musc[m] = musc[m] * 7 / janela); const usual = seriesPorMusculo(APP.lyfta.filter(t => t.data >= mais(HOJE, -55))); corpo(s, musc);
+    Object.keys(MUSCULOS).filter(m => musc[m] || usual[m] >= 8).forEach(m => balaMusculo(s, m, musc[m] || 0, Math.max(24, ...Object.values(musc)))); if (!Object.keys(usual).length) el("p", "Sem treinos nas últimas 8 semanas.", s, "nota"); el("p", "Cada série conta 1 para o músculo principal e meia para os que ajudam. O músculo é deduzido do nome do exercício.", s, "nota fim"); }
     if (RECORDES.length) { s = cartao(p, "Recordes", null, "trofeu", "var(--passos)", n1(RECORDES.filter(r => r.data >= mais(HOJE, -29)).length), "em 30 dias"); RECORDES.slice(0, 4).forEach(r => { const b = el("button", null, s, "linha"), m = el("div", null, b, "meio"); el("b", r.nome, m); el("span", quandoFoi(r.data.slice(0, 10)), m); const d = el("div", null, b, "dir"); el("b", `${n1(r.x[1], 2)} kg × ${r.x[2]}`, d); el("span", `+${n1(r.x[3] - r.antes, 1)} kg no 1RM`, d); b.onclick = () => abrir("exercicio", r.nome); }); }
     s = cartao(p, "Dias de treino", "As últimas 16 semanas. Toca num dia para ver o treino.", "calendario", COR.forca); calendario(s, porData);
     escolherPeriodo(p); const ini = inicioPeriodo(), l = APP.lyfta.filter(t => t.data >= ini), fcs = APP.sessoes.filter(s => s.data >= ini).length;
@@ -606,21 +645,21 @@ function lista(s, itens) { itens.slice(0, quantos).forEach(t => linhaTreino(s, t
 
 function barrasZona(s, z) { const total = z.reduce((x, y) => x + y, 0), top = Math.max(...z); z.forEach((v, i) => { const d = el("div", null, s, "zona"); el("span", "Zona " + (i + 1), d); const b = el("i", null, el("div", null, d)); b.style.width = v / top * 100 + "%"; b.style.background = `var(--z${i + 1})`; el("span", hhmm(v), d).title = Math.round(v / total * 100) + "%"; }); }
 function zonas(p, a) { if (!a?.zonas_s?.some(Boolean)) return; const s = cartao(p, "Tempo em cada zona", null, "coracao", "var(--fc)"); barrasZona(s, a.zonas_s); el("p", `Carga estimada: ${ou(a.carga)}. Zona 1 é a mais leve.`, s, "nota fim"); }
-const irPara = nome => ir(nome); // dentro das páginas há variáveis chamadas "ir"
+const irPara = nome => ir(nome); // inside the pages there are variables called "ir"
 const DETALHES = {
   metrica: { titulo: id => METRICAS[id.split("|")[0]].nome, ver: verMetrica },
   atividade: { titulo: id => G.atividades.find(a => a.id == id)?.nome || "Atividade", ver(p, id) {
     const a = G.atividades.find(a => a.id == id); if (!a) return; el("p", dma(a.inicio), p, "nota");
     quadros(p, [...(a.km ? [["Distância", ou(a.km, " km", 2), "distancia", "var(--bateria)"]] : []), ["Tempo", hhmm(a.movimento_s), "tempo", "var(--sono)"], ...(a.grupo === "corrida" && ritmo(a) ? [["Ritmo", ritmo(a) + " /km", "corrida", "var(--c1)"]] : []), ...(a.fc_media ? [["FC média", ou(a.fc_media, " bpm"), "coracao", "var(--fc)"]] : []), ...(a.fc_max ? [["FC máxima", ou(a.fc_max, " bpm"), "coracao", "var(--fc)"]] : []), ...(a.cadencia ? [["Cadência", ou(a.cadencia, " ppm"), "passos", "var(--passos)"]] : []), ...(a.subida ? [["Subida", ou(a.subida, " m"), "subida", "var(--c3)"]] : []), ...(a.calorias ? [["Calorias", ou(a.calorias, " kcal"), "calorias", "var(--c2)"]] : [])]); if (a.duracao_s) { const d = a.inicio.slice(0, 10), i = +a.inicio.slice(11, 13) * 60 + +a.inicio.slice(14, 16), s = cartao(p, "Frequência cardíaca", "Um ponto a cada 2 minutos.", "coracao", "var(--fc)"); if (haCurva(s, d, "fc")) curva(s, curvasDe(d).fc, { a: i, b: i + a.duracao_s / 60, cor: "var(--fc)", unid: " bpm", titulo: "Frequência cardíaca", folga: 40, vazio: "Sem registos nesta atividade." }); } zonas(p, a);
   } },
-  treino: { fonte: d => sessaoDe(d) || APP.chaves.garmin ? "Lyfta e Garmin" : "Lyfta", titulo: d => { const t = APP.lyfta.find(t => t.data === d); return t ? nomeTreino(t) : "Treino"; }, ver(p, d) {
+  treino: { fonte: d => (APP.lyfta.find(t => t.data === d)?.meu ? "Registo da app" : "Lyfta") + (sessaoDe(d) || APP.chaves.garmin ? " e Garmin" : ""), titulo: d => { const t = APP.lyfta.find(t => t.data === d); return t ? nomeTreino(t) : "Treino"; }, ver(p, d) {
     const l = APP.lyfta.find(t => t.data === d), t = sessaoDe(d); if (!l) return; el("p", dma(d), p, "nota"); const rs = RECORDES.filter(r => r.data === d); if (rs.length) { const s = cartao(p, rs.length === 1 ? "Um recorde neste treino" : rs.length + " recordes neste treino", null, "trofeu", "var(--passos)"); rs.forEach(r => linhaRecorde(s, r)); }
-    if (!t) { quadros(p, [["Volume", n1(l.volume) + " kg", "peso", "var(--sono)"], ["Séries", n1(l.series.length), "series", "var(--c1)"]]); el("p", "O relógio não gravou este treino. Se iniciares a atividade Força, vês aqui a frequência cardíaca de cada série.", p, "nota"); if (APP.chaves.garmin) { const s = cartao(p, "Frequência cardíaca nesse dia", "O relógio mede-a o dia todo, a cada 2 minutos.", "coracao", "var(--fc)"); if (haCurva(s, d.slice(0, 10), "fc")) curvaFC(s, d.slice(0, 10)); } series(p, l.series.map(x => ({ exercicio: x[0], peso: x[1], reps: x[2], rm1: x[3] })), false, d); return; }
-    const ds = t.series.map(x => x.descanso_s).filter(v => v != null).sort((a, b) => a - b); if (t.modo === "aproximado") el("div", `O Lyfta tem ${t.n_lyfta} séries e o relógio detetou ${t.n_garmin}. Os valores por série podem estar trocados; os do treino inteiro estão certos.`, p, "aviso");
-    quadros(p, [["FC média", ou(t.fc_media, " bpm"), "coracao", "var(--fc)"], ["FC máxima", ou(t.fc_max, " bpm"), "coracao", "var(--fc)"], ["Duração", t.duracao_s == null ? "–" : hhmm(t.duracao_s), "tempo", "var(--bateria)"], ["Volume", n1(t.volume) + " kg", "peso", "var(--sono)"], ...(t.modo !== "treino" && ds.length ? [["Descanso típico", mmss(ds[Math.floor(ds.length / 2)]), "tempo", "var(--passos)"]] : []), ["Séries", n1(t.n_lyfta), "series", "var(--c1)"]]);
+    if (!t) { quadros(p, [[...volumeDe(l), "peso", "var(--sono)"], ["Séries", n1(l.series.length), "series", "var(--c1)"]]); if (!l.meu || APP.chaves.garmin) el("p", "O relógio não gravou este treino. Se iniciares a atividade Força, vês aqui a frequência cardíaca de cada série.", p, "nota"); if (APP.chaves.garmin) { const s = cartao(p, "Frequência cardíaca nesse dia", "O relógio mede-a o dia todo, a cada 2 minutos.", "coracao", "var(--fc)"); if (haCurva(s, d.slice(0, 10), "fc")) curvaFC(s, d.slice(0, 10)); } series(p, l.series.map(x => ({ exercicio: x[0], peso: x[1], reps: x[2], rm1: x[3], rir: x[4] })), false, d); rgMeu(p, l); return; }
+    const ds = t.series.map(x => x.descanso_s).filter(v => v != null).sort((a, b) => a - b); if (t.modo === "aproximado") el("div", `${l.meu ? "Registaste" : "O Lyfta tem"} ${t.n_lyfta === 1 ? "1 série" : t.n_lyfta + " séries"} e o relógio detetou ${t.n_garmin}. Os valores por série podem estar trocados; os do treino inteiro estão certos.`, p, "aviso");
+    quadros(p, [["FC média", ou(t.fc_media, " bpm"), "coracao", "var(--fc)"], ["FC máxima", ou(t.fc_max, " bpm"), "coracao", "var(--fc)"], ["Duração", t.duracao_s == null ? "–" : hhmm(t.duracao_s), "tempo", "var(--bateria)"], [...volumeDe(l), "peso", "var(--sono)"], ...(t.modo !== "treino" && ds.length ? [["Descanso típico", mmss(ds[Math.floor(ds.length / 2)]), "tempo", "var(--passos)"]] : []), ["Séries", n1(t.n_lyfta), "series", "var(--c1)"]]);
     pulsacao(cartao(p, "Frequência cardíaca", t.modo === "treino" ? "O relógio não separou as séries deste treino, por isso só há valores do treino inteiro." : "As faixas laranja são as séries.", "coracao", "var(--fc)"), t);
-    series(p, t.series, t.modo !== "treino", d); if (t.modo !== "treino") el("p", "O pico conta até 30 s depois da série. A descida é quanto a frequência baixou 60 s depois; negativa quer dizer que ainda subia.", p, "nota");
-    zonas(p, treinos().find(x => x.l?.data === d)?.a);
+    series(p, t.series.map((x, k) => { const y = l.series[k]; return y?.[4] != null && y[0] === x.exercicio && y[2] === x.reps ? { ...x, rir: y[4] } : x; }), t.modo !== "treino", d); if (t.modo !== "treino") el("p", "O pico conta até 30 s depois da série. A descida é quanto a frequência baixou 60 s depois; negativa quer dizer que ainda subia.", p, "nota");
+    zonas(p, treinos().find(x => x.l?.data === d)?.a); rgMeu(p, l);
   } },
   prontidao: { fonte: () => "Conta da app com dados Garmin", titulo: () => "Prontidão", ver(p, dia) {
     const x = PR[dia]; virar(p, nomeDia(dia), dia <= (primeiroDia || HOJE), dia >= HOJE, n => { pilha.at(-1).id = mais(dia, n); const y = scrollY; desenhar(); scrollTo(0, y); }, "Dia"); if (x?.nota == null) cartao(p, null, "Sem nota neste dia: faltam dados da noite."); if (x?.nota != null) { const n = nivel(x.nota), s = pinta(el("section", null, p, "pronto"), n[3]), c = el("div", null, s, "cima"); anelNota(c, n1(x.nota), n[3], x.nota / 100); const t = el("div", null, c); el("b", n[1], t); el("span", n[2], t); }
@@ -628,10 +667,10 @@ const DETALHES = {
     const d = eixo(G.prontidao?.find(q => q.nota != null)?.dia).slice(-Math.min(periodo, 90)); if (d.length > 2) { const s = cartao(p, "Como tem estado", null, "tendencia", "var(--normal)"); grafico(s, d, [{ nome: "Prontidão", cor: "var(--normal)", v: d.map(q => PR[q]?.nota ?? null) }], { titulo: "Prontidão", area: true, fmt: v => n1(v) }); }
     const s = cartao(p, "Como se calcula"); el("p", "É uma média: sono 30 %, HRV 25 %, carga recente 20 %, FC em repouso 15 % e as três noites anteriores 10 %. Quando falta alguma, as outras contam mais. Uma noite igual às tuas dá cerca de 70.", s, "nota"); el("p", "A Garmin tem uma nota parecida, a Prontidão para treinar, só nos relógios mais caros. Esta é uma conta desta app com os dados do teu relógio, por isso não dá os mesmos números.", s, "nota");
   } },
-  mes: { fonte: () => APP.lyfta.length ? "Garmin e Lyfta" : "Garmin", titulo: () => "Resumo do mês", ver(p, id) {
+  mes: { fonte: () => rgFontes(G.dias.length || G.atividades.length || !APP.registo.treinos.length, APP.lyfta), titulo: () => "Resumo do mês", ver(p, id) {
     const outro = k => { const d = new Date(id + "-15"); d.setUTCMonth(d.getUTCMonth() + k); return d.toISOString().slice(0, 7); }, todos = treinos(), primeiro = [todos.at(-1)?.data.slice(0, 7), primeiroDia?.slice(0, 7)].filter(Boolean).sort()[0] || id, v = el("div", null, p, "virar"), vai = k => { pilha.at(-1).id = outro(k); desenhar(); };
     const seta = (d, nome, k, sem) => { const b = el("button", null, v); b.setAttribute("aria-label", nome); svg("path", { d }, svg("svg", { class: "icone", viewBox: "0 0 24 24" }, b)); b.disabled = sem; b.onclick = () => vai(k); }; seta("M15 5l-7 7 7 7", "Mês anterior", -1, id <= primeiro); el("b", MESES[+id.slice(5) - 1] + " de " + id.slice(0, 4), v); seta("M9 5l7 7-7 7", "Mês seguinte", 1, id >= HOJE.slice(0, 7));
-    // Num mês a meio, compara com os mesmos dias do mês anterior.
+    // In a month under way, compares with the same days of the month before.
     const ate = id === HOJE.slice(0, 7) ? HOJE.slice(8) : "31", do_ = m => todos.filter(t => t.data.slice(0, 7) === m && t.data.slice(8, 10) <= ate), a = do_(id), b = do_(outro(-1)), dias = m => G.dias.filter(d => d.dia.slice(0, 7) === m && d.dia.slice(8) <= ate), soma2 = (l, f) => l.reduce((s, t) => s + (f(t) || 0), 0), rec = m => RECORDES.filter(r => r.data.slice(0, 7) === m && r.data.slice(8, 10) <= ate);
     const cal = el("section", null, p), g = el("div", null, cal, "mes"), varios = el("div"); varios.setAttribute("aria-live", "polite"); varios.style.marginTop = "12px"; [..."STQQSSD"].forEach(x => el("div", x, g, "cab")); for (let k = (new Date(id + "-01").getUTCDay() + 6) % 7; k > 0; k--) el("div", null, g, "fora"); const total = new Date(Date.UTC(+id.slice(0, 4), +id.slice(5), 0)).getUTCDate(), aqui = todos.filter(t => t.data.slice(0, 7) === id);
     for (let k = 1; k <= total; k++) { const d = id + "-" + String(k).padStart(2, "0"), gs = [...new Set(aqui.filter(t => t.data.slice(0, 10) === d).map(t => t.l ? "forca" : t.a.grupo))], c = el("div", gs.length ? null : k, g, gs.length ? "cheio" : ""); if (gs.length) { pinta(c, COR[gs[0]]); if (gs.includes("corrida") && gs.includes("forca")) c.classList.add("dois"); icone(gs[0], c); const doDia = aqui.filter(t => t.data.slice(0, 10) === d).reverse(); toca(c, () => { if (doDia.length === 1) return abreTreino(doDia[0]); varios.replaceChildren(); el("b", nomeDia(d), varios); doDia.forEach(t => linhaTreino(varios, t)); }, true); c.setAttribute("aria-label", `${k} de ${MESES[+id.slice(5) - 1]}: ${gs.map(x => NOMES[x]).join(" e ")}`); } }
@@ -640,10 +679,10 @@ const DETALHES = {
     const r = rec(id); if (r.length) { const s = cartao(p, "Recordes", null, "trofeu", "var(--passos)"); r.slice(0, 8).forEach(x => linhaRecorde(s, x)); }
     const m = seriesPorMusculo(aqui.filter(t => t.l).map(t => t.l)), ms = Object.entries(m).sort((x, y) => y[1] - x[1]); if (ms.length) { const s = cartao(p, "Músculos mais treinados", "Séries neste mês.", "corpo", COR.forca); const sem = Math.max(1, (id === HOJE.slice(0, 7) ? +HOJE.slice(8) : total) / 7); corpo(s, Object.fromEntries(ms.map(([k, v]) => [k, v / sem]))); ms.slice(0, 6).forEach(([k, v]) => tocaBarra(barra(s, MUSCULOS[k], n1(v, 1), v, ms[0][1], COR.forca), () => abrir("musculo", k))); }
   } },
-  exercicio: { fonte: () => "Lyfta", titulo: nome => nome, ver(p, nome) {
+  exercicio: { fonte: nome => rgFontes(false, APP.lyfta.filter(t => t.series.some(x => x[0] === nome))) || "Lyfta", titulo: nome => nome, ver(p, nome) {
     const l = sessoesDe(nome); if (!l.length) { cartao(p, null, "Já não há treinos com este exercício."); return; }
     const modo = modoDe(l), u = l.at(-1), forte = l.reduce((m, x) => !m || (x.peso[1] || 0) > (m.peso[1] || 0) || x.peso[1] === m.peso[1] && x.peso[2] > m.peso[2] ? x : m, null), comValor = l.filter(x => modo.valor(x) != null), v = comValor.at(-1), melhor = comValor.reduce((m, x) => !m || modo.valor(x) > modo.valor(m) ? x : m, null), dia = x => x.data.slice(0, 10);
-    quadros(p, [[modo.nome, modo.fmt(modo.valor(v)), "tendencia", COR.forca, modo.valor(melhor) === modo.valor(v) ? "é o teu melhor" : "melhor: " + modo.fmt(modo.valor(melhor))], ...(modo.id === "rm" ? [["Maior peso", n1(forte.peso[1], 2) + " kg", "trofeu", "var(--passos)", `${forte.peso[2]} reps, em ${dma(dia(forte))}`]] : [["Séries", n1(l.reduce((a, x) => a + x.s.length, 0)), "series", "var(--sono)", "no total"]]), ["Treinos", n1(l.length), "calendario", "var(--c1)", "desde " + dma(dia(l[0]))], ["Última vez", nomeDia(dia(u)), "forca", COR.forca, serieCurta(u.melhor), () => abrir("treino", u.data)]]);
+    plCartaoVez(p, nome); quadros(p, [[modo.nome, modo.fmt(modo.valor(v)), "tendencia", COR.forca, modo.valor(melhor) === modo.valor(v) ? "é o teu melhor" : "melhor: " + modo.fmt(modo.valor(melhor))], ...(modo.id === "rm" ? [["Maior peso", n1(forte.peso[1], 2) + " kg", "trofeu", "var(--passos)", `${forte.peso[2]} ${forte.peso[2] === 1 ? "rep" : "reps"}, em ${dma(dia(forte))}`]] : [["Séries", n1(l.reduce((a, x) => a + x.s.length, 0)), "series", "var(--sono)", "no total"]]), ["Treinos", n1(l.length), "calendario", "var(--c1)", "desde " + dma(dia(l[0]))], ["Última vez", nomeDia(dia(u)), "forca", COR.forca, serieCurta(u.melhor), () => abrir("treino", u.data)]]);
     const ms = musculosDe(nome); if (ms.length) { const s = cartao(p, "Músculos"), d = el("div", null, s, "lado"); corpo(d, Object.fromEntries(ms.map((m, k) => [m, k ? 3 : 15])), n => ms[0] === n ? "principal" : ms.includes(n) ? "ajuda" : "não entra"); const t = el("div", null, d); ms.forEach((m, k) => { const b = el("button", MUSCULOS[m], t, "simples"), x = el("small", k ? "ajuda" : "principal", b); el("span", "›", x, "ir").setAttribute("aria-hidden", "true"); b.onclick = () => abrir("musculo", m); }); }
     escolherPeriodo(p); const pd = {}; l.forEach(x => { const y = modo.valor(x), d = dia(x); if (y != null && (!pd[d] || y > modo.valor(pd[d]))) pd[d] = x; }); const ds = Object.keys(pd).sort(), e = ds.length ? eixo(ds[0]) : [];
     let s = cartao(p, modo.nome, modo.nota, "tendencia", COR.forca); grafico(s, e, [{ nome: modo.nome, cor: COR.forca, v: e.map(d => pd[d] ? modo.valor(pd[d]) : null) }], { titulo: `${modo.nome}, ${nome}`, ligar: true, pontos: 25, folga: modo.id === "reps" ? 4 : 5, fmt: modo.fmt, extra: e.map(d => pd[d] && modo.id === "rm" && serieCurta(pd[d].melhor)), vazio: "Não fizeste este exercício neste período." });
@@ -652,17 +691,17 @@ const DETALHES = {
     const r = RECORDES.filter(x => x.nome === nome); if (r.length) { s = cartao(p, "Recordes", "Sempre que o 1RM estimado passou o melhor até aí.", "trofeu", "var(--passos)", n1(r.length)); r.slice(0, 5).forEach(x => { const b = linhaLarga(s, nomeDia(x.data.slice(0, 10)), `+${n1(x.x[3] - x.antes, 1)} kg no 1RM`, serieCurta(x.x), null, () => abrir("treino", x.data)); b.classList.remove("larga"); }); }
     s = cartao(p, "Todas as vezes", null, "series", "var(--c1)"); [...l].reverse().slice(0, quantos).forEach(x => linhaLarga(s, nomeDia(dia(x)), seriesCurtas(x.s), modo.valor(x) == null ? "–" : modo.fmt(modo.valor(x)), modo.curto, () => abrir("treino", x.data))); if (l.length > quantos) maisLinhas(s, l.length - quantos, () => quantos += 30);
   } },
-  musculo: { fonte: () => "Lyfta", titulo: m => MUSCULOS[m], ver(p, m) {
+  musculo: { fonte: () => rgFontes(false, APP.lyfta) || "Lyfta", titulo: m => MUSCULOS[m], ver(p, m) {
     const conta = n => { const k = musculosDe(n).indexOf(m); return k < 0 ? 0 : k ? .5 : 1; }, desde = n => APP.lyfta.filter(t => t.data >= mais(HOJE, 1 - n)), porTreino = t => t.series.reduce((s, x) => s + conta(x[0]), 0), total = ts => ts.reduce((s, t) => s + porTreino(t), 0);
     const sete = total(desde(7)), mes = total(desde(28)) / 4, com = APP.lyfta.filter(porTreino), principal = com.filter(t => t.series.some(x => conta(x[0]) === 1)), u = principal.at(-1) || com.at(-1), n = Math.round(sete * 2) / 2;
-    const s0 = el("section", null, p), d = el("div", null, s0, "lado"); corpo(d, { [m]: sete || .1 }, k => k === m ? n1(sete, 1) + " séries" : "abrir"); const t0 = el("div", null, d); el("b", n1(n, 1) + (n === 1 ? " série" : " séries"), t0, "grande"); el("p", "nos últimos 7 dias", t0, "nota"); el("p", !com.length ? "Ainda sem treinos deste músculo no Lyfta." : sete > 20 ? "Acima da zona de 10 a 20, a que os estudos apontam para ganhar músculo." : sete >= 10 ? "Na zona de 10 a 20, a que os estudos apontam para ganhar músculo." : "Abaixo da zona de 10 a 20, a que os estudos apontam para ganhar músculo.", t0).style.cssText = "font-size:14.5px;margin:0"; if (!com.length) return;
+    const s0 = el("section", null, p), d = el("div", null, s0, "lado"); corpo(d, { [m]: sete || .1 }, k => k === m ? sete === 1 ? "1 série" : n1(sete, 1) + " séries" : "abrir"); const t0 = el("div", null, d); el("b", n1(n, 1) + (n === 1 ? " série" : " séries"), t0, "grande"); el("p", "nos últimos 7 dias", t0, "nota"); el("p", !com.length ? "Ainda sem treinos deste músculo" + (APP.registo.ligado ? "." : " no Lyfta.") : sete > 20 ? "Acima da zona de 10 a 20, a que os estudos apontam para ganhar músculo." : sete >= 10 ? "Na zona de 10 a 20, a que os estudos apontam para ganhar músculo." : "Abaixo da zona de 10 a 20, a que os estudos apontam para ganhar músculo.", t0).style.cssText = "font-size:14.5px;margin:0"; if (!com.length) return; plLinhaMusculo(s0, m);
     quadros(p, [["Média do mês", n1(mes, 1), "calendario", COR.forca, "séries por semana"], ["Última vez", nomeDia(u.data.slice(0, 10)), "forca", COR.forca, principal.length ? nomeTreino(u) : "só como ajuda", () => abrir("treino", u.data)]]);
     escolherPeriodo(p); const sem = semanas(com[0].data), dom = new Date(HOJE).getUTCDay() === 0; let s = cartao(p, "Séries por semana", "A faixa verde é a zona de 10 a 20." + (dom ? "" : " A última semana ainda vai a meio."), "corpo", COR.forca); grafico(s, sem, [{ nome: "Séries", cor: COR.forca, v: soma(sem, com, t => t.data, porTreino) }], { titulo: "Séries por semana, " + MUSCULOS[m], tipo: "barras", semanal: true, banda: sem.map(() => [10, 20]), fmt: x => n1(x, 1), vazio: "Não treinaste este músculo neste período." });
     s = cartao(p, "Exercícios", "Séries neste período. Toca num para veres a evolução.", "series", "var(--c1)"); const ex = {}; com.filter(t => t.data >= inicioPeriodo()).forEach(t => t.series.forEach(x => { if (conta(x[0])) ex[x[0]] = (ex[x[0]] || 0) + 1; })); const lista2 = Object.entries(ex).sort((a, b) => b[1] - a[1]), max = lista2[0]?.[1]; if (!lista2.length) el("p", "Nenhum neste período.", s, "nota");
     [[1, null], [.5, "Só ajudam: cada série conta metade"]].forEach(([k, nome]) => { const q = lista2.filter(x => conta(x[0]) === k); if (q.length && nome) el("p", nome, s, "subt"); q.forEach(([n, v]) => tocaBarra(barra(s, n, v === 1 ? "1 série" : n1(v) + " séries", v, max, k === 1 ? COR.forca : "var(--c3)"), () => abrir("exercicio", n))); });
   } },
   definicoes: { fonte: () => "", titulo: () => "Definições", ver(p) {
-    if (!APP.chaves.garmin && !APP.chaves.lyfta) cartao(p, "Liga as tuas contas", "Cola a tua chave do Garmin e, se usares o Lyfta, a dele também. Só tens de fazer isto uma vez. As chaves ficam cifradas neste telemóvel.");
+    if (!APP.chaves.garmin && !APP.chaves.lyfta && APP.registo.ligado) cartao(p, "Tens um relógio Garmin?", "Cola a chave dele e a app mostra também o sono, a recuperação e a frequência cardíaca dos treinos. Se não tiveres, podes registar os treinos na mesma."); else if (!APP.chaves.garmin && !APP.chaves.lyfta) cartao(p, "Liga as tuas contas", "Cola a tua chave do Garmin e, se usares o Lyfta, a dele também. Só tens de fazer isto uma vez. As chaves ficam cifradas neste telemóvel.");
     const s = cartao(p, "Ligações"), campos = {};
     [["garmin", "Garmin", "Inicia sessão, cria uma chave com validade de um ano e copia‑a."], ["lyfta", "Lyfta", "Opcional. Inicia sessão, cria uma chave e copia‑a."]].forEach(([id, nome, ajuda]) => { const lb = el("label", nome + (APP.chaves[id] ? ": ligado ✓" : ": por ligar"), s); lb.htmlFor = id; const i = campos[id] = el("input", null, s); i.type = "password"; i.id = id; i.autocomplete = "off"; i.placeholder = APP.chaves[id] ? "Cola aqui para trocar a chave" : "Cola aqui a chave"; const b = el("button", `Abrir a página do ${nome}`, s, "simples"); b.onclick = () => Android.abrirPagina(id); el("p", ajuda, s, "nota"); });
     const g = el("button", "Guardar e atualizar", s, "principal"); g.onclick = () => { const a = campos.garmin.value.trim(), b = campos.lyfta.value.trim(); if (!a && !b) { campos[APP.chaves.garmin ? "lyfta" : "garmin"].focus(); return; } Android.guardarChaves(a, b); carregar(); pilha.length = 0; ir("Hoje"); };
@@ -670,13 +709,13 @@ const DETALHES = {
     const a = cartao(p, "Aviso de manhã", "Uma notificação por dia, quando chegarem os dados da noite: quanto dormiste e se está tudo normal."), t = el("button", null, a, "troca"); t.setAttribute("role", "switch"); t.setAttribute("aria-checked", !!APP.aviso); el("span", "Receber o aviso", t); el("i", null, t); t.onclick = () => Android.aviso(!APP.aviso);
     if (APP.aviso_bloqueado) { el("p", "! O Android está a bloquear as notificações desta app. Toca no botão, liga as notificações e volta aqui: o aviso fica logo ligado.", a, "nota").style.color = "var(--texto)"; el("button", "Abrir as definições do Android", a, "principal").onclick = () => Android.abrirNotificacoes(); }
     else if (APP.aviso) el("p", "Está ligado. Chega entre as 5 h e as 13 h, depois de o relógio passar os dados da noite para o telemóvel.", a, "nota");
-    const d = cartao(p, "Os teus dados", "Ficam só neste telemóvel. A app fala diretamente com o Garmin e o Lyfta, e apenas para ler."), x = el("button", "Apagar tudo desta app", d, "simples mau"); x.style.color = "var(--mau)"; x.onclick = () => { if (x.dataset.certo) { Android.apagarTudo(); carregar(); desenhar(); } else { x.dataset.certo = 1; x.textContent = "Toca outra vez para apagar chaves e dados"; } };
+    rgDefinicoes(p); const d = cartao(p, "Os teus dados", "Ficam só neste telemóvel. A app fala diretamente com o Garmin e o Lyfta, e apenas para ler."), x = el("button", "Apagar tudo desta app", d, "simples mau"); x.style.color = "var(--mau)"; x.onclick = () => { if (x.dataset.certo) { Android.apagarTudo(); rg = { treino: null, corrige: null, descansos: {} }; carregar(); desenhar(); } else { x.dataset.certo = 1; x.textContent = APP.registo.treinos.length ? "Toca outra vez para apagar tudo, treinos incluídos" : "Toca outra vez para apagar chaves e dados"; } };
     const r = cartao(p, "Alguma coisa não bate certo?", "Copia o relatório e envia-o a quem te ajuda com a app. Diz o que a app pediu e que respostas teve, sem chaves, nomes nem os teus valores."), cp = el("button", "Copiar relatório", r, "simples"), q = el("details", null, r); cp.onclick = () => { Android.copiarRelatorio(); cp.textContent = "Copiado ✓"; };
     el("summary", "Ver o que leva ›", q); const pre = el("pre", null, el("div", null, q)); q.ontoggle = () => { if (q.open) pre.textContent = Android.relatorio(); };
     el("p", `${APP.nome} ${APP.versao}. App independente, sem ligação à Garmin nem ao Lyfta.`, p, "nota");
   } },
 };
-// A ligação opcional à conta: o que dá, o que implica e como se desliga.
+// The optional connection to the account: what it gives, what it involves and how to disconnect.
 function cartaoConta(p) {
   const c = APP.conta, s = cartao(p, "Mais gráficos", null, "tendencia", "var(--stress)", c.ligada ? "Ligados ✓" : null); s.id = "conta";
   if (c.ligada) {
@@ -687,7 +726,7 @@ function cartaoConta(p) {
   const l = el("ul", null, s, "pontos"); ["A palavra-passe escreve-se na página da própria Garmin. A app não a vê nem a guarda.", "Costumas entrar com o Google ou a Apple? Cria primeiro uma palavra-passe da Garmin, em «Esqueceu-se da palavra-passe?».", "Este acesso abre a conta toda, mas a app só lê.", "A Garmin não oferece esta ligação a outras apps, por isso pode deixar de funcionar. Se isso acontecer, perdes só estes gráficos."].forEach(t => el("li", t, l));
   el("button", c.recusada ? "Entrar outra vez" : "Entrar na conta Garmin", s, "principal").onclick = () => Android.entrarConta();
 }
-// ---------- força: peças das páginas de exercício e de músculo
+// ---------- strength: pieces of the exercise and muscle pages
 let quantosEx = 8;
 const tocaBarra = (b, f) => { toca(b, f, true); el("span", "›", b.querySelector("p").lastChild, "ir").setAttribute("aria-hidden", "true"); return b; };
 const abreTreino = t => t.l ? abrir("treino", t.l.data) : abrir("atividade", t.a.id);
@@ -696,11 +735,11 @@ function balaMusculo(s, m, v, max) { const w = el("div", null, s, "musc"); bala(
 function linhaRecorde(s, r) { const e = el("div", null, s, "legal"); el("span", r.nome, e); el("b", serieCurta(r.x), e).style.whiteSpace = "nowrap"; toca(e, () => abrir("exercicio", r.nome)); }
 function linhaLarga(s, nome, sub, dir, sub2, f) { const b = el("button", null, s, "linha larga"), m = el("div", null, b, "meio"); el("b", nome, m); el("span", sub, m); const d = el("div", null, b, "dir"); el("b", dir, d); if (sub2) el("span", sub2, d); b.onclick = f; return b; }
 const serieCurta = x => x[1] ? `${n1(x[1], 2)} kg × ${x[2]}` : x[2] + " reps";
-// "60 kg × 10, 10, 8 · 55 kg × 12": junta as séries seguidas com o mesmo peso.
+// "60 kg × 10, 10, 8 · 55 kg × 12": groups consecutive sets with the same weight.
 const seriesCurtas = l => { const g = []; l.forEach(x => g.length && g.at(-1)[0] === (x[1] || 0) ? g.at(-1)[1].push(x[2]) : g.push([x[1] || 0, [x[2]]])); return g.map(([p, r]) => (p ? n1(p, 2) + " kg × " : "") + r.join(r.length > 6 ? ", " : ", ") + (p ? "" : " reps")).join(" · "); };
-// Todas as vezes que se fez um exercício, da primeira para a última.
+// Every time an exercise was done, from the first to the last.
 const sessoesDe = nome => APP.lyfta.filter(t => t.series.some(x => x[0] === nome)).map(t => { const s = t.series.filter(x => x[0] === nome); return { data: t.data, s, melhor: melhorSerie(t, nome), peso: s.reduce((m, x) => (x[1] || 0) > (m[1] || 0) || (x[1] || 0) === (m[1] || 0) && x[2] > m[2] ? x : m), reps: s.reduce((a, x) => a + (x[2] || 0), 0), volume: s.reduce((a, x) => a + (x[1] || 0) * (x[2] || 0), 0) }; });
-// O que se mostra: o 1RM; sem séries até 12 repetições, o maior peso; sem peso, as repetições.
+// What is shown: the 1RM; with no sets of up to 12 reps, the heaviest weight; with no weight, the reps.
 const MODOS = [
   { id: "rm", nome: "1RM estimado", curto: "1RM", nota: "O peso máximo estimado para uma repetição (fórmula de Epley), pela melhor série de cada treino até 12 repetições.", valor: x => x.melhor[3] || null, fmt: v => n1(v, 1) + " kg" },
   { id: "peso", nome: "Maior peso", curto: "maior peso", nota: "O maior peso de cada treino. O 1RM só se estima com séries até 12 repetições.", valor: x => x.peso[1] || null, fmt: v => n1(v, 2) + " kg" },
@@ -714,18 +753,14 @@ function listaExercicios(p, ini) {
   nomes.slice(0, quantosEx).forEach(n => { const l = sessoesDe(n), m = modoDe(l), v = l.map(m.valor).filter(x => x != null), k = noPeriodo[n] || 0, b = linhaLarga(s, n, k ? k === 1 ? "1 treino" : k + " treinos" : "nenhum neste período", v.length ? m.fmt(v.at(-1)) : "–", quandoFoi(l.at(-1).data.slice(0, 10)).toLowerCase(), () => abrir("exercicio", n)); mini(b, v.slice(-12)); b.insertBefore(b.lastChild, b.children[1]); });
   if (nomes.length > quantosEx) maisLinhas(s, nomes.length - quantosEx, () => quantosEx += 20);
 }
-// A melhor série de um exercício num treino, e a comparação com a última vez que o fizeste.
+// The best set of an exercise in a workout, and how it compares with the last time.
 const melhorSerie = (t, nome) => t.series.filter(x => x[0] === nome).reduce((m, x) => !m || (x[3] || 0) > (m[3] || 0) || (x[3] || 0) === (m[3] || 0) && x[2] > m[2] ? x : m, null);
-function contraUltima(d, nome) {
-  const hoje = APP.lyfta.find(t => t.data === d), antes = APP.lyfta.filter(t => t.data < d && t.series.some(x => x[0] === nome)).at(-1); if (!hoje || !antes) return null;
-  const a = melhorSerie(hoje, nome), b = melhorSerie(antes, nome), dif = a[3] && b[3] ? a[3] - b[3] : a[1] || b[1] ? (a[1] || 0) - (b[1] || 0) || a[2] - b[2] : a[2] - b[2];
-  return { sinal: Math.abs(dif) < .05 ? 0 : Math.sign(dif), texto: `última vez ${b[1] ? n1(b[1], 2) + " kg × " + b[2] : b[2] + " reps"}, ${quandoFoi(antes.data.slice(0, 10))}` };
-}
+function contraUltima(d, nome, hoje = APP.lyfta.find(t => t.data === d)) { const antes = APP.lyfta.filter(t => t.data < d && t.series.some(x => x[0] === nome)).at(-1); return hoje && antes ? rgContra(hoje, antes, nome) : null; }
 function series(p, l, fc, d) {
   const conhecidos = new Set(APP.lyfta.flatMap(t => t.series.map(x => x[0])));
   const contra = Object.fromEntries([...new Set(l.map(x => x.exercicio))].map(n => [n, contraUltima(d, n)])), conta = k => Object.values(contra).filter(c => c?.sinal === k).length, resumo = juntar([[1, "acima"], [0, conta(0) === 1 ? "igual" : "iguais"], [-1, "abaixo"]].filter(x => conta(x[0])).map(x => `${conta(x[0])} ${x[1]}`));
-  const s = cartao(p, "Séries", resumo && "Exercícios contra a última vez: " + resumo + "."); let nome = null, linhas = []; const fecha = () => { if (nome == null) return; const h = el("h2", null, s, "exercicio"), este = nome; if (conhecidos.has(este)) { const b = el("button", este, h); el("span", "›", b, "seta").setAttribute("aria-hidden", "true"); b.onclick = () => abrir("exercicio", este); } else { h.textContent = este; h.style.cssText = "font-size:15.5px;margin-top:14px"; } const c = contra[nome]; if (c) { const e = el("p", null, s, "nota"); el("b", c.sinal > 0 ? "▲ Subiste" : c.sinal < 0 ? "▼ Desceste" : "= Igual", e).style.color = "var(--texto)"; e.append(" · " + c.texto); delete contra[nome]; } tabela(s, fc ? ["Série", "Média", "Pico", "Pausa", "Descida"] : ["Série", "1RM est."], linhas); linhas = []; };
-  l.forEach(x => { if (x.exercicio !== nome) { fecha(); nome = x.exercicio; } const q = (x.peso ? n1(x.peso, 2) + "\u00a0kg\u00a0×\u00a0" : "") + x.reps + (x.peso ? "" : " reps"); linhas.push(fc ? [q, ou(x.fc_media), ou(x.fc_pico), x.descanso_s == null ? "–" : mmss(x.descanso_s), ou(x.descida_60s)] : [q, ou(x.rm1, " kg")]); }); fecha();
+  const s = cartao(p, "Séries", resumo && "Exercícios contra a última vez: " + resumo + "."); let nome = null, linhas = []; const fecha = () => { if (nome == null) return; const h = el("h2", null, s, "exercicio"), este = nome; if (conhecidos.has(este)) { const b = el("button", este, h); el("span", "›", b, "seta").setAttribute("aria-hidden", "true"); b.onclick = () => abrir("exercicio", este); } else { h.textContent = este; h.style.cssText = "font-size:15.5px;margin-top:14px"; } const c = contra[nome]; if (c) { const e = el("p", null, s, "nota"); el("b", c.diz, e).style.color = "var(--texto)"; e.append(" · " + c.texto); delete contra[nome]; } tabela(s, fc ? ["Série", "Média", "Pico", "Pausa", "Descida"] : ["Série", "1RM est."], linhas); linhas = []; };
+  l.forEach(x => { if (x.exercicio !== nome) { fecha(); nome = x.exercicio; } let q = (x.peso ? n1(x.peso, 2) + "\u00a0kg\u00a0×\u00a0" : "") + x.reps + (x.peso ? "" : x.reps === 1 ? " rep" : " reps"); if (x.rir != null) q = [q, rgRir(x.rir)]; linhas.push(fc ? [q, ou(x.fc_media), ou(x.fc_pico), x.descanso_s == null ? "–" : mmss(x.descanso_s), ou(x.descida_60s)] : [q, ou(x.rm1, " kg")]); }); fecha();
 }
 function pulsacao(pai, t) {
   if (!t.fc.length) { el("p", "O relógio não gravou frequência cardíaca neste treino.", pai, "nota"); return; }
@@ -740,30 +775,443 @@ function pulsacao(pai, t) {
   g.addEventListener("pointerdown", mover); g.addEventListener("pointermove", mover);
 }
 
+// ---------- plan: what to train next and with how much weight, using only what is already logged
+const plMemo = {}, plLembra = (k, f) => k in plMemo ? plMemo[k] : (plMemo[k] = f()); aoCarregar.push(() => Object.keys(plMemo).forEach(k => delete plMemo[k]));
+const plDias = (a, b) => Math.round((Date.parse(b.slice(0, 10)) - Date.parse(a.slice(0, 10))) / 864e5), plKg = v => n1(v, 2) + "\u00a0kg", plMeio = v => Math.round(v * 2) / 2, plIgual = (a, b) => Math.abs(a - b) <= b * .01, plPerto = (a, b) => a === b || Math.min(a, b) >= .96 * Math.max(a, b), plPeso = x => Math.max(0, x[1] || 0);
+Object.assign(ICONES, { plSobe: "M12 19V5M6 11l6-6 6 6", plMais: "M12 5v14M5 12h14", plIgual: "M5 9h14M5 15h14", plDesce: "M12 5v14M6 13l6 6 6-6", plVolta: "M5 9h9a5 5 0 0 1 0 10h-4M5 9l4-4M5 9l4 4", plMuda: "M4 8h14l-3-3M20 16H6l3 3" });
+// Puts sets with different weights and reps on the same scale: the estimated maximum, here up to 20 reps. Without weight it is 30 + reps, the same formula for a fixed weight.
+const plForca = x => plPeso(x) ? x[1] * (1 + Math.min(x[2] + (x[4] || 0), 20) / 30) : 30 + x[2] + (x[4] || 0);
+// The working sets of a session are the ones at the weight of the strongest set; weights less than 4 % apart count as one, the most used. A single set only decides if it is clearly better, and lighter ones before two or more heavier sets are always warm-up.
+function plTrabalho(todas) {
+  const s = todas.some(plPeso) ? todas.filter(plPeso) : todas, ajuda = plComAjuda.test(todas[0][0]), vezes = (l, p) => l.filter(x => plPerto(plPeso(x), p)).length, vale = x => ajuda ? vezes(s, plPeso(x)) - plPeso(x) / 1e4 : plForca(x) * (vezes(s, plPeso(x)) > 1 ? 1 : .97); // on assisted machines more weight is more help, so the usual one decides
+  const fica = ajuda ? s : s.filter((x, i) => { const d = s.slice(i + 1); return !d.some(y => plPeso(y) > plPeso(x) && !plPerto(plPeso(y), plPeso(x)) && plForca(y) >= .85 * plForca(x) && vezes(d, plPeso(y)) > 1); });
+  const forte = plPeso(fica.reduce((m, x) => vale(x) > vale(m) || vale(x) === vale(m) && plPeso(x) > plPeso(m) ? x : m)), t = fica.filter(x => plPerto(plPeso(x), forte)), quantos = w => t.filter(x => plPeso(x) === w).length, p = t.map(plPeso).reduce((m, w) => quantos(w) > quantos(m) || quantos(w) === quantos(m) && w > m ? w : m), f = t.map(plForca), n = s.indexOf(t[0]), antes = plPeso(s.slice(0, n).filter(x => plPeso(x) < p * .99).at(-1) || []), aquece = !ajuda && antes && (t.length > 1 || n === 1 && antes <= p * .8) ? antes : null; // going up in weight at every set is not warming up
+  return { peso: p, reps: t.map(x => x[2]), e: t.map(x => plPeso(x) === p ? x[2] : Math.max(1, 30 * (plForca([0, x[1], x[2]]) / p - 1))), f, forca: Math.max(...f), media: media(f), aquece, t, todas: s, outras: s.filter((x, i) => !t.includes(x) && (i > n || !aquece)) }; // e: the reps, all converted to the same weight; outras: the ones that are neither warm-up nor part of the suggestion
+}
+// How much changed from x to y. The best set and the average have to agree: evening out the sets, or doing fewer, is neither up nor down.
+const plDif = (x, y) => { const a = y.forca / x.forca - 1, b = y.media / x.media - 1; return a * b <= 0 ? 0 : Math.abs(a) < Math.abs(b) ? a : b; };
+const plSessoes = nome => plLembra("s|" + nome, () => sessoesDe(nome).map(x => ({ data: x.data, s: x.s, ...plTrabalho(x.s) })));
+const plPesos = nome => plLembra("p|" + nome, () => [...new Set(plSessoes(nome).filter(x => x.data >= mais(HOJE, -365)).flatMap(x => x.s.map(plPeso)).filter(Boolean))].sort((a, b) => a - b));
+// The step is the smallest gap between weights already used. If it is too big for this weight, or there is none yet, use the most common one for dumbbells and machines.
+const plFolga = p => Math.max(1, p * .02), plDegrau = (nome, p) => { const l = plPesos(nome), d = Math.min(...l.slice(1).map((x, i) => x - l[i]).filter(x => x >= plFolga(p))), comum = p < 10 ? 1 : p < 40 ? 2.5 : 5; return d <= p * .12 ? d : Math.min(d, comum); };
+const plSeguinte = (nome, p) => { const usado = plPesos(nome).find(x => x >= p + plFolga(p)), novo = plMeio(p + plDegrau(nome, p)); return usado <= novo ? usado : novo; };
+// A lighter weight, preferably one already used; k is the share of the weight to keep.
+function plAbaixo(nome, p, k = .9) {
+  const perto = plPesos(nome).filter(x => Math.abs(x / p - k) <= .06).sort((a, b) => Math.abs(a / p - k) - Math.abs(b / p - k))[0]; if (perto) return perto;
+  const d = plDegrau(nome, p), v = p - Math.max(1, Math.round(p * (1 - k) / d)) * d; return v >= p * (k - .1) ? plMeio(v) : p >= 20 ? Math.round(p * k / 2.5) * 2.5 : plMeio(p * k);
+}
+const plReps = (forca, p) => p ? Math.floor(30 * (forca / p - 1) + 1e-6) : Math.floor(forca - 30 + 1e-6);
+const plUmBraco = /\b(one|single)[ -](arm|leg|hand)\b|unilateral|um braço|uma perna/i, plComAjuda = /assisted|assistid/i;
+
+// What to try the next time this exercise is done.
+function proxima(nome) { return plLembra("v|" + nome, () => {
+  const l = plSessoes(nome), u = l.at(-1); if (!u) return null; const a = l.at(-2), b = l.at(-3), p = u.peso, dias = plDias(u.data, HOJE), topo = Math.max(...u.reps), baixo = Math.min(...u.reps), meio = media(u.e), quantasS = u.reps.length, chao = v => Math.max(1, Math.floor(v + 1e-6));
+  const r = (tipo, peso, reps, porque, b = u) => { const series = tudo(tipo, peso, reps, b); return { tipo, peso, reps: series.filter(x => x[4]).map(x => x[2]), porque, aquece: b.aquece && b.aquece < peso ? b.aquece : null, series, antes: { peso: p, reps: u.reps, data: u.data, t: u.t } }; }, iguais = (v, n = quantasS) => Array(n).fill(v); // the target is the same in every set
+  const quantas = x => x.reps.length + x.outras.length;
+  // The whole workout: the suggested sets in place of the working ones, and the others as last time. If the suggestion lowers the weight, they all go down; in a lighter week half of them stay. In each one: name, weight, reps, whether it is warm-up and whether it is part of the suggestion.
+  const tudo = (tipo, peso, reps, b) => {
+    let k = 0; const mais = tipo === "muda" ? reps[0] - Math.round(meio) : 0, fica = tipo === "leve" ? [...b.outras].sort((x, y) => y[1] - x[1]).slice(0, Math.max(0, Math.ceil(quantas(b) / 2) - reps.length)) : b.outras;
+    return b.todas.flatMap(x => { if (b.t.includes(x)) return reps.slice(k, x === b.t.at(-1) ? 99 : ++k).map(v => [nome, peso, v, 0, 1]); const aq = !b.outras.includes(x), w = peso < b.peso * .99 ? Math.min(peso, plAbaixo(nome, x[1], peso / b.peso)) : x[1]; const nela = !aq && w === peso; return aq || fica.includes(x) ? [[nome, w, aq ? x[2] : nela ? reps[0] : x[2] + mais, +aq, +nela]] : []; });
+  };
+  // More: if the sets were all the same, one more rep in each; if not, the average in all of them.
+  const todasIguais = u.t.every(x => plPeso(x) === p && x[2] === topo), alvoMais = todasIguais ? topo + 1 : Math.ceil(meio - 1e-6), fraseMais = todasIguais ? "Mais uma repetição." : `Tenta ${alvoMais} em todas.`, emTodas = quantasS > 1 ? " em todas" : "";
+  if (p && plComAjuda.test(nome)) return dias > 21 ? r("repete", p, u.reps, `Há ${dias} dias que não fazes este. Começa pelo mesmo.`) : r("mais", p, iguais(alvoMais), fraseMais + " Quando for fácil, tira peso à ajuda."); // on assisted machines, more weight is easier
+  // Differences above 25 % mean another machine or another way of counting the weight: then only the last time counts. When the weight goes up, losing a few reps is normal.
+  const compara = (x, y) => x && !x.peso === !y.peso && plDias(x.data, y.data) < 60 && Math.abs(y.forca / x.forca - 1) <= .25, caiu = (x, y) => compara(x, y) && plDif(x, y) < (y.peso > x.peso * 1.01 ? -.06 : -.03), maisLeve = a && p < a.peso * .99;
+  const menos = (k, m) => { const w = p && plAbaixo(nome, p, k); return w && w < p ? [w, iguais(chao(meio))] : [p, iguais(chao(meio * m))]; };
+  if (dias > 21) return r("recomeca", ...menos(dias > 60 ? .8 : .9, dias > 60 ? .7 : .8), `Há ${dias > 60 ? Math.round(dias / 30.4) + " meses" : dias + " dias"} que não fazes este. Recomeça ${dias > 60 ? "bem" : "um pouco"} abaixo.`);
+  if (plTendencia().leve) { const n = Math.ceil(Math.max(...l.slice(-3).map(x => x.reps.length)) / 2); return r("leve", p, iguais(chao(meio), n), "Semana mais leve: o mesmo peso e metade das séries."); }
+  const nota = PR[HOJE]?.nota; if (nota != null && nota < 40 && dias > 0) return r("repete", p, u.reps, `Prontidão ${n1(nota)} hoje: repete o da última vez, sem subir.`);
+  // The rep range is the person's own, from the best set of each session: someone who usually does 12 does not start doing 5.
+  const m = mediana(l.slice(-8).map(x => Math.max(...x.reps))), min = m >= 8 ? 8 : m >= 6 ? 6 : 3, max = Math.max(topo + 1, ...l.slice(-10).flatMap(x => x.reps));
+  if (caiu(a, u) && caiu(b, a) && !maisLeve) return r("alivia", ...menos(.9, .85), "Desceste duas vezes seguidas. Alivia um pouco e volta a subir.");
+  if (caiu(a, u)) {
+    const alvo = (u.media + a.media) / 2, d = plDegrau(nome, p), entre = p ? [...new Set([p, ...plPesos(nome), ...[1, 2, 3, 4].flatMap(k => [plMeio(p + k * d), plMeio(p - k * d)])])].filter(w => w >= Math.min(p, a.peso) && w <= Math.max(p, a.peso)).sort((x, y) => Math.abs(x - p) - Math.abs(y - p)) : [0];
+    const w = entre.find(x => plReps(alvo, x) >= min && plReps(alvo, x) <= max) ?? p; return r("volta", w, iguais(Math.max(w === p ? chao(meio) + 1 : 1, Math.min(max, plReps(alvo, w)))), `Da última vez ${maisLeve ? "foste mais leve" : "ficaste abaixo"}. Aponta a meio caminho do que fizeste a ${curto(a.data)}.`);
+  }
+  // Fewer sets than usual (after a lighter week, or short on time): go back to the last full workout, so as not to get stuck with few. The reps stay within one of what the person can do now. If the weight went up in the meantime, keep it and just add the sets.
+  const perto = l.slice(-6, -1).filter(x => plDias(x.data, u.data) <= 60 && !x.peso === !p && Math.abs(x.forca / u.forca - 1) <= .25), costume = Math.floor(mediana(perto.map(quantas)) || 0), cheia = quantas(u) < costume && u.s.length < mediana(perto.map(x => x.s.length)) && perto.findLast(x => quantas(x) >= costume);
+  if (cheia) { const subiu = p > cheia.peso * 1.01, agora = plReps(u.media, cheia.peso), porque = "Da última vez fizeste menos séries. Volta às do costume."; return subiu ? u.outras.length ? r("volta", p, iguais(chao(meio), cheia.reps.length), porque, cheia) : r("volta", p, iguais(chao(meio), costume), porque) : r("volta", cheia.peso, iguais(Math.max(1, Math.min(agora - 1, topo), Math.min(agora + 1, chao(media(cheia.e)))), cheia.reps.length), porque, cheia); }
+  // Stalled: at this weight and with no breaks, the best was five or more sessions and five or more weeks ago, and it is not climbing again.
+  let j = l.length - 1; while (j && plDias(l[j - 1].data, l[j].data) <= 21 && Math.abs(l[j - 1].peso - p) <= p * .05) j--;
+  const v = l.slice(j).map(x => media(x.f)), i = v.findIndex(x => x >= .99 * Math.max(...v)), parado = plDias(l[j + i].data, u.data), preso = v.length - i > 5 && parado >= 35 && v.at(-1) <= 1.01 * media(v.slice(-5, -1)), ha = preso ? `Estás igual há ${Math.floor(parado / 7)} semanas. ` : "";
+  if (!p) return preso ? r("muda", 0, iguais(chao(meio)), ha + "Experimenta mais devagar, ou uma versão mais difícil.") : r("mais", 0, iguais(alvoMais), todasIguais ? "Mais uma repetição do que da última vez." : fraseMais);
+  // Only go up when the next weight still allows enough reps, on average; on a big jump to a weight never used, even the weakest set has to allow it.
+  const s = plSeguinte(nome, p), novo = s > p * 1.12 && s > plPesos(nome).at(-1) * 1.01, juntos = u.t.filter(x => plPeso(x) === s).length, q = !plPerto(s, p) && l.findLast(x => plDias(x.data, u.data) <= 60 && x.s.some(y => plIgual(plPeso(y), s))), depois = q && l[l.indexOf(q) + 1];
+  // A nearly equal weight needs no proof. A heavier one that was left without losing strength only comes back to do better than before; whoever lost strength goes back to it as soon as possible.
+  const jaFez = q && !(depois && depois.forca < q.forca * .97) ? Math.max(...q.s.filter(y => plIgual(plPeso(y), s)).map(y => y[2])) : 0, minimo = Math.max(min, jaFez + 1), n = plReps(novo ? Math.min(...u.f) : media(u.f), s), subiuHaPouco = a && p > a.peso * 1.01 && u.forca <= a.forca * 1.01;
+  if ((n >= minimo || baixo >= 20) && !subiuHaPouco) return r("sobe", s, iguais(Math.max(n >= minimo ? 1 : min, Math.min(Math.round(30 * (u.media / s - 1)), topo))), ha ? ha + "Já dá para subir o peso." : juntos ? `Já fizeste ${juntos === 1 ? "uma série" : juntos + " séries"} com ${plKg(s)}. Tenta em todas.` : `Fizeste ${u.reps.length > 1 ? juntar(u.reps.map(String)) : u.reps[0] + (u.reps[0] === 1 ? " repetição" : " repetições")} com ${plKg(p)}. Já dá para subir.`);
+  if (preso) { const w = plAbaixo(nome, p, .92); if (w < p) return r("muda", w, iguais(Math.max(1, Math.min(20, plReps(u.media, w)))), ha + "Experimenta menos peso e mais repetições."); }
+  const meta = Math.min(20, Math.ceil(30 * (s * (1 + minimo / 30) / p - 1) - 1e-6)); return r("mais", p, iguais(alvoMais), subiuHaPouco && n >= minimo ? `Subiste há pouco. Primeiro, ${todasIguais ? "mais uma repetição" : alvoMais + emTodas} com este peso.` : meta <= alvoMais && !todasIguais ? `Com ${alvoMais}${emTodas}, sobes para ${plKg(s)}.` : meta >= alvoMais ? `${fraseMais} Com ${meta}${todasIguais ? emTodas : ""}, sobes para ${plKg(s)}.` : fraseMais);
+}); }
+// "64 kg × 10" when the target is the same in every set. Only what has already been done is shown set by set.
+const proximaTexto = q => q.t ? seriesCurtas(q.t) : seriesCurtas((new Set(q.reps).size > 1 ? q.reps : [q.reps[0]]).map(v => ["", q.peso, v])), plQuantas = q => q.reps.length === 1 ? "1 série" : q.reps.length + " séries";
+// The sets left out of the suggestion, for people who change the weight halfway through the exercise.
+const plOutras = q => { const l = q.series.filter(x => !x[3] && !x[4]); return l.length ? "Outras séries: " + seriesCurtas(l).replace(/ · /g, "\u00a0· ") : ""; };
+
+// ---------- recovery: how long each muscle still needs, from the sets it got and the time that went by
+const plGrandes = ["quadriceps", "posteriores", "gluteos", "costas", "peito", "lombar"], plMs = s => Date.parse(s.slice(0, 10) + "T" + (s.slice(11, 16) || "12:00") + "Z"), plBocado = () => Math.floor(Date.now() / 6e5); // phone time, with no time zone, all handled the same way
+function plAgora() { const d = new Date(), l = new Date(d - d.getTimezoneOffset() * 6e4).toISOString(); return l.slice(0, 10) === HOJE ? Date.parse(l) : plMs((APP.quando || "").slice(0, 10) === HOJE ? APP.quando : HOJE); }
+const plRecupera = () => plLembra("r" + plBocado(), () => {
+  const r = {}, agora = plAgora(); APP.lyfta.filter(t => t.data >= mais(HOJE, -55)).forEach(t => { const a = plMs(t.data), nele = principais(t); Object.entries(seriesPorMusculo([t])).forEach(([m, n]) => {
+    const g = plGrandes.includes(m), falta = r[m] ? Math.max(0, r[m].fim - a) / 36e5 : 0, h = Math.min(g ? 96 : 72, ((g ? 36 : 24) + 4 * n) * Math.min(1, n / 2) + falta / 2); // one or two helping sets are not very tiring
+    r[m] = { ini: a, fim: Math.max(r[m]?.fim || 0, a + h * 36e5), principal: nele.includes(m) ? t.data : r[m]?.principal, data: t.data }; }); });
+  Object.values(r).forEach(x => { x.horas = Math.max(0, (x.fim - agora) / 36e5); x.parte = x.horas ? Math.max(0, Math.min(1, (agora - x.ini) / (x.fim - x.ini))) : 1; }); return r;
+});
+const plHora = ms => { const c = new Date(Math.ceil(ms / 36e5) * 36e5), d = c.toISOString(), k = plDias(HOJE, d), h = +d.slice(11, 13), s = c.getUTCDay(); return k <= 0 ? `hoje às ${h} h` : k === 1 ? "amanhã " + (h < 12 ? "de manhã" : h < 19 ? "à tarde" : "à noite") : (s % 6 ? "na " : "no ") + DIAS[s]; };
+function quandoPronto(m) { const x = plRecupera()[m]; return x ? { horas: x.horas, texto: x.horas ? plHora(x.fim) : "pronto" } : null; }
+const plCor = h => !h ? "var(--normal)" : h <= 24 ? "var(--aviso)" : "var(--c2)";
+// "chest, triceps and legs": the legs count as one thing only when they are all in the same state.
+function plNomes(l, todos) { const n = todos.filter(m => PERNAS.includes(m)), juntas = n.length > 2 && n.every(m => l.includes(m)); return [...new Set(l.map(m => juntas && PERNAS.includes(m) ? "pernas" : MUSCULOS[m].toLowerCase()))]; }
+
+// ---------- which workout comes next: the kinds this person does, starting with the one whose muscles have been ready the longest
+const plNome = t => t.titulo.trim().match(GENERICO) && nomeMusculos(t) || t.titulo.trim();
+const tiposDeTreino = () => plLembra("tipos" + plBocado(), () => {
+  const conta = t => { const s = {}; t.series.forEach(x => { const m = musculosDe(x[0])[0]; if (m) s[m] = (s[m] || 0) + 1; }); return s; }, norma = v => Math.hypot(...Object.values(v)), parecidos = (a, b) => Object.keys(a).reduce((s, m) => s + a[m] * (b[m] || 0), 0) / (norma(a) * norma(b));
+  const tipos = [], rec = plRecupera(); [...APP.lyfta].reverse().filter(t => t.data >= mais(HOJE, -59)).forEach(t => { const v = conta(t); if (!Object.keys(v).length) return; const igual = tipos.find(x => parecidos(x.v, v) >= .7); if (igual) igual.vezes++; else tipos.push({ v, treino: t, vezes: 1 }); });
+  const l = tipos.map(({ v, treino, vezes }) => { const n = Object.values(v).reduce((a, b) => a + b, 0), soma = f => Object.keys(v).reduce((s, m) => s + v[m] * f(rec[m]), 0) / n; return { treino, nome: plNome(treino), exercicios: [...new Set(treino.series.map(x => x[0]))], pronto: soma(x => x?.horas ? 0 : 1), dias: plDias(treino.data, HOJE), espera: soma(x => Math.min(14, x ? plDias(x.principal || x.data, HOJE) : 14)), vezes, musculos: Object.keys(v).sort((a, b) => v[b] - v[a]) }; });
+  // Something done only once, long ago, does not go ahead of the usual ones.
+  const ordem = x => (x.pronto >= .7 ? 2 : 0) + (x.vezes > 1 || x.dias <= 21 ? 1 : 0); l.sort((a, b) => ordem(b) - ordem(a) || (a.pronto >= .7 ? b.espera - a.espera : b.pronto - a.pronto) || b.vezes - a.vezes);
+  l.forEach((x, i) => { if (l.findIndex(y => y.nome === x.nome) < i) x.nome += " de " + curto(x.treino.data); }); return l.slice(0, 5);
+});
+
+// ---------- how it is going: the last session of each exercise against the average of the three before
+const plVaria = dia => plLembra("d|" + dia, () => {
+  const ate = APP.lyfta.filter(t => t.data.slice(0, 10) <= dia), itens = [];
+  new Set(ate.filter(t => t.data >= mais(dia, -13)).flatMap(t => t.series.map(x => x[0]))).forEach(nome => { const l = plSessoes(nome).filter(x => x.data.slice(0, 10) <= dia), u = l.at(-1), tres = l.slice(-4, -1).filter(x => !x.peso === !u.peso && plDias(x.data, u.data) <= 56); if (tres.length < 3 || u.peso && plComAjuda.test(nome)) return; const v = plDif({ forca: media(tres.map(x => x.forca)), media: media(tres.map(x => x.media)) }, u); if (Math.abs(v) <= .25) itens.push({ nome, v, k: v <= -.04 ? -1 : v >= .02 ? 1 : 0 }); });
+  const n = k => itens.filter(x => x.k === k).length, dias = [...new Set(ate.map(t => t.data.slice(0, 10)))], pausa = Math.max(0, ...dias.map((d, i) => i && d >= mais(dia, -13) ? plDias(dias[i - 1], d) : 0));
+  return { itens: itens.sort((a, b) => b.v - a.v), total: itens.length, subiram: n(1), iguais: n(0), desceram: n(-1), mau: itens.length > 3 && n(-1) * 2 >= itens.length && n(-1) - n(1) > 2, pausa: pausa > 7 ? pausa : 0 };
+});
+// What the watch says, when it points the same way.
+function plRelogio() {
+  const v = (c, a, b) => Array.from({ length: a - b }, (_, k) => porDia[mais(HOJE, -b - k)]?.[c]).filter(x => x != null), l = [], [h, hh, f, ff, s] = [v("hrv", 7, 0), v("hrv", 42, 7), v("fc_repouso", 7, 0), v("fc_repouso", 42, 7), v("sono", 7, 0)];
+  if (h.length > 3 && hh.length > 9 && media(h) <= media(hh) * .94) l.push(`a HRV está ${Math.round((1 - media(h) / media(hh)) * 100)} % abaixo do teu normal`); if (f.length > 3 && ff.length > 9 && media(f) - media(ff) >= 2) l.push(`a FC em repouso subiu ${Math.round(media(f) - media(ff))} bpm`); if (s.length > 3 && media(s) < 6.75) l.push(`dormes em média ${horas(media(s))}`); return l;
+}
+// The notice lasts 8 days from the first one that called for it: after that the lighter week is over.
+const plTendencia = () => plLembra("t", () => {
+  const t = plVaria(HOJE); let ha = 0; while (t.mau && ha < 8 && plVaria(mais(HOJE, -ha - 1)).mau) ha++; const ativo = t.mau && ha < 8, r = ativo && !t.pausa ? plRelogio() : [], quantos = `${t.desceram} dos teus ${t.total} exercícios desceram da última vez.`;
+  return { ...t, leve: ativo && !t.pausa, aviso: !ativo ? null : t.pausa ? { titulo: "Vens de uma pausa", curto: `Estiveste ${t.pausa} dias sem treinar: é normal, volta a subir aos poucos`, texto: `${quantos} Estiveste ${t.pausa} dias sem treinar força, por isso é normal. Volta a subir aos poucos.` } : { titulo: "Altura de abrandar?", curto: `${t.desceram} dos teus ${t.total} exercícios desceram`, texto: `${quantos}${r.length ? ` O relógio concorda: ${juntar(r)}.` : ""} Experimenta uma semana mais leve: os mesmos pesos e metade das séries.` } };
+});
+
+// ---------- screen parts
+const plTipos = { sobe: ["plSobe", "Sobe o peso", "var(--normal)"], mais: ["plMais", "Mais repetições", "var(--c1)"], volta: ["plVolta", "Retoma", "var(--c1)"], alivia: ["plDesce", "Alivia", "var(--passos)"], muda: ["plMuda", "Mais leve, mais repetições", "var(--sono)"], recomeca: ["plVolta", "Recomeça", "var(--passos)"], repete: ["plIgual", "Repete", "var(--c3)"], leve: ["plDesce", "Semana leve", "var(--passos)"] }, plTipo = q => q.tipo === "muda" && !q.peso ? ["plMuda", "Outra versão", "var(--sono)"] : plTipos[q.tipo];
+const plFonte = () => juntar([APP.lyfta.some(t => !t.meu) && "Lyfta", APP.registo.treinos.length && "Registo da app", PR[HOJE]?.nota != null && "Garmin"].filter(Boolean)), plHa = d => d < 1 ? "hoje" : d < 2 ? "ontem" : `há ${d} dias`, plNoDia = d => { const q = quandoFoi(d.slice(0, 10)).toLowerCase(); return (/^\d/.test(q) ? "a " : /^(sáb|dom)/.test(q) ? "no " : /^(hoje|ontem)/.test(q) ? "" : "na ") + q; };
+// The target, in large type. When it does not fit on one line, it breaks between the weight and the reps.
+function plAlvo(pai, q) { const e = el("strong", null, pai), [a, b] = proximaTexto(q).replace(/,\u00a0/g, ", ").split("\u00a0×\u00a0"); el("span", a, e); if (b) { e.append(" "); el("span", "×\u00a0" + b, e); } e.append(" "); el("small", plQuantas(q), e); }
+function plExercicio(s, nome) {
+  const q = proxima(nome), [ic, palavra, cor] = plTipo(q), b = el("button", null, s, "pl-ex"); chip(ic, cor, b); const m = el("div", null, b); el("b", nome, m); plAlvo(m, q); const t = el("span", null, m, "pl-antes"); el("em", palavra, t); el("span", "Antes: " + proximaTexto(q.antes), t); if (plOutras(q)) el("span", plOutras(q), m); if (q.aquece) el("span", `Aquece com ${plKg(q.aquece)}`, m); el("span", "›", b, "seta").setAttribute("aria-hidden", "true"); b.onclick = () => abrir("exercicio", nome);
+}
+function plCartaoVez(p, nome) {
+  const q = proxima(nome); if (!q) return; const [ic, palavra, cor] = plTipo(q), s = cartao(p, "Próxima vez", null, ic, cor); s.classList.add("pl-vez"); s.querySelector("h2").after(el("span", palavra, null, "nota")); plAlvo(s, q); el("p", q.porque, s); if (plOutras(q)) el("p", plOutras(q) + ".", s);
+  el("p", `Última vez, ${plNoDia(q.antes.data)}: ${proximaTexto(q.antes)}.${q.aquece ? ` Aquece com ${plKg(q.aquece)}.` : ""}`, s, "nota");
+}
+function plLinhaMusculo(s, m) { const q = quandoPronto(m); if (q) barra(s, q.horas ? "Fica pronto" : "✓ Recuperado", q.horas ? q.texto : "pronto para treinar", plRecupera()[m].parte, 1, plCor(q.horas)).classList.add("pl-falta"); }
+// The body painted by how much each muscle has recovered, and the list of what is left.
+function plProntos(s) {
+  const r = plRecupera(), l = Object.keys(MUSCULOS).filter(m => r[m]), sim = l.filter(m => !r[m].horas).sort((a, b) => r[a].ini - r[b].ini), nao = l.filter(m => r[m].horas).sort((a, b) => r[a].horas - r[b].horas), nota = s.querySelector(".nota"); if (nota) nota.textContent = "Uma estimativa, pelas séries que cada músculo levou e pelo tempo que passou. Toca num para o abrir.";
+  if (!l.length) { el("p", "Sem treinos de força nas últimas 8 semanas.", s, "nota"); return; }
+  corpo(s, {}, m => r[m] ? r[m].horas ? "pronto " + plHora(r[m].fim) : "pronto" : "sem treinos recentes"); const c = s.querySelector(".corpo"); c.querySelectorAll("[data-m]").forEach(e => { if (r[e.dataset.m]) e.setAttribute("fill", plCor(r[e.dataset.m].horas)); }); c.querySelectorAll("svg").forEach((g, i) => g.setAttribute("aria-label", (i ? "Costas" : "Frente") + ". O estado de cada músculo está na lista por baixo."));
+  const g = el("div", null, s, "legenda pl-centro"); [["pronto", 0], ["quase", 1], ["a recuperar", 99]].forEach(([t, h]) => { const e = el("span", null, g); el("i", null, e).style.background = plCor(h); e.append(t); });
+  if (sim.length) { el("p", "Prontos", s, "subt"); const w = el("div", null, s, "pl-tags"); sim.forEach(m => { const b = el("button", null, w); el("span", " ›", el("b", "✓ " + MUSCULOS[m], b), "ir").setAttribute("aria-hidden", "true"); el("small", plHa(plDias(r[m].data, HOJE)), b); b.onclick = () => abrir("musculo", m); }); }
+  if (nao.length) { el("p", "A recuperar", s, "subt"); nao.forEach(m => tocaBarra(barra(s, MUSCULOS[m], plHora(r[m].fim), r[m].parte, 1, plCor(r[m].horas)), () => abrir("musculo", m))); }
+}
+// In two lines: which muscles are ready and which workout comes next.
+function plLinhasHoje(s) {
+  if (DIA !== HOJE || !APP.lyfta.some(t => t.data >= mais(HOJE, -27))) return false; const x = tiposDeTreino()[0]; if (!x) return false; const r = plRecupera(), l = Object.keys(r).filter(m => r[m].principal), sim = l.filter(m => !r[m].horas), nao = l.filter(m => r[m].horas).sort((a, b) => r[a].horas - r[b].horas), ns = plNomes(sim, l), nn = plNomes(nao, l), feito = APP.lyfta.some(t => t.data.slice(0, 10) === HOJE);
+  const titulo = !nao.length ? "Músculos todos prontos" : !sim.length ? "Músculos ainda a recuperar" : nn.length <= 2 ? `Tudo pronto menos ${juntar(nn)}` : ns.length <= 3 ? `Prontos: ${juntar(ns)}` : `${sim.length} músculos prontos`, linha = (ic, cor, t, sub, ir) => { const b = el("button", null, s, "destaque"); chip(ic, cor, b); const m = el("div", null, b); m.style.flex = 1; el("b", t, m); el("span", sub, m); el("span", "›", b, "seta").setAttribute("aria-hidden", "true"); b.onclick = ir; };
+  linha("corpo", sim.length ? "var(--normal)" : "var(--c2)", titulo, nao.length ? `${MUSCULOS[nao[0]]}: ${plHora(r[nao[0]].fim)}` : "Podes treinar o que quiseres", () => abrir("plMusculos")); linha("forca", COR.forca, (feito ? "A seguir: " : "Próximo treino: ") + x.nome, `${x.exercicios.length === 1 ? "1 exercício" : x.exercicios.length + " exercícios"}, com o peso a tentar`, () => abrir("plano")); return true;
+}
+function plCartaoHoje(p) { if (DIA !== HOJE) return; const s = cartao(p, "Treino para hoje", null, "alvo", "var(--c1)"); if (!plLinhasHoje(s)) s.remove(); }
+function plDestaque(junta, avisos) { const t = plTendencia(); if (avisos) { if (t.aviso) junta(t.pausa ? "plVolta" : "alerta", "var(--aviso)", t.aviso.titulo, t.aviso.curto, () => abrir("plEvolucao")); } else if (t.total > 3 && t.subiram * 2 >= t.total && t.subiram - t.desceram > 2) junta("plSobe", "var(--normal)", "Estás a ficar mais forte", `${t.subiram} dos teus ${t.total} exercícios subiram`, () => abrir("plEvolucao")); }
+const plReparte = (s, t) => repartido(s, [["▲ Subiram", t.subiram, "var(--normal)"], ["= Iguais", t.iguais, "var(--c3)"], ["▼ Desceram", t.desceram, "var(--c2)"]], v => n1(v));
+function plForcaTopo(p) {
+  const x = tiposDeTreino()[0], t = plTendencia(); if (x) { const s = cartao(p, "Próximo treino", null, "alvo", COR.forca); s.querySelector("h2").after(el("span", x.nome, null, "nota")); toca(s.querySelector(".topo"), () => abrir("plano")); x.exercicios.slice(0, 3).forEach(nome => { const l = el("div", null, s, "legal pl-curta"); el("span", nome, l); el("b", proximaTexto(proxima(nome)), l); }); el("button", (x.exercicios.length > 3 ? `Ver os ${x.exercicios.length} exercícios` : "Ver o treino") + " ›", s, "simples").onclick = () => abrir("plano"); }
+  if (t.total > 2) { const s = cartao(p, t.aviso?.titulo || "Evolução", t.aviso?.texto || "A última vez de cada exercício contra a média das três anteriores.", t.aviso && !t.pausa ? "alerta" : "tendencia", t.aviso ? "var(--aviso)" : "var(--normal)"); toca(s.querySelector(".topo"), () => abrir("plEvolucao")); plReparte(s, t); }
+}
+Object.assign(DETALHES, {
+  plano: { fonte: plFonte, titulo: () => "Próximo treino", ver(p, id) {
+    const l = tiposDeTreino(), x = l.find(q => q.treino.data === id) || l[0], t = plTendencia(), r = plRecupera(); if (!x) { cartao(p, null, "Aparece aqui quando houver treinos de força dos últimos dois meses."); return; }
+    if (l.length > 1) { const e = el("div", null, p, "escolha"); l.forEach(q => { const b = el("button", q.nome, e); b.setAttribute("aria-pressed", q === x); b.onclick = () => { pilha.at(-1).id = q.treino.data; const y = scrollY, w = e.scrollLeft; desenhar(); scrollTo(0, y); document.querySelector(".escolha").scrollLeft = w; }; }); }
+    if (t.leve) el("div", "Semana mais leve: os mesmos pesos e metade das séries.", p, "aviso");
+    const s = cartao(p, x.nome, null, "forca", COR.forca, plHa(x.dias), "última vez"), w = el("div", null, s, "pl-selos"); x.musculos.slice(0, 4).forEach(m => { const h = r[m]?.horas; pinta(el("span", h ? `${MUSCULOS[m]}: ${plHora(r[m].fim)}` : "✓ " + MUSCULOS[m], w), plCor(h)); });
+    x.exercicios.forEach(nome => plExercicio(s, nome)); el("p", "Se a máquina não tiver esse peso, usa o mais próximo.", s, "nota fim"); if (APP.registo.ligado) el("button", "Começar este treino", p, "principal").onclick = () => comecarTreino(x.treino);
+  } },
+  plMusculos: { fonte: plFonte, titulo: () => "Músculos prontos", ver(p) { plProntos(cartao(p, null, "Prontos")); } },
+  plEvolucao: { fonte: plFonte, titulo: () => "Evolução", ver(p) {
+    const t = plTendencia(); if (!t.total) { cartao(p, null, "Precisa de exercícios que tenhas feito pelo menos quatro vezes nos últimos dois meses."); return; } let s = cartao(p, t.aviso?.titulo || (t.subiram > t.desceram ? "Está a resultar" : "Como está a correr"), t.aviso?.texto || "Os exercícios das últimas duas semanas: a última vez contra a média das três anteriores.", t.aviso && !t.pausa ? "alerta" : "tendencia", t.aviso ? "var(--aviso)" : "var(--normal)"); plReparte(s, t);
+    s = cartao(p, "Exercício a exercício", "Para a direita subiu, para a esquerda desceu. Toca num para ver a evolução."); const max = Math.max(.05, ...t.itens.map(x => Math.abs(x.v))); t.itens.forEach(x => { const b = pinta(el("button", null, s, "pl-var"), x.k > 0 ? "var(--normal)" : x.k < 0 ? "var(--c2)" : "var(--c3)"), c = el("span", null, b); el("span", x.nome, c); const v = Math.round(x.v * 100), d = el("b", (x.k > 0 ? "▲ +" : x.k < 0 ? "▼ −" : v > 0 ? "= +" : v < 0 ? "= −" : "= ") + Math.abs(v) + "\u00a0%", c); el("span", " ›", d, "ir").setAttribute("aria-hidden", "true"); const i = el("i", null, el("i", null, b, "eixo")), larg = Math.abs(v) ? Math.abs(x.v) / max * 50 : 0; i.style.width = larg + "%"; i.style.left = (x.v < 0 ? 50 - larg : 50) + "%"; b.onclick = () => abrir("exercicio", x.nome); });
+  } },
+});
+// ---------- logging workouts in the app: optional and off by default, for people who do not use Lyfta
+// rg.treino is the one under way; rg.corrige, a saved one being corrected. This copy is the one that counts: every tap goes straight to Android, which hands it back if the app closes.
+// Each one: { id, inicio, fim, titulo, ativo: open exercise, serie: the one picked by hand, pausa, ex: [{ nome, novo, s: [{ peso, reps, feita: ms, rir, p, r }] }] }. p and r are the planned weight and reps.
+let rg = { treino: null, corrige: null, descansos: {} }, rgLido = false, rgPintada = null, rgRelogio = 0, rgAtraso = 0, rgToque = 0, rgTecla = 0, rgArruma = null, rgRecado = "", rgCopia = "", rgMemo = {};
+aoCarregar.push(() => { rgMemo = {}; if (rgLido) return; rgLido = true; const a = APP.registo.atual || {}, serve = T => T?.ex?.length && T.ex.every(e => e.nome && e.s?.length) ? T : null; rg = { treino: serve(a.treino), corrige: a.corrige?.mexeu ? serve(a.corrige) : null, descansos: a.descansos || {} }; if (rg.treino) rgConta(); });
+document.addEventListener("visibilitychange", () => { if (rg.treino && !document.hidden) rgVelho() && pilha.at(-1)?.tipo !== "definicoes" ? rgPinta() : rgTique(); });
+Object.assign(ICONES, { rgMenos: "M5 12h14", rgMais: "M12 5v14M5 12h14", rgCima: "M6 15l6-6 6 6", rgBaixo: "M6 9l6 6 6-6", rgTirar: "M7 7l10 10M17 7L7 17" });
+// After the bar, other names people also search for.
+const RG_COMUNS = {
+  peito: ["Supino com barra|bench press", "Supino com halteres|dumbbell press", "Supino inclinado com halteres|incline", "Supino na máquina|chest press", "Aberturas com halteres|fly", "Aberturas na máquina|peck deck fly", "Cruzamento na polia|crossover", "Flexões|push up"],
+  costas: ["Puxada à frente na polia|lat pulldown", "Elevações na barra|pull up chin up", "Remada com barra|row", "Remada com haltere|row", "Remada baixa na polia|seated row", "Remada na máquina|row", "Pullover na polia"],
+  ombros: ["Desenvolvimento com halteres|shoulder press", "Desenvolvimento com barra|press militar overhead press", "Desenvolvimento na máquina|shoulder press", "Elevações laterais|lateral raise", "Elevações frontais|front raise", "Aberturas invertidas na máquina|reverse fly pássaro", "Face pull na polia"],
+  trapezio: ["Encolhimentos com halteres|shrug"],
+  biceps: ["Curl com barra|rosca", "Curl com halteres|rosca", "Curl martelo|hammer curl", "Curl na polia|rosca", "Curl na máquina|preacher scott"],
+  triceps: ["Tríceps na polia|pushdown", "Tríceps com corda|rope pushdown", "Tríceps acima da cabeça|overhead extension", "Tríceps à testa|skull crusher", "Fundos no banco|dips"],
+  antebracos: ["Curl de punhos|wrist curl"],
+  abdominais: ["Abdominais no chão|crunch sit up", "Abdominais na máquina|crunch", "Abdominais na polia|cable crunch", "Elevação de pernas|leg raise"],
+  lombar: ["Extensão lombar|back extension"],
+  gluteos: ["Elevação da anca com barra|hip thrust", "Coice de glúteo na polia|kickback", "Abdução na máquina|hip abduction"],
+  quadriceps: ["Agachamento com barra|squat", "Agachamento na multipower|smith squat", "Agachamento búlgaro|bulgarian split squat", "Prensa de pernas|leg press", "Extensão de pernas na máquina|leg extension", "Avanços com halteres|lunges passada"],
+  posteriores: ["Peso morto|deadlift", "Peso morto romeno|romanian deadlift rdl", "Flexão de pernas deitado|lying leg curl", "Flexão de pernas sentado|seated leg curl"],
+  adutores: ["Adução na máquina|hip adduction"],
+  gemeos: ["Gémeos em pé|standing calf raise", "Gémeos sentado|seated calf raise", "Gémeos na prensa|calf press"],
+};
+
+const rgGuarda = () => Android.guardarAtual(rg.treino || rg.corrige || Object.keys(rg.descansos).length ? JSON.stringify(rg) : "");
+const rgData = ms => new Date(ms - new Date(ms).getTimezoneOffset() * 6e4).toISOString().slice(0, 16).replace("T", " "), rgVelho = () => !!rg.treino && Date.now() - rg.treino.inicio > 6 * 36e5;
+const rgFeitas = T => T.ex.flatMap(e => e.s.filter(s => s.feita)), rgFalta = e => e.s.some(s => !s.feita), rgUltima = T => rgFeitas(T).reduce((m, s) => m && m.feita >= s.feita ? m : s, null), rgTempo = T => hhmm(Math.max(0, (Date.now() - T.inicio) / 1e3));
+const rgNome = T => T.titulo || nomeMusculos({ series: T.ex.flatMap(e => e.s.map(() => [e.nome])) }) || "Treino", rgRir = n => n < 1 ? "até ao limite" : n >= 4 ? "ainda fazias 4 ou mais" : "ainda fazias " + n1(n, 1), rgGrupos = l => [...l.reduce((m, x) => m.set(x[0], [...m.get(x[0]) || [], x]), new Map())];
+// Where the data comes from: some people have Lyfta, some log here and some do both.
+const rgFontes = (garmin, l) => { const f = [garmin && "Garmin", l.some(t => !t.meu) && "Lyfta"].filter(Boolean); return l.some(t => t.meu) ? f.length ? juntar([...f, "app"]) : "Registo da app" : juntar(f); };
+const rgDiz = p => { if (rgRecado) el("div", rgRecado, p, "aviso").setAttribute("role", "alert"); rgRecado = ""; };
+// An action that cannot be undone asks for a second tap, which cannot be the same tap doubled. With "se", only when there is something to lose.
+const rgDuasVezes = (b, texto, f, se) => { const cor = () => b.style.color = "var(--mau)"; let pediu = 0; if (!se) cor(); b.onclick = () => { if (pediu ? Date.now() - pediu > 400 : se && !se()) return f(); if (pediu) return; pediu = Date.now(); b.textContent = texto; b.removeAttribute("aria-label"); cor(); }; return b; };
+// The screen changes under the finger: a second tap right after does not count.
+const rgCalma = () => { const c = document.body.style; c.pointerEvents = "none"; setTimeout(() => c.pointerEvents = "", 350); };
+const rgHa = data => { const n = Math.round((Date.parse(HOJE) - Date.parse(data.slice(0, 10))) / 864e5); return n < 1 ? "hoje" : n < 2 ? "ontem" : `há ${n} dias`; };
+
+// Against the last time, looking at the working sets just as the plan does, so that doing what it asks never counts as doing worse. At the same weight, one more rep on the best set or more reps in total is going up; going down takes a lower best set, a lower average and fewer reps in total. More weight with a few less reps is going up, and trading weight for reps is not going down. More sets make up for a small drop, and so does one heavier set. When it goes down the words only say what happened, because sometimes the plan itself asks for less.
+function rgContra(hoje, antes, nome) {
+  const l = t => t.series.filter(x => x[0] === nome), [a, b] = [hoje, antes].map(t => plTrabalho(l(t).map(x => x.slice(0, 4)))), p = a.peso, q = b.peso, v = plDif(b, a), soma = x => x.e.reduce((s, r) => s + r, 0), melhor = Math.max(...a.e) - Math.max(...b.e), medio = media(a.e) - media(b.e), total = soma(a) - soma(b), maisSeries = a.todas.length > b.todas.length;
+  const igual = () => melhor > .01 || total > .01 && (melhor > -.01 || medio > .01) ? 1 : -(melhor < -.5 && medio < -.99 && total < -.01 && !(maisSeries && v >= -.06)), outro = () => p > q * 1.01 ? v < -.06 ? -1 : 1 : p < q && a.todas.some(x => plPeso(x) > q * 1.01 && plForca(x) >= .94 * b.forca) ? 1 : v > 0 ? 1 : -(v < (maisSeries ? -.06 : -.03));
+  const ajuda = plComAjuda.test(nome), sinal = p === q ? igual() : ajuda ? Math.sign(q - p) : !p || !q ? Math.sign(p - q) : outro(); // with an assisted machine, less weight is what counts as going up
+  return { sinal, diz: sinal > 0 ? "▲ Subiste" : !sinal ? "= Igual" : ajuda && p !== q ? "▼ Mais ajuda" : p < q ? "▼ Mais leve" : "▼ Menos repetições", texto: `última vez, ${plNoDia(antes.data)}: ${seriesCurtas(l(antes))}` };
+}
+
+// How much the weight changes at a time: the most frequent gap between weights already used in this exercise; without one, 2.5.
+const rgDegrau = nome => rgMemo["g|" + nome] ??= (() => {
+  const v = [...new Set(sessoesDe(nome).slice(-40).flatMap(x => x.s.map(q => q[1] || 0)))].sort((a, b) => a - b), n = {}; v.slice(1).forEach((x, i) => { const d = Math.round((x - v[i]) * 100) / 100; if (d >= .5 && d <= 10) n[d] = (n[d] || 0) + 1; });
+  const m = Object.entries(n).sort((a, b) => b[1] - a[1] || a[0] - b[0])[0]; return m?.[1] > 1 ? +m[0] : 2.5;
+})();
+// How long to rest: what the person chose for this exercise, what they usually do with the watch on, or a simple rule.
+const rgSegundos = nome => Object.hasOwn(rg.descansos, nome) ? rg.descansos[nome] : (rgMemo["s|" + nome] ??= (() => { const m = mediana(APP.sessoes.flatMap(s => (s.series || []).filter(x => x.exercicio === nome && x.descanso_s > 0).map(x => x.descanso_s))); return m ? Math.min(600, Math.max(15, Math.round(m / 5) * 5)) : musculosDe(nome).length > 1 ? 120 : 90; })());
+
+const rgSerie = (peso, reps, aq) => { const p = Math.min(1000, Math.max(0, Math.round((peso || 0) * 100) / 100)), r = Math.min(100, Math.max(1, Math.round(reps || 10))); return { peso: p, reps: r, feita: 0, rir: null, p, r, ...(aq && { aq }) }; };
+// An exercise with the sets from the plan, which also says whether each one is warm-up. Without a plan, those of the workout being repeated or of the last time; with nothing, 3 of 10.
+function rgMonta(nome, l) {
+  const q = proxima(nome), u = sessoesDe(nome).at(-1)?.s, plano = q && (q.series || q.reps.map(r => [nome, q.peso, r])), s = plano || l || u || [0, 0, 0].map(() => [nome, 0, 10]);
+  return { nome, novo: !u, s: s.slice(0, 20).map(x => rgSerie(x[1], x[2], plano && x[3])) };
+}
+function comecarTreino(t) {
+  if (rg.treino) rgRecado = "Este treino ainda está a decorrer. Acaba-o antes de começares outro."; else {
+    let inicio = Date.now(); while (APP.lyfta.some(x => x.data === rgData(inicio))) inicio -= 6e4; // the page of a workout is opened by the minute it started
+    rg.treino = { id: String(inicio), inicio, titulo: t ? nomeTreino(t).slice(0, 60) : "", ativo: 0, serie: null, pausa: null, ex: t ? rgGrupos(t.series).map(([nome, l]) => rgMonta(nome, l)) : [] }; rgGuarda(); rgConta();
+  }
+  if (pilha.at(-1)?.tipo === "rgEscolher") pilha.pop(); abrir("rgTreino", "treino");
+}
+function rgCorrigir(t) {
+  const w = t.meu; if (rg.corrige && rg.corrige.id !== w.id) rgRecado = "Esta correção ficou a meio. Guarda-a, ou deixa como estava, antes de corrigires outro treino."; else if (!rg.corrige) { rg.corrige = { id: w.id, inicio: w.inicio, fim: w.fim, titulo: w.titulo, ativo: 0, serie: 0, ex: rgGrupos(w.series.map(x => [x.exercicio, x])).map(([nome, l]) => ({ nome, s: l.map(([, x]) => ({ ...rgSerie(x.peso, x.reps), rir: x.rir ?? null, feita: x.quando || 1 })) })) }; rgGuarda(); }
+  abrir("rgTreino", "corrige");
+}
+function rgLarga(id) { if (id === "treino") Android.descanso(0, "", ""); rg[id] = null; rgArruma = null; rgGuarda(); }
+// If the app closed halfway through the workout, it opens there again.
+function rgAbre() { if (APP.registo.ligado && rg.treino?.ex.length && !rgVelho()) pilha.push({ tipo: "rgTreino", id: "treino", y: 0 }); }
+// Leaving the screen breaks nothing. The only things not kept waiting are a workout still without exercises and a correction nobody touched. Returns true if going back only closed "Arrumar".
+function rgSai() { const d = pilha.at(-1), { tipo, id } = d, T = rg[id]; if (tipo !== "rgTreino") return; if (rgArruma === d) { rgArruma = null; rgPinta(); return true; } if (T && (!T.ex.length || id === "corrige" && !T.mexeu)) rgLarga(id); }
+// The workout pages are only redrawn when something in them changes: an update finishing halfway must not erase what is being typed.
+function rgQuieto(d) { if (d?.tipo !== "definicoes") rgCopia = ""; const sim = !!d && d === rgPintada; rgPintada = /^rg(Treino|Exercicio|Fim)$/.test(d?.tipo) ? d : null; if (!sim) document.documentElement.classList.remove("rg-teclado"); return sim; }
+function rgPinta(mostra) { rgPintada = null; const y = scrollY; desenhar(); scrollTo(0, y); if (mostra) { const c = document.querySelector(".rg-aberto,.rg-tudo"); if (c) scrollTo({ top: Math.max(0, c.getBoundingClientRect().top + scrollY - 74), behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" }); } }
+// Saves what changed. If a rest is being counted, the notice at the end has to carry the new values.
+function rgMexe(id) { if (id === "corrige") rg.corrige.mexeu = true; rgGuarda(); if (id === "treino" && rg.treino.pausa?.fim > Date.now()) { clearTimeout(rgAtraso); rgAtraso = setTimeout(rgAvisa, 800); } }
+
+// ---------- rest: counted from the moment it ends, so it stays right after the screen turns off
+const rgConta = () => { clearInterval(rgRelogio); rgRelogio = setInterval(rgTique, 1000); };
+function rgTique() {
+  if (!rg.treino) { clearInterval(rgRelogio); rgRelogio = 0; } const d = pilha.at(-1), q = $("quando");
+  if (rg.treino && d?.tipo === "rgTreino" && d.id === "treino") { const t = DETALHES.rgTreino.fonte(d.id); if (q.textContent !== t) q.textContent = t; } rgRodape();
+}
+function rgAvisa() {
+  const T = rg.treino, e = T?.ex[T.ativo], i = e ? e.s.findIndex(s => !s.feita) : -1, falta = Math.round(((T?.pausa?.fim || 0) - Date.now()) / 1e3); clearTimeout(rgAtraso);
+  if (i >= 0 && falta > 0) Android.descanso(falta, "Descanso acabado", `${e.nome}, série ${i + 1} de ${e.s.length}: ${serieCurta([0, e.s[i].peso, e.s[i].reps])}`); else Android.descanso(0, "", "");
+}
+function rgAjusta(d) { const q = rg.treino.pausa; q.fim = Math.max(Date.now(), q.fim + d * 1e3); q.total = Math.min(900, Math.max(15, q.total + d)); rg.descansos[q.nome] = q.total; rgGuarda(); rgAvisa(); rgRodape(); }
+function rgSalta() { rg.treino.pausa = null; rgGuarda(); rgAvisa(); rgRodape(); }
+function rgFeita(k, i) {
+  const T = rg.treino, e = T.ex[k], s = e.s[i], agora = Date.now(); if (Math.abs(agora - rgToque) < 500) return; rgToque = agora; s.feita = agora; T.serie = null; // a double tap does not make two sets
+  // The equal sets that are left follow the weight just used. The reps only change if they fell short of the plan, or if there was no plan yet.
+  e.s.slice(i + 1).forEach(x => { if (x.feita || s.aq || x.peso !== s.p) return; x.peso = x.p = s.peso; if (e.novo ? s.reps !== s.r : s.reps < s.r && x.reps > s.reps) x.reps = x.r = s.reps; });
+  const n = T.ex.length, segue = Array.from({ length: n }, (_, d) => (k + d) % n).find(j => rgFalta(T.ex[j])) ?? -1, total = rgSegundos(e.nome); T.ativo = segue;
+  T.pausa = segue < 0 && s.aq ? null : { nome: e.nome, total, fim: segue < 0 ? 0 : agora + total * 1e3, pergunta: !s.aq }; rgGuarda(); rgAvisa(); rgConta(); rgPinta(segue !== k); rgCalma();
+}
+// How many more reps were possible at the end of the set. Tapping the same one again clears the answer.
+function rgAinda(pai, s, f) { const d = el("div", null, pai, "rg-ainda"), t = el("p", null, d), l = el("div", null, d, "rg-chips"); el("b", "Quantas ainda fazias?", t); [0, 1, 2, 3, 4].forEach(n => { const b = el("button", n === 4 ? "4+" : n, l); b.setAttribute("aria-pressed", s.rir === n); b.onclick = () => { s.rir = s.rir === n ? null : n; [...l.children].forEach((c, k) => c.setAttribute("aria-pressed", s.rir === k)); f(); }; }); return t; }
+// At the bottom of the screen: during the workout, the rest; on the other pages, the strip that leads back to it.
+function rgRodape() {
+  const d = pilha.at(-1), T = APP.registo.ligado ? rg.treino : null, raiz = document.documentElement; if (T?.pausa?.fim && Date.now() - T.pausa.fim > 9e5) { T.pausa = null; rgGuarda(); }
+  const q = T?.pausa, qual = !T ? "" : d?.tipo === "rgTreino" && d.id === "treino" ? q && rgArruma !== d ? "descanso" : "" : /^rg/.test(d?.tipo) ? "" : "faixa", falta = q?.fim ? (q.fim - Date.now()) / 1e3 : null; let b = $("rg-rodape");
+  if (!qual) { if (b) { b.remove(); raiz.classList.remove("rg-fundo"); } return; }
+  const chave = qual === "faixa" ? qual : [qual, !!q.pergunta, falta == null, falta > 0].join(); if (b?.dataset.chave !== chave || b.pausa !== q) { b?.remove(); b = qual === "faixa" ? rgFaixa() : rgDescanso(T, q, falta); b.id = "rg-rodape"; b.dataset.chave = chave; b.pausa = q; document.body.append(b); raiz.classList.add("rg-fundo"); raiz.style.setProperty("--rg", b.offsetHeight + "px"); }
+  const poe = (e, t) => { if (e.textContent !== t) e.textContent = t; }, conta = falta == null ? "" : falta > 0 ? mmss(Math.ceil(falta)) : "há " + mmss(-falta);
+  if (qual === "faixa") { poe(b.children[1], rgVelho() ? "Treino por acabar" : falta <= 0 && falta != null ? "Descanso acabado" : "Treino a decorrer · " + rgTempo(T)); poe(b.children[2], conta); } else if (falta != null) { poe(b.querySelector(".rg-conta b"), conta); const i = b.querySelector(".rg-esvazia i"); i.style.width = Math.max(0, Math.min(1, falta / q.total)) * 100 + "%"; }
+}
+function rgFaixa() { const b = el("button", null, null, "rg-faixa"); icone("forca", b); el("span", null, b); el("b", null, b); el("span", "›", b, "seta").setAttribute("aria-hidden", "true"); b.onclick = () => abrir("rgTreino", "treino"); return b; }
+function rgDescanso(T, q, falta) {
+  const b = el("div", null, null, "rg-descanso" + (falta > 0 ? "" : " fim")), v = falta == null ? null : el("i", null, el("div", null, b, "rg-esvazia")), s = q.pergunta && !(falta <= 0 && v) && rgUltima(T), bt = (t, f, pai) => { const x = el("button", t, pai); x.onclick = f; return x; };
+  if (s) { const t = rgAinda(b, s, () => { q.pergunta = false; if (!q.fim) T.pausa = null; rgGuarda(); rgRodape(); }); if (falta == null) bt("Saltar", rgSalta, t).className = "simples"; } if (!v) return b;
+  const c = el("div", null, b, "rg-conta"), m = el("div", null, c); c.setAttribute("role", "timer"); if (falta > 0) { el("b", null, m); bt("−15", () => rgAjusta(-15), c).setAttribute("aria-label", "Menos 15 segundos"); bt("+15", () => rgAjusta(15), c).setAttribute("aria-label", "Mais 15 segundos"); bt("Saltar", rgSalta, c); }
+  else { el("span", "✓ Descanso acabado", m); el("b", null, m); bt("Fechar", rgSalta, c); } return b;
+}
+
+// ---------- the workout screen
+// A large number with − and +, which also keeps going while held down. Tapping the number opens the keyboard. o: { nome, v, passo, min, max, casas, sub, muda }
+function rgNumero(pai, o) {
+  const d = el("div", null, pai, "rg-numero"), menos = el("button", null, d), m = el("label", null, d), i = el("input", null, m), u = el("span", null, m), mais = el("button", null, d), forma = o.casas ? /^\d{0,4}([.,]\d{0,2})?$/ : /^\d{0,3}$/, texto = () => n1(v, o.casas), un = o.casas ? n1(o.passo, 2) + " kg" : "1"; let v = o.v, antes = texto();
+  const poe = (x, escreve) => { v = x; u.textContent = o.sub(v); if (!escreve) antes = i.value = texto(); menos.disabled = v <= o.min; mais.disabled = v >= o.max; };
+  i.type = "text"; i.inputMode = o.casas ? "decimal" : "numeric"; i.autocomplete = "off"; i.setAttribute("enterkeyhint", "done"); i.setAttribute("aria-label", o.nome); poe(v);
+  i.onfocus = () => { clearTimeout(rgTecla); document.documentElement.classList.add("rg-teclado"); requestAnimationFrame(() => i.select()); }; i.onblur = () => { rgTecla = setTimeout(() => document.documentElement.classList.remove("rg-teclado"), 250); poe(v); }; // the bottom bar only comes back after the tap reaches the button it was about to cover
+  i.onkeydown = ev => { if (ev.key === "Enter") i.blur(); };
+  // What cannot be right never gets into the field. With nothing typed, the weight is zero and the reps stay as they were.
+  i.oninput = () => { const t = i.value.trim(), x = t ? Number(t.replace(",", ".")) : o.casas ? 0 : NaN; if (!forma.test(t) || x > o.max) { i.value = antes; return; } antes = t; if (x >= o.min) { poe(x, true); o.muda(v); } };
+  [[menos, -1, "rgMenos", "Menos "], [mais, 1, "rgMais", "Mais "]].forEach(([b, lado, ic, nome]) => {
+    icone(ic, b); b.setAttribute("aria-label", o.nome + ": " + nome.toLowerCase() + un); let relogio = 0, seguidas = 0; const para = () => { clearTimeout(relogio); relogio = 0; }, anda = () => { const x = Math.min(o.max, Math.max(o.min, Math.round((v + lado * o.passo) * 100) / 100)); if (x === v) return false; poe(x); o.muda(v); return true; };
+    b.onpointerdown = () => { para(); seguidas = 0; relogio = setTimeout(function outra() { seguidas++; if (b.isConnected && anda()) relogio = setTimeout(outra, 110); }, 450); }; b.onpointerup = b.onpointerleave = b.onpointercancel = para; b.oncontextmenu = ev => ev.preventDefault(); b.onclick = () => { if (!seguidas) anda(); seguidas = 0; };
+  });
+}
+function rgAberto(p, id, k) {
+  const T = rg[id], e = T.ex[k], meio = id === "treino", c = el("section", null, p, "rg-aberto"), u = sessoesDe(e.nome).filter(x => x.data < rgData(T.inicio)).at(-1), q = meio && !e.s.some(s => s.feita) ? proxima(e.nome) : null, i = T.serie ?? e.s.findIndex(s => !s.feita), s = e.s[i];
+  el("h2", e.nome, c); if (u) { const b = el("button", null, c, "rg-ultima"); el("span", "Última vez: " + seriesCurtas(u.s), b); el("span", "›", b, "seta").setAttribute("aria-hidden", "true"); b.onclick = () => abrir("exercicio", e.nome); } else el("p", "É a primeira vez que o registas.", c, "nota");
+  if (q) { const a = el("div", null, c, "rg-alvo"), m = (icone("alvo", a), el("div", null, a)), t = el("p", null, m); el("b", "Tenta " + proximaTexto(q).replace(/ kg × /g, "\u00a0kg\u00a0×\u00a0"), t); el("small", q.reps.length === 1 ? "1 série" : q.reps.length + " séries", t); el("span", q.porque, m); }
+  const curta = s => (s.peso ? n1(s.peso, 2) + "×" : "") + s.reps, g = el("div", null, c, "rg-series" + (e.s.some(s => s.feita && curta(s).length > 8) ? " largas" : "")); let nota;
+  e.s.forEach((x, j) => { const b = el("button", null, g, x.feita ? "feita" : ""), o = el("i", null, b), t = el("span", x.feita ? curta(x) : j === i ? "agora" : "", b); x.feita ? icone("certo", o) : o.textContent = j + 1; if (j === i) nota = t; b.setAttribute("aria-pressed", j === i); b.setAttribute("aria-label", `Série ${j + 1}${x.feita ? ", feita: " + serieCurta([0, x.peso, x.reps]) : ""}`); b.onclick = () => { T.serie = j; rgGuarda(); rgPinta(); }; });
+  if (e.s.length < 20) { const b = el("button", null, g, "nova"); icone("rgMais", el("i", null, b)); el("span", "série", b); b.setAttribute("aria-label", "Mais uma série"); b.onclick = () => rgMaisSerie(id, k); }
+  if (!s) { el("p", "Tudo feito. Toca numa série para a corrigires.", c, "nota fim"); return; }
+  const t = el("div", null, c, "rg-qual"); el("b", (s.aq ? "Aquecimento, série " : "Série ") + `${i + 1} de ${e.s.length}`, t);
+  if (e.s.length > 1) { const b = el("button", "Tirar série", t, "simples"), tira = () => { e.s.splice(i, 1); T.serie = meio ? null : Math.min(i, e.s.length - 1); if (meio && !rgFalta(e)) rgSegue(T, k); rgMexe(id); rgPinta(); }; s.feita ? rgDuasVezes(b, "Toca outra vez", tira) : b.onclick = tira; }
+  const iguais = meio && s.feita ? e.s.slice(i + 1).filter(x => !x.feita && x.peso === s.peso) : [], muda = campo => v => { if (campo === "peso") iguais.forEach(x => x.peso = x.p = v); s[campo] = v; if (s.feita) nota.textContent = curta(s); rgMexe(id); };
+  rgNumero(c, { nome: "Peso", v: s.peso, passo: rgDegrau(e.nome), min: 0, max: 1000, casas: 2, sub: v => v ? "kg" : e.novo && !s.feita ? "toca no número para pôr o peso" : "sem peso", muda: muda("peso") }); rgNumero(c, { nome: "Repetições", v: s.reps, passo: 1, min: 1, max: 100, casas: 0, sub: v => v === 1 ? "repetição" : "repetições", muda: muda("reps") });
+  if (!s.feita) { const b = el("button", "Feita ✓", c, "principal rg-grande"); b.onclick = () => rgFeita(k, i); return; }
+  rgAinda(c, s, () => rgMexe(id)); if (!meio) return;
+  el("button", "Está certa ✓", c, "principal rg-grande").onclick = () => { T.serie = null; rgSegue(T, k); rgGuarda(); rgPinta(true); };
+  el("button", "Afinal não a fiz", c, "simples").onclick = () => { if (T.pausa && s === rgUltima(T)) { T.pausa = null; Android.descanso(0, "", ""); } s.feita = 0; s.rir = null; T.serie = null; rgMexe(id); rgPinta(); };
+}
+// Moves on to the next exercise with sets to do; if there is none left, everything stays closed.
+function rgSegue(T, k) { const n = T.ex.length; T.serie = null; T.ativo = Array.from({ length: n }, (_, d) => (k + d) % n).find(j => rgFalta(T.ex[j])) ?? -1; }
+function rgMaisSerie(id, k) { const T = rg[id], e = T.ex[k], u = e.s.at(-1), s = rgSerie(u.peso, u.reps); e.s.push(s); T.ativo = k; T.serie = null; if (id === "corrige") { s.feita = u.feita > 1 ? u.feita + 1e3 : 1; T.serie = e.s.length - 1; } rgMexe(id); rgPinta(); }
+function rgFechado(p, id, k) {
+  const T = rg[id], e = T.ex[k], b = el("button", null, p, "rg-fechado"), m = el("div", null, b), l = (el("b", e.nome, m), el("div", null, m, "rg-pontos")), n = e.s.filter(s => s.feita).length; e.s.forEach(s => { const i = el("i", null, l, s.feita ? "feita" : ""); if (s.feita) icone("certo", i); });
+  b.setAttribute("aria-label", `${e.nome}, ${n} de ${e.s.length} séries feitas`); icone("rgBaixo", b); b.onclick = () => { T.ativo = k; T.serie = id === "corrige" ? 0 : null; rgMexe(id); rgPinta(true); };
+}
+function rgOrdem(p, id) {
+  const T = rg[id], s = cartao(p, "Arrumar exercícios"), fica = f => { const a = T.ex[T.ativo]; f(); T.ativo = T.ex.indexOf(a); if (T.ativo < 0) id === "corrige" ? (T.ativo = 0, T.serie = 0) : rgSegue(T, 0); if (!T.ex.length) rgArruma = null; rgMexe(id); rgPinta(); };
+  T.ex.forEach((e, k) => { const l = el("div", null, s, "rg-ordem"), troca = j => () => fica(() => { [T.ex[k], T.ex[j]] = [T.ex[j], T.ex[k]]; }), bt = (ic, nome, f, sem) => { const b = el("button", null, l); icone(ic, b); b.setAttribute("aria-label", `${nome} ${e.nome}`); b.disabled = !!sem; b.onclick = f; return b; }; el("b", e.nome, l); bt("rgCima", "Subir", troca(k - 1), !k); bt("rgBaixo", "Descer", troca(k + 1), k === T.ex.length - 1);
+    const tira = () => fica(() => T.ex.splice(k, 1)), x = bt("rgTirar", "Tirar", tira); if (e.s.some(s => s.feita)) rgDuasVezes(x, "Tirar?", tira); });
+  el("button", "Pronto", p, "principal rg-grande").onclick = () => { rgArruma = null; rgPinta(); };
+}
+// Search, pick from the ones already done or the most common, or create one with the name typed.
+const rgSimples = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\s+/g, " ").trim();
+function rgLista(p, id) {
+  const i = el("input", null, el("div", null, p, "rg-procura"), "rg-campo"), e = el("div", null, p, "escolha"), sitio = el("div", null, p, "rg-lista"), vezes = Object.create(null); let musculo = null, todos = false; APP.lyfta.forEach(t => new Set(t.series.map(x => x[0])).forEach(n => vezes[n] = (vezes[n] || 0) + 1));
+  const meus = Object.keys(vezes).sort((a, b) => vezes[b] - vezes[a] || (a < b ? -1 : 1)), comuns = Object.values(RG_COMUNS).flat().map(x => x.split("|")).filter(([n]) => !vezes[n]);
+  i.type = "text"; i.autocomplete = "off"; i.maxLength = 60; i.placeholder = "Procura, ou escreve um novo"; i.setAttribute("aria-label", "Procurar exercício"); i.setAttribute("enterkeyhint", "search"); i.onkeydown = ev => { if (ev.key === "Enter") i.blur(); };
+  [[null, "Todos"], ...Object.entries(MUSCULOS)].forEach(([m, nome]) => { const b = el("button", nome, e); b.setAttribute("aria-pressed", m === musculo); b.onclick = () => { musculo = m; [...e.children].forEach(c => c.setAttribute("aria-pressed", c === b)); mostra(); }; });
+  const mostra = () => {
+    const nome = [...i.value.replace(/\s+/g, " ").trim()].slice(0, 60).join(""), palavras = rgSimples(nome).split(" ").filter(Boolean), serve = (n, outros = "") => { const m = musculosDe(n)[0], t = rgSimples(`${n} ${outros} ${MUSCULOS[m] || ""}`); return (!musculo || m === musculo) && palavras.every(w => t.includes(w)); };
+    const linha = (s, n, sub, f) => { const b = el("button", null, s, "linha larga"), m = el("div", null, b, "meio"); el("b", n, m); if (sub) el("span", sub, m); icone("rgMais", b); b.onclick = f || (() => rgJunta(id, n)); }, a = meus.filter(n => serve(n)), c = comuns.filter(x => serve(...x)), corta = !palavras.length && !musculo && !todos && a.length > 8; sitio.replaceChildren();
+    if (a.length) { const s = cartao(sitio, "Os teus"); a.slice(0, corta ? 6 : 40).forEach(n => linha(s, n, [MUSCULOS[musculosDe(n)[0]], vezes[n] === 1 ? "1 vez" : vezes[n] + " vezes"].filter(Boolean).join(" · "))); if (corta) el("button", `Ver todos (${a.length})`, s, "simples").onclick = () => { todos = true; mostra(); }; }
+    Object.keys(MUSCULOS).forEach(m => { const l = c.filter(([n]) => musculosDe(n)[0] === m); if (l.length) { const s = cartao(sitio, MUSCULOS[m]); l.forEach(([n]) => linha(s, n)); } });
+    if (nome.length > 1 && ![...meus, ...comuns.map(x => x[0])].some(n => rgSimples(n) === rgSimples(nome))) { const m = musculosDe(nome)[0]; linha(cartao(sitio, a.length || c.length ? "Não é nenhum destes?" : "Ainda não existe"), `Criar «${nome}»`, m ? "Conta para: " + MUSCULOS[m].toLowerCase() : "Se puseres o músculo no nome, conta para ele", () => rgJunta(id, nome)); }
+    else if (!a.length && !c.length) el("p", "Nenhum. Escreve o nome para o criares.", sitio, "nota");
+  }; i.oninput = mostra; mostra();
+}
+function rgJunta(id, nome) {
+  const T = rg[id], e = T.ex.find(x => x.nome === nome); if (!e) { const x = rgMonta(nome); if (id === "corrige") { x.s = x.s.filter(s => !s.aq).slice(0, 1); x.s[0].feita = 1; } T.ex.push(x); } T.ativo = e ? T.ex.indexOf(e) : T.ex.length - 1; T.serie = id === "corrige" ? 0 : null; rgMexe(id);
+  if (pilha.at(-1).tipo === "rgExercicio") voltar(); if (e && !rgFalta(e)) rgMaisSerie(id, T.ativo); rgPinta(true);
+}
+
+// ---------- finish, save, correct and delete
+// Only the sets that were done, by exercise and in the order they were done. The workout ends at the last one if it is only saved much later.
+function rgOriginal(id) {
+  const T = rg[id], l = T.ex.map(e => ({ nome: e.nome, s: e.s.filter(s => s.feita) })).filter(x => x.s.length), u = rgUltima(T)?.feita || T.inicio, agora = Date.now(); if (id === "treino") l.sort((a, b) => Math.min(...a.s.map(s => s.feita)) - Math.min(...b.s.map(s => s.feita)));
+  return { id: T.id, titulo: T.titulo.trim() || nomeMusculos({ series: l.flatMap(x => x.s.map(() => [x.nome])) }) || "Treino", inicio: T.inicio, fim: id === "corrige" ? T.fim : agora - u > 6e5 ? u : agora, series: l.flatMap(x => x.s.map(s => ({ exercicio: x.nome.slice(0, 120), peso: s.peso, reps: s.reps, rir: s.rir, quando: s.feita > 1 ? s.feita : null }))) };
+}
+function rgGravar(id) {
+  const w = rgOriginal(id), erro = Android.guardarTreino(JSON.stringify(w)); if (erro) { rgRecado = erro; rgPinta(); scrollTo(0, 0); return; }
+  rgCalma(); rgLarga(id); carregar(); const t = APP.lyfta.find(t => t.meu?.id === w.id); if (id === "corrige" && pilha.at(-2)?.tipo === "treino") { pilha.pop(); if (t) pilha.at(-1).id = t.data; desenhar(); scrollTo(0, 0); return; } if (pilha.length) { pilha.length = 0; separador = "Força"; } t ? abrir("treino", t.data) : ir(separador);
+}
+const rgDeitar = (pai, id) => rgDuasVezes(el("button", "Deitar fora este treino", pai, "simples"), "Toca outra vez para o deitares fora", () => { rgLarga(id); pilha.length = 0; ir(separador); });
+function rgPergunta(p) {
+  rgDiz(p); const T = rg.treino, n = rgFeitas(T).length, s = cartao(p, "Ficou um treino por acabar", `Começou: ${quandoFoi(rgData(T.inicio)).toLowerCase()}. ${n ? `Tem ${n === 1 ? "1 série feita" : n + " séries feitas"}.` : "Não tem séries feitas."}`, "tempo", COR.forca); if (n) el("button", "Guardar o que está feito", s, "principal").onclick = () => rgGravar("treino"); rgDeitar(s, "treino");
+}
+const rgCampoNome = (p, T) => { const s = el("section", null, p), l = el("label", "Nome do treino", s), i = el("input", null, s, "rg-campo"); l.htmlFor = i.id = "rg-nome"; l.style.marginTop = 0; i.type = "text"; i.maxLength = 60; i.autocomplete = "off"; i.value = rgNome(T); i.oninput = () => { T.titulo = i.value.replace(/\s+/g, " ").trimStart(); if (T === rg.corrige) T.mexeu = true; rgGuarda(); }; i.onkeydown = ev => { if (ev.key === "Enter") i.blur(); }; };
+// Workouts logged here can be changed; the ones from Lyfta are corrected there.
+function rgMeu(p, t) {
+  if (!t.meu) return; const s = el("section", null, p, "rg-meu"), meio = rg.corrige?.id === t.meu.id; if (meio) el("p", "Tens uma correção por guardar.", s, "nota"); el("button", meio ? "Continuar a corrigir" : "Corrigir", s, "simples").onclick = () => rgCorrigir(t);
+  rgDuasVezes(el("button", "Apagar este treino", s, "simples"), "Toca outra vez para o apagares de vez", () => { if (meio) rgLarga("corrige"); Android.apagarTreino(t.meu.id); carregar(); voltar(); });
+}
+
+// ---------- ways in from the other pages
+function rgBotao(pai) { const b = el("button", null, pai, "principal rg-grande"); icone(rg.treino ? "tempo" : "forca", b); b.append(rg.treino ? "Continuar treino" : "Começar treino"); b.onclick = () => rg.treino ? abrir("rgTreino", "treino") : APP.lyfta.length ? abrir("rgEscolher") : comecarTreino(null); return b; }
+// The top of Força. Says whether the page ends here, because there are no workouts yet.
+function rgForca(p) {
+  const vazio = !APP.lyfta.length; if (APP.registo.ligado) { vazio ? rgBotao(cartao(p, "Força", "Ainda não há treinos. Escolhes o exercício, tocas em «Feita» no fim de cada série e a app conta o descanso.", "forca", COR.forca)) : rg.treino || rgBotao(p).classList.add("rg-topo"); return vazio; }
+  if (!vazio) return false; if (APP.chaves.lyfta) { cartao(p, "Força", "Ainda não há treinos do Lyfta.", "forca", COR.forca); return true; }
+  const s = cartao(p, "Força", "Onde queres registar os treinos de força? Se não os registas, a app funciona na mesma só com o Garmin.", "forca", COR.forca);
+  [["forca", "No Lyfta", "Liga a tua conta e os treinos aparecem aqui sozinhos.", () => abrir("definicoes")], ["certo", "Aqui na app", "Marcas as séries no telemóvel e a app conta o descanso.", () => Android.registo(true)]].forEach(([ic, t, sub, f]) => { const b = el("button", null, s, "destaque rg-opcao"); chip(ic, COR.forca, b); const m = el("div", null, b); el("b", t, m); el("span", sub, m); el("span", "›", b, "seta").setAttribute("aria-hidden", "true"); b.onclick = f; }); return true;
+}
+function copiaFeita(frase) { carregar(); rgCopia = frase; if (pilha.at(-1)?.tipo === "definicoes") redesenhar(); }
+function rgDefinicoes(p) {
+  const r = APP.registo, s = cartao(p, "Registar treinos na app", "Para quem não usa o Lyfta: marcas aqui as séries e a app conta o descanso. Desligado, nada muda."), t = el("button", null, s, "troca"); t.setAttribute("role", "switch"); t.setAttribute("aria-checked", !!r.ligado); el("span", "Registar na app", t); el("i", null, t); t.onclick = () => { if (r.ligado && rg.treino?.pausa) rgSalta(); Android.registo(!r.ligado); }; if (!r.ligado && !r.treinos.length) return;
+  el("p", "Estes treinos só existem neste telemóvel. Guarda uma cópia de vez em quando: se o perderes ou trocares, é ela que os traz de volta.", s, "nota").style.marginTop = "10px"; const d = el("div", null, s, "rg-copia"); el("button", "Guardar cópia", d, "simples").onclick = () => Android.guardarCopia(); el("button", "Repor cópia", d, "simples").onclick = () => Android.reporCopia(); const f = el("p", rgCopia, s, "rg-frase"); f.setAttribute("aria-live", "polite"); f.hidden = !rgCopia;
+}
+Object.assign(DETALHES, {
+  rgEscolher: { fonte: () => "", titulo: () => "Começar treino", ver(p) {
+    const l = tiposDeTreino(), u = APP.lyfta.at(-1), cartoes = l.map((x, k) => [x.nome, x.treino, x.exercicios, k ? "" : x.pronto >= .7 ? "✓ O melhor para hoje" : "O que está mais descansado"]); if (u && !l.some(x => x.treino.data === u.data)) cartoes.push([nomeTreino(u), u, [...new Set(u.series.map(x => x[0]))], "O último"]);
+    cartoes.forEach(([nome, t, ex, selo]) => { const b = el("button", null, p, "rg-tipo"), s = seriesPorMusculo([t]); Object.keys(s).forEach(m => s[m] *= 2); corpo(b, s, m => m in s ? "entra" : "não entra"); const m = el("div", null, b); if (selo) el("em", selo, m); el("b", nome, m); el("span", rgHa(t.data) + " · " + (ex.length === 1 ? "1 exercício" : ex.length + " exercícios"), m); el("small", ex.length > 4 ? `${ex.slice(0, 3).join(", ")} e mais ${ex.length - 3}` : juntar(ex), m); el("span", "›", b, "seta").setAttribute("aria-hidden", "true"); b.onclick = () => comecarTreino(t); });
+    const b = el("button", null, p, "rg-tipo"), m = (chip("rgMais", COR.forca, b), el("div", null, b)); el("b", "Em branco", m); el("span", "Escolhes os exercícios à medida que treinas.", m); el("span", "›", b, "seta").setAttribute("aria-hidden", "true"); b.onclick = () => comecarTreino(null);
+  } },
+  rgTreino: { titulo: id => rg[id] ? rg[id].ex.length ? rgNome(rg[id]) : "Primeiro exercício" : "Treino", fonte: id => { const T = rg[id]; if (!T) return ""; if (id === "corrige") return "A corrigir · " + quandoFoi(rgData(T.inicio)).toLowerCase(); const n = T.ex.reduce((a, e) => a + e.s.length, 0); return rgTempo(T) + (n ? ` · ${rgFeitas(T).length} de ${n} séries` : ""); }, ver(p, id) {
+    const T = rg[id], meio = id === "treino"; if (!T) { cartao(p, null, "Este treino já não está a decorrer."); return; } rgDiz(p); if (meio && rgVelho()) rgPergunta(p); if (!T.ex.length) return rgLista(p, id);
+    if (rgArruma === pilha.at(-1)) return rgOrdem(p, id); if (meio) { const a = el("div", null, p, "rg-avanco"); T.ex.forEach(e => { const i = el("i", null, a); i.style.flexGrow = e.s.length; el("u", null, i).style.width = e.s.filter(s => s.feita).length / e.s.length * 100 + "%"; }); }
+    const tudo = meio && !T.ex.some(rgFalta); if (tudo && T.ativo < 0) { const s = cartao(p, "Está tudo feito", "Guarda o treino, ou acrescenta mais um exercício.", "trofeu", "var(--passos)"); s.classList.add("rg-tudo"); el("button", "Acabar treino", s, "principal rg-grande").onclick = () => abrir("rgFim", id); }
+    T.ex.forEach((e, k) => k === T.ativo ? rgAberto(p, id, k) : rgFechado(p, id, k)); if (!meio) rgCampoNome(p, T);
+    const b = el("div", null, p, "rg-fundos"), junta = el("button", null, b), arruma = el("button", null, b); icone("rgMais", junta); junta.append("Exercício"); junta.setAttribute("aria-label", "Acrescentar exercício"); junta.onclick = () => abrir("rgExercicio", id); icone("series", arruma); arruma.append("Arrumar"); arruma.setAttribute("aria-label", "Trocar a ordem ou tirar exercícios"); arruma.onclick = () => { rgArruma = pilha.at(-1); rgPinta(); scrollTo(0, 0); };
+    if (meio) { if (!tudo || T.ativo >= 0) el("button", "Acabar treino", p, "rg-grande " + (tudo ? "principal" : "rg-acabar")).onclick = () => abrir("rgFim", id); return; }
+    el("button", "Guardar alterações", p, "principal rg-grande").onclick = () => rgGravar(id); rgDuasVezes(el("button", "Deixar como estava", p, "simples rg-centro"), "Toca outra vez para perderes as alterações", () => { rgLarga(id); voltar(); }, () => T.mexeu);
+  } },
+  rgExercicio: { fonte: () => "", titulo: () => "Acrescentar exercício", ver(p, id) { rg[id] ? rgLista(p, id) : cartao(p, null, "Este treino já não está a decorrer."); } },
+  rgFim: { fonte: () => "", titulo: () => "Acabar treino", ver(p, id) {
+    const T = rg[id]; if (!T) { cartao(p, null, "Este treino já não está a decorrer."); return; } rgDiz(p); const w = rgOriginal(id), faltam = T.ex.reduce((n, e) => n + e.s.length, 0) - w.series.length;
+    if (!w.series.length) { rgDeitar(cartao(p, "Ainda não fizeste nenhuma série", "Sem séries não há nada para guardar. Volta atrás para continuares, ou deita-o fora.", "alerta", "var(--aviso)"), id); return; }
+    const linhas = w.series.map(x => [x.exercicio, x.peso, x.reps, x.peso && x.reps <= 12 ? x.peso * (1 + x.reps / 30) : null]), quando = rgData(T.inicio), contra = rgGrupos(linhas).map(([nome]) => [nome, contraUltima(quando, nome, { series: linhas, meu: T })]), com = contra.filter(x => x[1]), subiu = com.filter(x => x[1].sinal > 0).length, volume = w.series.reduce((s, x) => s + x.peso * x.reps, 0);
+    quadros(p, [["Duração", hhmm((w.fim - w.inicio) / 1e3), "tempo", "var(--bateria)"], ["Séries", n1(w.series.length), "series", "var(--c1)"], volume ? ["Volume", n1(volume) + " kg", "peso", "var(--sono)"] : ["Repetições", n1(w.series.reduce((s, x) => s + x.reps, 0)), "peso", "var(--sono)"], com.length ? ["Subiste", subiu + " de " + com.length, "tendencia", COR.forca] : ["Exercícios", n1(contra.length), "forca", COR.forca]]);
+    if (faltam) el("div", faltam === 1 ? "Há 1 série por fazer, que fica de fora." : `Há ${faltam} séries por fazer, que ficam de fora.`, p, "aviso"); const s = cartao(p, "Contra a última vez"); contra.forEach(([nome, c]) => { const l = el("div", null, s, "legal rg-contra"); el("span", nome, l); el("b", c ? c.diz : "Primeira vez", l); });
+    rgCampoNome(p, T); el("button", "Guardar treino", p, "principal rg-grande").onclick = () => rgGravar(id); rgDeitar(p, id).classList.add("rg-centro");
+  } },
+});
 let separador = "Hoje", ocupado = false, passo = ""; const pilha = [];
 function abrir(tipo, id) { pilha.push({ tipo, id, y: scrollY }); desenhar(); scrollTo(0, 0); }
 function ir(nome) { separador = nome; pilha.length = 0; quantos = 12; desenhar(); scrollTo(0, 0); }
-function voltar() { if (pilha.length) { const y = pilha.pop().y; desenhar(); scrollTo(0, y); return true; } if (separador !== "Hoje") { ir("Hoje"); return true; } if (DIA !== HOJE) { DIA = HOJE; ir("Hoje"); return true; } return false; }
-// Por baixo do título: de onde vêm os dados e de quando são. As regras da Garmin pedem o nome dela junto do que o relógio mediu.
+function voltar() { if (pilha.length) { if (rgSai()) return true; const y = pilha.pop().y; desenhar(); scrollTo(0, y); return true; } if (separador !== "Hoje") { ir("Hoje"); return true; } if (DIA !== HOJE) { DIA = HOJE; ir("Hoje"); return true; } return false; }
+// Under the title: where the data comes from and when. Garmin's rules ask for its name next to what the watch measured.
 function estado() {
-  $("atualizar").querySelector("svg").classList.toggle("roda", ocupado); const d = pilha.at(-1), daqui = [G.dias.length && "Garmin", APP.lyfta.length && ["Hoje", "Força"].includes(separador) && "Lyfta"].filter(Boolean).join(" e ");
+  rgRodape(); $("atualizar").querySelector("svg").classList.toggle("roda", ocupado); const d = pilha.at(-1), daqui = rgFontes(G.dias.length, ["Hoje", "Força"].includes(separador) ? APP.lyfta : []);
   $("quando").textContent = d ? (DETALHES[d.tipo].fonte || (() => "Garmin"))(d.id) : ocupado ? passo : [daqui, APP.quando && (daqui ? "" : "Atualizado ") + quandoFoi(APP.quando).toLowerCase()].filter(Boolean).join(" · ");
 }
 function desenhar() {
-  const d = pilha.at(-1), p = $("pagina"); emUso.clear(); p.replaceChildren(); $("voltar").hidden = !d; $("definicoes").hidden = !!d; $("atualizar").hidden = !!d;
+  const d = pilha.at(-1), p = $("pagina"); if (rgQuieto(d)) return estado(); emUso.clear(); p.replaceChildren(); $("voltar").hidden = !d; $("definicoes").hidden = !!d; $("atualizar").hidden = !!d || APP.registo.ligado && !APP.chaves.garmin && !APP.chaves.lyfta && !APP.conta.ligada; $("separadores").hidden = !!rgPintada;
   $("titulo").textContent = d ? DETALHES[d.tipo].titulo(d.id) : separador === "Hoje" ? nomeDia(DIA) : separador; [...$("separadores").children].forEach(b => b.setAttribute("aria-selected", b.dataset.nome === separador));
-  if (d) DETALHES[d.tipo].ver(p, d.id); else { APP.avisos.forEach(a => el("div", a, p, "aviso")); if (!APP.chaves.garmin && !APP.chaves.lyfta && !APP.lyfta.length && !G.dias.length) { const s = cartao(p, "Falta ligar as contas", "Cola a tua chave do Garmin e, se usares o Lyfta, a dele também. É só uma vez."); el("button", "Ligar agora", s, "principal").onclick = () => abrir("definicoes"); } else PAGINAS[separador](p); }
+  if (d) DETALHES[d.tipo].ver(p, d.id); else { APP.avisos.forEach(a => el("div", a, p, "aviso")); if (APP.registo.ligado && rgVelho()) rgPergunta(p); if (!APP.chaves.garmin && !APP.chaves.lyfta && !APP.lyfta.length && !G.dias.length && !APP.registo.ligado && separador !== "Força") { const s = cartao(p, "Falta ligar as contas", "Cola a tua chave do Garmin e, se usares o Lyfta, a dele também. É só uma vez."); el("button", "Ligar agora", s, "principal").onclick = () => abrir("definicoes"); } else PAGINAS[separador](p); }
   estado();
 }
-// Chamadas pela parte Android.
+// Called by the Android side.
 function progresso(t) { ocupado = true; passo = t; estado(); }
 function terminou() { ocupado = false; carregar(); const y = scrollY; if (pilha.at(-1)?.tipo !== "definicoes") { desenhar(); scrollTo(0, y); } else estado(); }
-// Mantém o que já estiver escrito: quem vai ao browser buscar a segunda chave não pode perder a primeira.
+// Keeps whatever is already typed: someone going to the browser for the second key must not lose the first.
 function redesenhar() { carregar(); const y = scrollY, escrito = [...document.querySelectorAll("#pagina input")].map(i => i.value); desenhar(); document.querySelectorAll("#pagina input").forEach((i, n) => { if (escrito[n]) i.value = escrito[n]; }); scrollTo(0, y); }
 
 Object.keys(PAGINAS).forEach(n => { const b = el("button", null, $("separadores")); b.setAttribute("role", "tab"); b.dataset.nome = n; icone(n, b); el("span", n, b); b.onclick = () => { DIA = HOJE; ir(n); }; });
 $("voltar").onclick = voltar; $("definicoes").onclick = () => abrir("definicoes"); const atualizar = () => { if (!ocupado) { progresso("A atualizar…"); Android.atualizar(); } }; $("atualizar").onclick = atualizar;
-// Puxar para baixo, com a página no topo, também atualiza. No topo o browser só trata do gesto para o outro lado (ver .no-topo), por isso este chega cá inteiro.
+// Pulling down with the page at the top also updates. At the top the browser handles only the gesture the other way (see .no-topo), so this one arrives whole.
 let puxa = null; const LIMITE = 72, noTopo = () => document.documentElement.classList.toggle("no-topo", scrollY <= 0), largar = () => { puxa = null; const e = $("puxar"); e.style.cssText = ""; e.hidden = true; e.className = ""; };
 addEventListener("scroll", noTopo, { passive: true }); noTopo();
 addEventListener("pointerdown", e => { largar(); if (e.isPrimary && e.pointerType === "touch" && scrollY <= 0 && !pilha.length && !ocupado && (APP.chaves.garmin || APP.chaves.lyfta) && !e.target.closest("nav,input")) puxa = { x: e.clientX, y: e.clientY, d: 0 }; });
@@ -773,7 +1221,7 @@ addEventListener("pointermove", e => {
 });
 addEventListener("pointerup", () => { const sim = puxa?.d >= LIMITE; largar(); if (sim) atualizar(); }); addEventListener("pointercancel", largar);
 let larg = innerWidth; addEventListener("resize", () => { if (innerWidth !== larg) { larg = innerWidth; desenhar(); } });
-carregar(); desenhar(); Android.pronto();
+carregar(); rgAbre(); desenhar(); Android.pronto();
 </script>
 </body>
 </html>

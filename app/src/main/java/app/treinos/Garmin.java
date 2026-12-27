@@ -14,13 +14,13 @@ import java.util.function.Consumer;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-/** Sono, HRV, recuperação e atividades, a partir da API pessoal do Garmin (só de leitura). */
+/** Sleep, HRV, recovery and activities, from Garmin's personal API (read only). */
 final class Garmin {
     static final String API = "https://personal.connectapi.garmin.com";
     static final int DIAS_INICIAIS = 365;
-    static final int DIAS_A_REPETIR = 7; // o Garmin corrige dados recentes, por exemplo quando o relógio sincroniza tarde
-    static final int FORMATO = 2; // sobe quando se guardam campos novos: volta a ler o ano inteiro uma vez
-    static final int PAGINA = 20; // a API responde 500 a páginas maiores
+    static final int DIAS_A_REPETIR = 7; // Garmin corrects recent data, for example when the watch syncs late
+    static final int FORMATO = 2; // goes up when new fields are stored: reads the whole year again once
+    static final int PAGINA = 20; // the API answers 500 to larger pages
 
     private interface Area {
         void ler() throws IOException;
@@ -51,13 +51,13 @@ final class Garmin {
         this.inicio = primeiro;
     }
 
-    /** Troca a chave por um acesso válido durante um dia. */
+    /** Exchanges the key for a token that is valid for one day. */
     static String entrar(Rede rede, String chave) throws IOException {
         return new String(Rede.insistir(rede, "POST", API + "/personalapitoken-service/personal-api/personal-api-key/token",
                 "ApiKey " + chave), "UTF-8").trim();
     }
 
-    /** Junta os dados novos aos que já existem. Uma área que falhe não estraga as outras. */
+    /** Adds the new data to what is already there. An area that fails does not spoil the others. */
     List<String> atualizar(Consumer<String> progresso) throws IOException {
         List<String> falhas = new ArrayList<>();
         String[] nomes = {"o resumo diário", "o sono", "a HRV", "as atividades", "o peso", "o VO2 máx.", "as zonas"};
@@ -69,12 +69,12 @@ final class Garmin {
                 areas[i].ler();
             } catch (IOException | RuntimeException erro) {
                 int codigo = erro instanceof Rede.ErroHttp e ? e.codigo : 0;
-                if (codigo == 401 || codigo == 403 || erro instanceof java.net.UnknownHostException || erro instanceof java.net.ConnectException) throw erro; // chave recusada ou sem rede: as outras áreas falhavam também
+                if (codigo == 401 || codigo == 403 || erro instanceof java.net.UnknownHostException || erro instanceof java.net.ConnectException) throw erro; // key refused or no network: the other areas would fail too
                 if (i < 4) completo = false;
-                if (codigo != 404) falhas.add(nomes[i]); // 404: não oferece esses dados
+                if (codigo != 404) falhas.add(nomes[i]); // 404: does not offer this data
             }
         }
-        if (completo) { // se algo falhou, a próxima vez volta a pedir o mesmo período
+        if (completo) { // if something failed, next time it asks for the same period again
             J.por(dados, "ate", hoje.toString());
             J.por(dados, "formato", FORMATO);
         }
@@ -139,7 +139,7 @@ final class Garmin {
         });
     }
 
-    /** O stress vem em milissegundos na lista de dias e em segundos no resumo antigo de um só dia. */
+    /** Stress comes in milliseconds in the list of days and in seconds in the old single-day summary. */
     private static Double minutos(JSONObject r, String emMillis, String emSegundos) {
         Double ms = J.num(r, 0, emMillis), s = J.num(r, 0, emSegundos);
         if (ms == null && s == null) return null;
@@ -166,7 +166,7 @@ final class Garmin {
         });
     }
 
-    /** Minutos desde a meia-noite desse dia; negativo se foi na véspera. */
+    /** Minutes since midnight of that day; negative if it was the day before. */
     private static Double horaDoDia(JSONObject r, String campo) {
         String dia = J.texto(r, "calendarDate");
         Long t = instanteLocal(J.campo(r, campo));
@@ -175,7 +175,7 @@ final class Garmin {
         return Math.abs(m) > 2880 ? null : J.arredondar(m, 0);
     }
 
-    /** Uma hora de relógio, em número ou em texto, como milissegundos sem fuso. */
+    /** A clock time, as a number or as text, in milliseconds with no time zone. */
     static Long instanteLocal(Object v) {
         if (v instanceof Number n) return n.longValue();
         if (!(v instanceof String s) || s.length() < 16) return null;
@@ -186,17 +186,17 @@ final class Garmin {
         }
     }
 
-    /** Para os dados que só enriquecem o ecrã: sem insistir, e sem estragar o resto se o Garmin não os der. */
+    /** For data that only enriches the screen: without insisting, and without spoiling the rest if Garmin does not give it. */
     private Object tentar(String caminho) throws IOException {
         try {
             return Rede.json(rede.pedir("GET", API + caminho, autorizacao));
         } catch (Rede.ErroHttp erro) {
             if (erro.codigo == 401 || erro.codigo == 429 || erro.codigo >= 500) throw erro;
-            return null; // 403 ou 404: este relógio ou esta conta não tem estes dados
+            return null; // 403 or 404: this watch or this account does not have this data
         }
     }
 
-    /** Idade física, uma vez por dia. Na primeira vez lê também um valor por mês do último meio ano. Se um dia vier vazia, fica a última. */
+    /** Fitness age, once a day. The first time it also reads one value per month for the last half year. If it comes empty one day, the last one stays. */
     void idade() throws IOException {
         if (hoje.toString().equals(J.texto(dados, "idade.dia"))) return;
         JSONObject antes = dados.optJSONObject("idade");
@@ -216,12 +216,12 @@ final class Garmin {
         juntar(hoje.toString(), J.obj("idade_fisica", fisica));
         if (fisica != null && (antes == null || !antes.optBoolean("historico"))) for (int k = 1; k <= 6; k++) {
             LocalDate d = hoje.minusDays(30L * k);
-            if (J.campo(dados, "dias." + d) == null) continue; // ainda não havia relógio
+            if (J.campo(dados, "dias." + d) == null) continue; // there was no watch yet
             juntar(d.toString(), J.obj("idade_fisica", J.num(tentar("/fitnessage-service/fitnessage/v2/" + d), 1, "fitnessAge")));
         }
     }
 
-    /** O dia ao pormenor: frequência cardíaca, HRV da noite e Body Battery, em pares [minuto do dia, valor]. */
+    /** The day in detail: heart rate, HRV for the night and Body Battery, as [minute of the day, value] pairs. */
     JSONObject curvas(LocalDate dia) throws IOException {
         Object fc = tentar("/wellness-service/wellness/dailyHeartRate?date=" + dia);
         Object hrv = tentar("/hrv-service/hrv/" + dia);
@@ -244,7 +244,7 @@ final class Garmin {
         return J.obj("dia", dia.toString(), "lida", agora, "fc", pares(fc, "heartRateValues", dia), "hrv", listaHrv, "bateria", pares(b, "bodyBatteryValuesArray", dia), "eventos", eventos);
     }
 
-    /** Diferença entre a hora do relógio e a universal, se a resposta trouxer as duas. */
+    /** Difference between the watch's time and universal time, if the response has both. */
     static Long desvio(Object r) {
         Long local = instanteLocal(J.campo(r, "startTimestampLocal")), geral = instanteLocal(J.campo(r, "startTimestampGMT"));
         return local == null || geral == null ? null : (Long) (local - geral);
@@ -258,7 +258,7 @@ final class Garmin {
         return m < -1440 || m > 2880 ? null : J.arredondar(m, 0);
     }
 
-    /** Cada linha é [hora, ..., valor]; o valor é o primeiro número entre 1 e 250. */
+    /** Each row is [time, ..., value]; the value is the first number between 1 and 250. */
     private static JSONArray pares(Object r, String campo, LocalDate dia) {
         return pares(r, campo, dia, 1, desvio(r));
     }
@@ -289,7 +289,7 @@ final class Garmin {
     private void peso() throws IOException {
         for (JSONObject r : J.lista(pedir("/weight-service/weight/range/" + inicio + "/" + hoje + "?includeAll=true"), "dailyWeightSummaries")) {
             Double peso = J.num(r, 1, "latestWeight.weight", "weight");
-            if (peso != null && peso > 1000) peso = J.arredondar(peso / 1000, 1); // vem em gramas
+            if (peso != null && peso > 1000) peso = J.arredondar(peso / 1000, 1); // comes in grams
             String dia = J.texto(r, "summaryDate");
             juntar(dia != null ? dia : J.texto(r, "calendarDate"), J.obj("peso", peso));
         }

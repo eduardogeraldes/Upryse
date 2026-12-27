@@ -8,12 +8,12 @@ import java.util.List;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
 
-/** O leitor dos ficheiros do relógio, contra ficheiros feitos aqui byte a byte. Corre no computador. */
+/** The reader of the watch's files, against files made here byte by byte. Runs on a computer. */
 public class ProvaFit {
     static int certos, falhas;
-    static final int T = 1_100_000_000; // segundos do relógio, desde 31/12/1989
+    static final int T = 1_100_000_000; // watch seconds, since 31/12/1989
     static final long MS = (T + 631_065_600L) * 1000;
-    // Tipos de campo: o número do tipo diz também quantos bytes tem.
+    // Field types: the type's number also says how many bytes it has.
     static final int U8 = 0x02, ENUM = 0x00, U16 = 0x84, U32 = 0x86, TEXTO = 0x07;
 
     static void ver(String nome, Object lido, Object certo) {
@@ -24,7 +24,7 @@ public class ProvaFit {
         }
     }
 
-    /** Escreve um ficheiro como o relógio escreve. */
+    /** Writes a file the way the watch does. */
     static final class Escritor {
         final ByteArrayOutputStream b = new ByteArrayOutputStream();
         final boolean grandePrimeiro;
@@ -38,7 +38,7 @@ public class ProvaFit {
             for (int i = 0; i < bytes; i++) b.write((int) (v >> 8 * (grande ? bytes - 1 - i : i)));
         }
 
-        /** Cada campo é número, tipo e quantos valores leva. */
+        /** Each field is number, type and how many values it has. */
         Escritor definir(int local, int mensagem, int deOutros, int[]... campos) {
             b.write(0x40 | (deOutros > 0 ? 0x20 : 0) | local);
             b.write(0);
@@ -93,7 +93,7 @@ public class ProvaFit {
         }
     }
 
-    /** Um treino com três séries e uma pausa; faltam de propósito alguns valores. */
+    /** A workout with three sets and one rest; some values are missing on purpose. */
     static Escritor treino(boolean grande, int modalidade) {
         Escritor e = new Escritor(grande);
         e.definir(0, 0, 0, new int[] {0, ENUM, 1}, new int[] {8, TEXTO, 6}).dados(0, 0, 4, 'R', 'e', 'l', 'o', 'g', 0);
@@ -101,9 +101,9 @@ public class ProvaFit {
         e.dados(1, 1, T + 5, 90).dados(1, 1, T + 1, 80).dados(1, 1, T + 9, 255).dados(1, 1, T + 10, 0).dados(1, 1, T + 20, 120);
         e.definir(2, 225, 3, new int[] {254, U32, 1}, new int[] {0, U32, 1}, new int[] {3, U16, 1}, new int[] {5, U8, 1}, new int[] {6, U32, 1}, new int[] {7, U16, 3});
         e.dados(2, 2, T, 30_000, 10, 1, T + 40, 28, 0xFFFF, 0xFFFF).outros(3);
-        e.dados(2, 2, T, 60_000, 0xFFFF, 0, T + 70, 0xFFFF, 0xFFFF, 0xFFFF).outros(3); // a pausa não conta
+        e.dados(2, 2, T, 60_000, 0xFFFF, 0, T + 70, 0xFFFF, 0xFFFF, 0xFFFF).outros(3); // the rest does not count
         e.dados(2, 2, T, 25_500, 0xFFFF, 1, T + 130, 65534, 7, 0xFFFF).outros(3);
-        e.dados(2, 2, T, 0xFFFFFFFFL, 8, 1, T + 200, 0, 0, 0).outros(3); // sem duração, não serve
+        e.dados(2, 2, T, 0xFFFFFFFFL, 8, 1, T + 200, 0, 0, 0).outros(3); // without a duration, it is no use
         return e.definir(3, 18, 0, new int[] {253, U32, 1}, new int[] {2, U32, 1}, new int[] {5, ENUM, 1}, new int[] {6, ENUM, 1}).dados(3, 3, T + 300, T, 10, modalidade);
     }
 
@@ -123,13 +123,13 @@ public class ProvaFit {
         ver("bytes grandes primeiro, cabeçalho curto", ler(grande), certo);
         ver("outra modalidade", ler(treino(false, 1).fim(14)), "não é de força");
 
-        // Vários ficheiros seguidos num só: conta o primeiro treino, e juntam-se os registos.
+        // Several files in a row in a single one: the first workout counts, and the records are joined.
         ByteArrayOutputStream dois = new ByteArrayOutputStream();
         dois.writeBytes(new Escritor(false).definir(0, 0, 0, new int[] {0, ENUM, 1}).dados(0, 0, 4).fim(14));
         dois.writeBytes(grande);
         ver("dois ficheiros seguidos", ler(dois.toByteArray()), certo);
 
-        // O instante abreviado traz só os últimos 5 bits: a volta passa por zero uma vez.
+        // The short timestamp carries only the last 5 bits: the count goes past zero once.
         Escritor curto = new Escritor(false).definir(0, 20, 0, new int[] {253, U32, 1}, new int[] {3, U8, 1}).definir(1, 20, 0, new int[] {3, U8, 1});
         int base = T - T % 32 + 30;
         curto.dados(0, 0, base, 100).dados(0x80 | 1 << 5 | 31, 1, 101).dados(0x80 | 1 << 5 | 2, 1, 102).dados(0x80 | 1 << 5 | 2, 1, 103);
@@ -151,7 +151,7 @@ public class ProvaFit {
         ver("vazio", ler(new byte[0]), "não é um ficheiro do relógio");
         ver("cortado", ler(Arrays.copyOf(pequeno, pequeno.length / 2)), "ficheiro do relógio incompleto");
         byte[] estragado = pequeno.clone();
-        estragado[14] = 9; // dados de uma mensagem que ainda não foi definida
+        estragado[14] = 9; // data of a message that has not been defined yet
         ver("estragado", ler(estragado), "ficheiro do relógio estragado");
         int rebentou = 0;
         for (int i = 0; i < pequeno.length; i++) for (int v : new int[] {0, 1, 0x7F, 0x80, 0xFF}) {
@@ -160,14 +160,14 @@ public class ProvaFit {
             try {
                 Forca.lerFit(f);
             } catch (IOException erro) {
-                // é a única resposta que se aceita a um ficheiro estragado
+                // this is the only answer accepted for a broken file
             } catch (RuntimeException erro) {
                 rebentou++;
             }
         }
         ver("nunca rebenta com um byte trocado", rebentou, 0);
 
-        // O relatório que se pode enviar a alguém não leva nada de pessoal.
+        // The report that can be sent to someone carries nothing personal.
         String[][] enderecos = {
             {"https://connectapi.garmin.com/wellness-service/wellness/dailySleepData/fulano.tal?date=2026-12-26&nonSleepBufferMinutes=60", "connectapi.garmin.com/wellness-service/wellness/dailySleepData/(conta)"},
             {"https://connectapi.garmin.com/wellness-service/wellness/dailySummaryChart/fulano?date=2026-12-26", "connectapi.garmin.com/wellness-service/wellness/dailySummaryChart/(conta)"},

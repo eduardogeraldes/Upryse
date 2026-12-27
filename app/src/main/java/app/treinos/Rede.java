@@ -12,19 +12,19 @@ import java.util.regex.Pattern;
 import org.json.JSONException;
 import org.json.JSONTokener;
 
-/** Pedidos à internet. É uma interface para os testes poderem usar respostas de exemplo. */
+/** Internet requests. It is an interface so that the tests can use sample responses. */
 interface Rede {
     byte[] pedir(String metodo, String url, String autorizacao) throws IOException;
 
-    /** Envia um formulário. Só serve para entrar na conta Garmin e para renovar esse acesso. */
+    /** Sends a form. Used only to sign in to the Garmin account and to renew that token. */
     default byte[] enviar(String url, String autorizacao, String formulario) throws IOException {
         throw new IOException("sem envio");
     }
 
-    /** O servidor respondeu, mas com um erro. */
+    /** The server answered, but with an error. */
     class ErroHttp extends IOException {
         final int codigo;
-        final String motivo; // a palavra que o servidor dá para o erro, se der; nunca traz dados pessoais
+        final String motivo; // the word the server gives for the error, if it does; it never carries personal data
 
         ErroHttp(int codigo) {
             this(codigo, null);
@@ -79,7 +79,7 @@ interface Rede {
         }
     }
 
-    /** Só a palavra do erro, por exemplo invalid_grant. */
+    /** Only the word for the error, for example invalid_grant. */
     private static String motivo(HttpURLConnection c) {
         try (InputStream e = c.getErrorStream()) {
             if (e == null) return null;
@@ -97,7 +97,7 @@ interface Rede {
         return s.toByteArray();
     }
 
-    /** Faz um pedido; se o servidor disser para abrandar, espera e tenta de novo. */
+    /** Makes a request; if the server says to slow down, waits and tries again. */
     static byte[] insistir(Rede rede, String metodo, String url, String autorizacao) throws IOException {
         for (int espera : new int[] {5, 20, 60, 0}) {
             try {
@@ -115,7 +115,7 @@ interface Rede {
         throw new IllegalStateException();
     }
 
-    /** Resposta JSON, ou null se vier vazia. */
+    /** JSON response, or null if it comes empty. */
     static Object json(byte[] corpo) throws IOException {
         String texto = new String(corpo, StandardCharsets.UTF_8).trim();
         if (texto.isEmpty()) return null;

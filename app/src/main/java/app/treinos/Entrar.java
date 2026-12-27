@@ -32,8 +32,8 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 /**
- * A página de entrada da própria Garmin, aberta dentro da app. A palavra-passe é escrita nessa página e a app não a lê:
- * no fim só recebe o bilhete que a Garmin entrega, e troca-o por um acesso.
+ * Garmin's own sign-in page, opened inside the app. The password is typed on that page and the app does not read it:
+ * at the end it receives only the ticket Garmin hands over, and exchanges it for a token.
  */
 public final class Entrar extends Activity {
     private static final ExecutorService TROCA = Executors.newSingleThreadExecutor();
@@ -46,7 +46,7 @@ public final class Entrar extends Activity {
     private boolean aTrocar, reserva, teclado;
 
     @Override
-    @SuppressWarnings("deprecation") // as medidas do teclado no Android 10
+    @SuppressWarnings("deprecation") // the keyboard's size on Android 10
     protected void onCreate(Bundle estado) {
         super.onCreate(estado);
         setContentView(R.layout.entrar);
@@ -62,7 +62,7 @@ public final class Entrar extends Activity {
         findViewById(R.id.fechar).setOnClickListener(v -> finish());
         outra.setOnClickListener(v -> abrir());
         mudar.setOnClickListener(v -> trocarPagina());
-        // Com o teclado aberto, o espaço é todo para a página. No Android 14 só a janela inteira é avisada; o que está dentro dela, não.
+        // With the keyboard open, all the space goes to the page. On Android 14 only the whole window is told; what is inside it is not.
         getWindow().getDecorView().setOnApplyWindowInsetsListener((v, i) -> {
             teclado = Build.VERSION.SDK_INT >= 30 ? i.isVisible(WindowInsets.Type.ime()) : i.getSystemWindowInsetBottom() > i.getStableInsetBottom();
             arrumar();
@@ -75,14 +75,14 @@ public final class Entrar extends Activity {
         rodape.setVisibility(teclado || aTrocar ? View.GONE : View.VISIBLE);
     }
 
-    /** A Garmin tem duas páginas de entrada. Se uma não funcionar, a outra pode funcionar. */
+    /** Garmin has two sign-in pages. If one does not work, the other might. */
     private void trocarPagina() {
         reserva = !reserva;
         abrir();
     }
 
-    /** Começa sempre do zero, sem nada da última vez. */
-    @SuppressLint("SetJavaScriptEnabled") // a página da Garmin não funciona sem isto
+    /** Always starts from scratch, with nothing from the last time. */
+    @SuppressLint("SetJavaScriptEnabled") // Garmin's page does not work without this
     private void abrir() {
         fecharPagina();
         painel.setVisibility(View.GONE);
@@ -95,7 +95,7 @@ public final class Entrar extends Activity {
         s.setDomStorageEnabled(true);
         s.setAllowFileAccess(false);
         s.setAllowContentAccess(false);
-        nova.addJavascriptInterface(new Caixa(nova), "GMNEventHandler"); // o nome por que a página da Garmin procura
+        nova.addJavascriptInterface(new Caixa(nova), "GMNEventHandler"); // the name Garmin's page looks for
         nova.setWebViewClient(new Janela());
         nova.setWebChromeClient(new WebChromeClient() {
             @Override
@@ -112,7 +112,7 @@ public final class Entrar extends Activity {
         });
     }
 
-    /** Apaga os cookies e o que a página tiver guardado: na app não fica nenhuma sessão da Garmin aberta. */
+    /** Clears the cookies and whatever the page has stored: no Garmin session stays open in the app. */
     private static void limpar(WebView v, Runnable depois) {
         v.clearCache(true);
         WebStorage.getInstance().deleteAllData();
@@ -142,7 +142,7 @@ public final class Entrar extends Activity {
         arrumar();
     }
 
-    /** Se este endereço trouxer o bilhete, usa-o. */
+    /** If this address carries the ticket, uses it. */
     private boolean apanhar(String url) {
         String[] bilhete = Extras.bilhete(url);
         if (bilhete == null) return false;
@@ -150,7 +150,7 @@ public final class Entrar extends Activity {
         return true;
     }
 
-    /** Troca o bilhete por um acesso. O mesmo bilhete pode aparecer mais do que uma vez. */
+    /** Exchanges the ticket for a token. The same ticket may show up more than once. */
     private void trocar(String bilhete, String servico) {
         if (aTrocar) return;
         aTrocar = true;
@@ -164,7 +164,7 @@ public final class Entrar extends Activity {
         });
     }
 
-    /** A página para telemóvel não mostra os erros dela, como a palavra-passe errada: pede à app que os mostre. */
+    /** The phone page does not show its own errors, such as a wrong password: it asks the app to show them. */
     private void ler(String recado) {
         String[] r = Extras.recado(recado);
         if (r == null) return;
@@ -212,12 +212,12 @@ public final class Entrar extends Activity {
 
     @Override
     protected void onDestroy() {
-        if (aTrocar) Conta.esquecer(getApplicationContext()); // fechou antes de acabar: não fica ligada às escondidas
+        if (aTrocar) Conta.esquecer(getApplicationContext()); // closed before finishing: it does not stay connected behind your back
         fecharPagina();
         super.onDestroy();
     }
 
-    /** Onde a página da Garmin deixa os recados para a app. A página só pode escrever aqui: não lê nem manda em nada. */
+    /** Where Garmin's page leaves messages for the app. The page can only write here: it cannot read or control anything. */
     private final class Caixa {
         private final WebView de;
 
@@ -234,7 +234,7 @@ public final class Entrar extends Activity {
     }
 
     private final class Janela extends WebViewClient {
-        /** A janela não sai da Garmin; o resto abre no browser, onde se vê bem onde se está. */
+        /** The window does not leave Garmin; anything else opens in the browser, where you can see where you are. */
         @Override
         public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
             String url = r.getUrl().toString();
@@ -266,7 +266,7 @@ public final class Entrar extends Activity {
             mostrar("Não consegui abrir a página da Garmin. Vê se tens internet e tenta outra vez.", false);
         }
 
-        /** Só para o relatório: destes erros trata a própria página. */
+        /** Only for the report: the page itself deals with these errors. */
         @Override
         public void onReceivedHttpError(WebView v, WebResourceRequest r, WebResourceResponse resposta) {
             Registo.nota(Registo.endereco(r.getUrl().toString()) + " → erro " + resposta.getStatusCode());

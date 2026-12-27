@@ -1,4 +1,4 @@
-# As classes da app ficam como estão: assim os testes correm sobre a app entregue e os relatórios de erro são legíveis.
+# The app's classes stay as they are, so the tests run on the released app and error reports are readable.
 -dontobfuscate
 -keep class app.treinos.** { *; }
 -keepclassmembers class * { @android.webkit.JavascriptInterface <methods>; }

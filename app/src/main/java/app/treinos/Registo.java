@@ -19,8 +19,8 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 /**
- * O que a app pediu à internet e o que lhe responderam, para se perceber o que falhou quando alguma coisa não aparece.
- * Nunca guarda chaves, o nome da conta, números de treinos nem o que vinha nas respostas.
+ * What the app asked the internet for and what it was told, to work out what failed when something does not show up.
+ * It never stores keys, the account name, workout numbers, exercises, weights or what came in the responses.
  */
 final class Registo {
     private static final String FICHEIRO = "registo.txt";
@@ -32,7 +32,7 @@ final class Registo {
         String hora, tamanho;
     }
 
-    private static final Map<String, Linha> linhas = new LinkedHashMap<>(); // a mais recente fica no fim
+    private static final Map<String, Linha> linhas = new LinkedHashMap<>(); // the most recent one goes last
 
     private interface Pedido {
         byte[] fazer() throws IOException;
@@ -40,7 +40,7 @@ final class Registo {
 
     private Registo() {}
 
-    /** Os mesmos pedidos, anotados aqui. */
+    /** The same requests, noted down here. */
     static Rede anotar(Rede r) {
         return new Rede() {
             @Override
@@ -67,7 +67,7 @@ final class Registo {
         }
     }
 
-    /** O endereço sem nada que identifique alguém: fica só o caminho, sem o nome da conta, os números dos treinos e as datas. */
+    /** The address with nothing that identifies anyone: only the path is left, without the account name, workout numbers and dates. */
     static String endereco(String url) {
         return url.replaceFirst("^https://", "").replaceFirst("[?#].*", "")
                 .replaceAll("/(dailySleepData|dailySummaryChart|racepredictions/daily)/[^/]+", "/$1/(conta)")
@@ -78,7 +78,7 @@ final class Registo {
         juntar(texto, "");
     }
 
-    /** Um erro da própria app. Fica o tipo e o sítio; a mensagem não, porque pode trazer dados. */
+    /** An error of the app itself. The type and the place are kept; the message is not, because it may carry data. */
     static void erro(String onde, Throwable erro) {
         android.util.Log.w("Treinos", onde, erro);
         String sitio = "";
@@ -89,9 +89,9 @@ final class Registo {
         juntar("! " + onde + ": " + erro.getClass().getSimpleName() + sitio, "");
     }
 
-    /** Um erro da página, sem o que estiver entre aspas. */
+    /** An error of the page, without whatever is in quotes. */
     static void daPagina(String mensagem, int linha) {
-        String limpa = mensagem.replaceAll("\"[^\"]*\"?", "\"…\"");
+        String limpa = mensagem.replaceAll("(?s)([\"'`])(?:(?!\\1).)*\\1?", "$1…$1"); // it may be the name of an exercise
         juntar("! página, linha " + linha + ": " + limpa.substring(0, Math.min(160, limpa.length())), "");
     }
 
@@ -115,7 +115,7 @@ final class Registo {
         linhas.clear();
     }
 
-    /** O Android pode fechar a app a qualquer momento; assim o relatório ainda diz o que se passou da última vez. */
+    /** Android can close the app at any moment; this way the report still says what happened last time. */
     static void guardar(Context c) {
         try {
             Dados.escrever(new File(c.getFilesDir(), FICHEIRO), texto());
@@ -124,7 +124,7 @@ final class Registo {
         }
     }
 
-    /** O texto que se copia nas Definições e que se pode enviar a quem ajuda. */
+    /** The text copied from the settings, which can be sent to whoever is helping. */
     static String relatorio(Context c) {
         PackageInfo motor = WebView.getCurrentWebViewPackage();
         File pasta = c.getFilesDir();
@@ -143,6 +143,9 @@ final class Registo {
         s.append("Dias com cada coisa: ").append(contar(garmin.optJSONObject("dias"))).append('\n')
                 .append("Atividades: ").append(garmin.optJSONObject("atividades") == null ? 0 : garmin.optJSONObject("atividades").length())
                 .append(", treinos do Lyfta: ").append(quantos(new File(pasta, Dados.LYFTA))).append(", juntos: ").append(quantos(new File(pasta, Dados.SESSOES))).append("\n\n");
+        boolean registo = Dados.opcoes(c).getBoolean("registo", false);
+        int meus = quantos(new File(pasta, Meus.TREINOS));
+        if (registo || meus != 0) s.insert(s.length() - 1, "Registo na app: " + (registo ? "ligado" : "desligado") + ", treinos: " + meus + ", juntos: " + quantos(new File(pasta, Meus.SESSOES)) + "\n");
         String agora = texto();
         return s.append(agora.isEmpty() ? "Da última vez que a app esteve aberta:\n" + Dados.ler(new File(pasta, FICHEIRO), "nada") : agora).toString().trim() + "\n";
     }
@@ -159,7 +162,7 @@ final class Registo {
         }
     }
 
-    /** Em quantos dias há cada valor: diz o que falta, sem dizer quanto é. */
+    /** On how many days there is each value: says what is missing, without saying what the values are. */
     private static String contar(JSONObject dias) {
         Map<String, Integer> n = new TreeMap<>();
         if (dias != null) for (Iterator<String> i = dias.keys(); i.hasNext(); ) {

@@ -5,7 +5,7 @@ import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
 
-/** Corre as provas todas com «./gradlew test». Cada uma também se pode correr sozinha e escreve o que falhou. */
+/** Runs all the tests with "./gradlew test". Each one can also be run on its own and prints what failed. */
 public class NoComputador {
     @Test
     public void ficheirosDoRelogio() throws Exception {
@@ -26,5 +26,12 @@ public class NoComputador {
         ProvaContas.main(new String[0]);
         assertEquals(0, ProvaContas.falhas);
         assertTrue(ProvaContas.certos > 0);
+    }
+
+    @Test
+    public void treinosDaApp() throws Exception {
+        ProvaMeus.main(new String[0]);
+        assertEquals(0, ProvaMeus.falhas);
+        assertTrue(ProvaMeus.certos > 0);
     }
 }

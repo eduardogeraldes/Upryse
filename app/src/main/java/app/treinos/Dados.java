@@ -7,7 +7,6 @@ import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
-import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
 import java.security.GeneralSecurityException;
 import java.time.Instant;
@@ -19,16 +18,17 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Locale;
+import java.util.Set;
 import java.util.function.Consumer;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-/** Vai buscar os dados novos e guarda-os nos ficheiros privados da app. */
+/** Fetches the new data and saves it in the app's private files. */
 final class Dados {
     static final String GARMIN = "garmin.json", LYFTA = "lyfta.json", SESSOES = "sessoes.json", ESTADO = "estado.json", FORCA = "forca", CURVAS = "curvas";
     private static final Object UM_DE_CADA_VEZ = new Object();
-    static volatile Rede rede = Registo.anotar(Rede.REAL); // os testes trocam-na por uma com respostas de exemplo
+    static volatile Rede rede = Registo.anotar(Rede.REAL); // the tests swap it for one with sample responses
 
     private Dados() {}
 
@@ -44,11 +44,16 @@ final class Dados {
         }
     }
 
-    /** Escreve ao lado e só depois troca, para nunca ficar meio ficheiro. */
     static void escrever(File f, String texto) throws IOException {
+        escrever(f, texto, false);
+    }
+
+    /** Writes next to the file and only then swaps, so there is never half a file. With `mesmo`, waits until it is on disk: for what cannot be fetched again. */
+    static void escrever(File f, String texto, boolean mesmo) throws IOException {
         File novo = new File(f.getPath() + ".novo");
-        try (OutputStream s = new FileOutputStream(novo)) {
+        try (FileOutputStream s = new FileOutputStream(novo)) {
             s.write(texto.getBytes(StandardCharsets.UTF_8));
+            if (mesmo) s.getFD().sync();
         }
         if (!novo.renameTo(f)) throw new IOException("não consegui guardar os dados");
     }
@@ -61,7 +66,7 @@ final class Dados {
         }
     }
 
-    /** Tudo o que o ecrã mostra, em JSON. */
+    /** Everything the screen shows, as JSON. */
     static String paraEcra(Context c) {
         JSONObject estado = objeto(new File(c.getFilesDir(), ESTADO));
         String quando = estado.has("quando") ? Instant.ofEpochMilli(estado.optLong("quando")).atZone(ZoneId.systemDefault())
@@ -73,9 +78,15 @@ final class Dados {
                 "chaves", J.obj("garmin", Chaves.existe(c, Chaves.GARMIN), "lyfta", Chaves.existe(c, Chaves.LYFTA)),
                 "garmin", Contas.resumo(objeto(new File(c.getFilesDir(), GARMIN)), LocalDate.now()));
         String r = resto.toString();
-        // Estes já estão guardados no formato do ecrã; juntá-los como texto evita relê-los.
+        // These are already saved in the screen's format; joining them as text avoids reading them again.
         return r.substring(0, r.length() - 1) + ",\"previsoes\":" + ler(new File(c.getFilesDir(), Conta.PREVISOES), "{}") + ",\"lyfta\":" + ler(new File(c.getFilesDir(), LYFTA), "[]")
-                + ",\"sessoes\":" + ler(new File(c.getFilesDir(), SESSOES), "[]") + "}";
+                + ",\"sessoes\":" + seguidas(ler(new File(c.getFilesDir(), SESSOES), "[]"), ler(new File(c.getFilesDir(), Meus.SESSOES), "[]"))
+                + ",\"registo\":" + Meus.paraEcra(c.getFilesDir(), opcoes(c).getBoolean("registo", false)) + "}";
+    }
+
+    /** Two lists as text, joined into one. */
+    static String seguidas(String a, String b) {
+        return !b.startsWith("[{") || !b.endsWith("}]") ? a : !a.startsWith("[{") ? b : a.substring(0, a.length() - 1) + "," + b.substring(1);
     }
 
     static String versao(Context c) {
@@ -90,7 +101,7 @@ final class Dados {
         return Chaves.existe(c, Chaves.GARMIN) || Chaves.existe(c, Chaves.LYFTA);
     }
 
-    /** Em segundo plano basta de 3 em 3 horas; de manhã, de hora a hora até chegarem os dados da noite. */
+    /** In the background, every 3 hours is enough; in the morning, every hour until the night's data arrives. */
     static boolean precisa(Context c, LocalDateTime agora) {
         if (!temChaves(c)) return false;
         long minutos = (System.currentTimeMillis() - objeto(new File(c.getFilesDir(), ESTADO)).optLong("tentou")) / 60_000;
@@ -120,11 +131,16 @@ final class Dados {
                     avisos.add(explicar("Lyfta", erro));
                 }
             }
+            try {
+                Meus.juntar(c.getFilesDir());
+            } catch (IOException | RuntimeException erro) {
+                Registo.erro("treinos da app por juntar", erro);
+            }
             Conta.atualizar(c, rede, progresso);
             try {
                 File f = new File(c.getFilesDir(), ESTADO);
                 long agora = System.currentTimeMillis();
-                // "quando" é a hora dos dados que se veem; uma tentativa falhada não conta.
+                // "quando" is the time of the data on screen; a failed attempt does not count.
                 Object quando = algum ? (Object) agora : objeto(f).opt("quando");
                 escrever(f, J.obj("quando", quando, "tentou", agora, "avisos", new JSONArray(avisos)).toString());
             } catch (IOException erro) {
@@ -147,11 +163,11 @@ final class Dados {
 
     private static String chave(Context c, String nome) throws IOException {
         String chave = Chaves.ler(c, nome);
-        if (chave == null) throw new Rede.ErroHttp(401); // já não dá para decifrar: tem de ser colada outra vez
+        if (chave == null) throw new Rede.ErroHttp(401); // it can no longer be decrypted: it has to be pasted again
         return chave;
     }
 
-    /** O acesso dura um dia; guarda-se para não pedir outro a cada atualização. */
+    /** The token lasts a day; it is kept so as not to ask for another at every update. */
     private static String acesso(Context c, Rede rede, boolean novo) throws IOException, GeneralSecurityException {
         String guardado = novo ? null : Chaves.ler(c, Chaves.ACESSO);
         if (guardado != null) {
@@ -172,16 +188,16 @@ final class Dados {
                 Garmin g = new Garmin(rede, acesso(c, rede, novo), dados, LocalDate.now());
                 avisos.addAll(g.atualizar(progresso));
                 escrever(f, dados.toString());
-                if (Chaves.existe(c, Chaves.LYFTA)) forca(c, g, dados, progresso);
+                forca(c, g, dados, progresso);
                 pormenores(c, g, f, dados, progresso);
                 return;
             } catch (Rede.ErroHttp erro) {
-                if (!erro.chaveRecusada() || novo || !jaHavia) throw erro; // o acesso guardado pode ter expirado: tenta uma vez com outro
+                if (!erro.chaveRecusada() || novo || !jaHavia) throw erro; // the stored token may have expired: tries once with another
             }
         }
     }
 
-    /** Idade física e curvas da última semana. Se falhar, o resto já está guardado e tenta-se na próxima vez. */
+    /** Fitness age and the curves of the last week. If it fails, the rest is already saved and it tries again next time. */
     private static void pormenores(Context c, Garmin g, File f, JSONObject dados, Consumer<String> progresso) {
         try {
             progresso.accept("A ler a frequência cardíaca…");
@@ -198,12 +214,12 @@ final class Dados {
         return new File(new File(c.getFilesDir(), CURVAS), dia + ".json");
     }
 
-    /** As curvas de um dia já guardadas, ou texto vazio. */
+    /** The curves of a day that are already saved, or empty text. */
     static String curvas(Context c, LocalDate dia) {
         return ler(ficheiroCurvas(c, dia), "");
     }
 
-    /** Dois dias depois já não mudam; as de hoje e de ontem valem 15 minutos. Se vieram vazias, o relógio pode sincronizar mais tarde. */
+    /** After two days they no longer change; today's and yesterday's are good for 15 minutes. If they came empty, the watch may sync later. */
     static boolean recente(File f, LocalDate dia, String... campos) {
         JSONObject guardadas = objeto(f);
         long lida = guardadas.optLong("lida"), idade = Math.abs(System.currentTimeMillis() - lida);
@@ -222,10 +238,10 @@ final class Dados {
         File f = ficheiroCurvas(c, dia);
         if (!f.getParentFile().isDirectory() && !f.getParentFile().mkdirs()) throw new IOException("sem espaço");
         String curvas = g.curvas(dia).toString();
-        if (Chaves.existe(c, Chaves.GARMIN)) escrever(f, curvas); // podem ter apagado tudo entretanto
+        if (Chaves.existe(c, Chaves.GARMIN)) escrever(f, curvas); // they may have deleted everything in the meantime
     }
 
-    /** Vai buscar as curvas de um dia que se abriu no ecrã. Devolve null se correu bem, ou a explicação. */
+    /** Fetches the curves for a day opened on the screen. Returns null if it went well, or the explanation. */
     static String pedirCurvas(Context c, Rede rede, LocalDate dia) {
         for (boolean novo = false; ; novo = true) {
             try {
@@ -239,23 +255,25 @@ final class Dados {
         }
     }
 
-    /** Descarrega a frequência cardíaca dos treinos de força que ainda não estão no telemóvel. */
+    /** Downloads the heart rate of strength workouts not yet on the phone. Without Lyfta, only for days with workouts logged in the app. */
     private static void forca(Context c, Garmin g, JSONObject dados, Consumer<String> progresso) throws IOException {
+        Set<String> dias = Chaves.existe(c, Chaves.LYFTA) ? null : Meus.dias(Meus.treinos(Meus.ler(c.getFilesDir())));
+        if (dias != null && dias.isEmpty()) return;
         File pasta = new File(c.getFilesDir(), FORCA);
         if (!pasta.isDirectory() && !pasta.mkdirs()) throw new IOException("sem espaço");
         JSONObject atividades = dados.optJSONObject("atividades");
         for (Iterator<String> i = atividades.keys(); i.hasNext(); ) {
             String id = i.next();
             File f = new File(pasta, id + ".json");
-            if (!"forca".equals(J.texto(atividades.optJSONObject(id), "grupo")) || f.exists()) continue;
+            if (!"forca".equals(J.texto(atividades.optJSONObject(id), "grupo")) || f.exists() || dias != null && !Meus.nestesDias(atividades.optJSONObject(id), dias)) continue;
             progresso.accept("A ler os treinos de força…");
             byte[] zip;
             try {
                 zip = g.ficheiro(id);
-                if (zip.length < 2 || zip[0] != 'P' || zip[1] != 'K') continue; // em vez do ficheiro veio outra coisa: tenta da próxima vez
+                if (zip.length < 2 || zip[0] != 'P' || zip[1] != 'K') continue; // something else came instead of the file: tries next time
             } catch (Rede.ErroHttp erro) {
                 if (erro.chaveRecusada()) throw erro;
-                if (erro.codigo != 404) continue; // volta a tentar da próxima vez
+                if (erro.codigo != 404) continue; // tries again next time
                 zip = new byte[0];
             } catch (IOException erro) {
                 continue;
@@ -264,7 +282,7 @@ final class Dados {
             try {
                 a = Forca.lerZip(zip);
             } catch (IOException | RuntimeException erro) {
-                Registo.erro("ficheiro ilegível", erro); // não vale a pena voltar a pedi-lo
+                Registo.erro("ficheiro ilegível", erro); // not worth asking for it again
             }
             escrever(f, a == null ? "{}" : Forca.paraJson(a).toString());
         }
@@ -288,10 +306,13 @@ final class Dados {
 
     static void apagarTudo(Context c) {
         synchronized (UM_DE_CADA_VEZ) {
+            Descanso.cancelar(c);
             for (String n : new String[] {Chaves.GARMIN, Chaves.LYFTA, Chaves.ACESSO}) Chaves.apagar(c, n);
             Conta.sair(c);
             opcoes(c).edit().clear().commit();
-            apagar(c.getFilesDir());
+            synchronized (Meus.class) { // so that no workout from the app is written again halfway through this
+                apagar(c.getFilesDir());
+            }
             Registo.esquecer();
         }
     }

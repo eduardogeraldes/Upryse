@@ -18,7 +18,7 @@ import java.util.ArrayList;
 import java.util.List;
 import org.json.JSONObject;
 
-/** Atualiza os dados em segundo plano e envia o aviso da manhã. */
+/** Updates the data in the background and sends the morning notification. */
 public final class Trabalho extends JobService {
     private static final int ID = 1;
     static final String CANAL = "manha";
@@ -54,10 +54,10 @@ public final class Trabalho extends JobService {
     public boolean onStopJob(JobParameters p) {
         Thread f = fio;
         if (f != null) f.interrupt();
-        return false; // volta a correr na hora seguinte
+        return false; // runs again the next hour
     }
 
-    /** Uma vez por dia, quando já houver dados da noite. */
+    /** Once a day, when the night's data is in. */
     static void avisar(Context c, LocalDateTime agora) {
         LocalDate hoje = agora.toLocalDate();
         if (!Dados.opcoes(c).getBoolean("aviso", false) || agora.getHour() < 5 || agora.getHour() >= 13 || !podeAvisar(c)) return;
@@ -75,7 +75,7 @@ public final class Trabalho extends JobService {
         Dados.opcoes(c).edit().putString("avisado", hoje.toString()).apply();
     }
 
-    /** Falso se as notificações da app, ou só as deste aviso, estiverem desligadas no Android. */
+    /** False if the app's notifications, or only this one, are turned off in Android. */
     static boolean podeAvisar(Context c) {
         NotificationManager n = c.getSystemService(NotificationManager.class);
         NotificationChannel canal = n.getNotificationChannel(CANAL);
@@ -92,7 +92,7 @@ public final class Trabalho extends JobService {
                 .setContentText(texto).setStyle(new Notification.BigTextStyle().bigText(texto)).setAutoCancel(true).setContentIntent(abrir(c)).build());
     }
 
-    /** Logo que o aviso fica mesmo ligado, mostra um exemplo, uma só vez, para se ver que funciona. */
+    /** As soon as the notification is really on, shows an example, just once, to see that it works. */
     static void confirmar(Context c) {
         if (!Dados.opcoes(c).getBoolean("por_confirmar", false) || !Dados.opcoes(c).getBoolean("aviso", false) || !podeAvisar(c)) return;
         Dados.opcoes(c).edit().putBoolean("por_confirmar", false).commit();
@@ -100,7 +100,7 @@ public final class Trabalho extends JobService {
     }
 
     static PendingIntent abrir(Context c) {
-        // O mesmo pedido que o ícone da app faz: se já estiver aberta, volta para onde estava.
+        // The same request the app's icon makes: if it is already open, it goes back to where it was.
         Intent i = new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER).setClass(c, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         return PendingIntent.getActivity(c, 0, i, PendingIntent.FLAG_IMMUTABLE);
     }

@@ -16,8 +16,8 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 /**
- * Todas as contas da app, feitas sobre respostas inventadas do Garmin e do Lyfta, contra as que estão guardadas em contas.json.
- * Se mudares uma conta de propósito, corre com «gravar» e vê o que mudou no ficheiro. Corre no computador.
+ * Every calculation in the app, done on made-up Garmin and Lyfta responses, against the ones stored in contas.json.
+ * If you change a calculation on purpose, run it with "gravar" and look at what changed in the file. Runs on a computer.
  */
 public class ProvaContas {
     static final Path RESPOSTAS = Path.of("src/androidTest/assets"), CERTAS = Path.of("src/test/resources/contas.json");
@@ -45,7 +45,7 @@ public class ProvaContas {
         };
     }
 
-    /** O que a app faria com estas respostas e estes treinos do relógio, tudo de uma vez. */
+    /** What the app would do with these responses and these workouts from the watch, all at once. */
     static JSONObject fazer(JSONObject respostas, LocalDate hoje, List<Forca.Atividade> atividades) throws IOException, JSONException {
         Rede rede = rede(respostas);
         pedidos = 0;
@@ -65,7 +65,7 @@ public class ProvaContas {
         JSONObject extras = new JSONObject().put("dias", doDia).put("previsoes", conta.previsoes(hoje, nome));
         ZoneId zona = ZoneId.of("UTC");
         List<Lyfta.Treino> lyfta = Lyfta.ler(rede, "L");
-        // Sem séries, com uma a menos e com todas, para passar pelos três modos.
+        // Without sets, with one missing and with all of them, to go through the three modes.
         JSONArray sessoes = new JSONArray();
         for (int tirar : new int[] {0, 1, 1000}) {
             int[] par = Forca.juntar(lyfta, atividades);
@@ -80,13 +80,13 @@ public class ProvaContas {
                 .put("avisos", new JSONArray(avisos)).put("pedidos", primeira).put("curvas", curvas).put("extras", extras);
     }
 
-    /** Escreve sempre da mesma maneira: campos por ordem alfabética, números iguais escritos iguais, uma linha por cada item das listas de cima. */
+    /** Always writes the same way: fields in alphabetical order, equal numbers written alike, one line for each item of the lists above. */
     static String escrito(Object v, int fundo) throws JSONException {
         if (v instanceof JSONObject o) {
             Map<String, String> m = new TreeMap<>();
             for (Iterator<?> i = o.keys(); i.hasNext(); ) {
                 String k = (String) i.next();
-                if (k.equals("lida")) continue; // a hora a que se leu, que é sempre outra
+                if (k.equals("lida")) continue; // the time it was read, which is always different
                 m.put(k, escrito(o.get(k), fundo + 1));
             }
             StringBuilder b = new StringBuilder("{");
@@ -106,7 +106,7 @@ public class ProvaContas {
         JSONObject respostas = new JSONObject(ler(RESPOSTAS.resolve("respostas.json")));
         Forca.Atividade treino = Forca.lerZip(Files.readAllBytes(RESPOSTAS.resolve("treino.zip")));
         LocalDate hoje = LocalDate.parse(respostas.getString("_hoje"));
-        // Primeiro um relógio com poucos dias; depois o mesmo com quatro meses, que já chegam para a prontidão e a forma física.
+        // First a watch with only a few days; then the same one with four months, which is enough for readiness and fitness.
         JSONObject contas = new JSONObject().put("poucos dias", fazer(respostas, hoje, List.of(treino)));
         JSONObject meses = new JSONObject(ler(CERTAS.resolveSibling("meses.json")));
         for (Iterator<?> i = meses.keys(); i.hasNext(); ) {

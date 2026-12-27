@@ -8,7 +8,7 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-/** Atalhos para ler e escrever JSON sem rebentar quando falta um campo. */
+/** Shortcuts to read and write JSON without blowing up when a field is missing. */
 final class J {
     private J() {}
 
@@ -18,7 +18,7 @@ final class J {
         return o;
     }
 
-    /** Guarda o valor; se for null, não guarda nada. */
+    /** Stores the value; if it is null, stores nothing. */
     static void por(JSONObject o, String chave, Object valor) {
         try {
             o.put(chave, valor);
@@ -38,7 +38,7 @@ final class J {
         return campo(o, caminho) instanceof String s ? s : null;
     }
 
-    /** O primeiro destes campos que seja um número, arredondado. */
+    /** The first of these fields that is a number, rounded. */
     static Double num(Object o, int casas, String... caminhos) {
         for (String caminho : caminhos) {
             if (campo(o, caminho) instanceof Number n && Double.isFinite(n.doubleValue())) return arredondar(n.doubleValue(), casas);
@@ -54,7 +54,7 @@ final class J {
         return new BigDecimal(v).setScale(casas, RoundingMode.HALF_EVEN).doubleValue();
     }
 
-    /** Os objetos de uma lista, que pode vir sozinha ou dentro de um destes campos. */
+    /** The objects in a list, which may come on its own or inside one of these fields. */
     static List<JSONObject> lista(Object resposta, String... chaves) {
         if (resposta instanceof JSONObject o) {
             resposta = null;

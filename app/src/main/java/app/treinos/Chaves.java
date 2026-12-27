@@ -14,7 +14,7 @@ import javax.crypto.KeyGenerator;
 import javax.crypto.SecretKey;
 import javax.crypto.spec.GCMParameterSpec;
 
-/** Guarda as chaves cifradas. A chave que as decifra fica no cofre do Android e não sai do telemóvel. */
+/** Stores the keys encrypted. The key that decrypts them stays in the Android Keystore and never leaves the phone. */
 final class Chaves {
     static final String GARMIN = "garmin", LYFTA = "lyfta", ACESSO = "acesso", CONTA = "conta";
     private static final String COFRE = "AndroidKeyStore", NOME = "treinos", CIFRA = "AES/GCM/NoPadding";
@@ -48,7 +48,7 @@ final class Chaves {
         ficheiro(c).edit().putString(nome, iv.length + ":" + Base64.encodeToString(tudo, Base64.NO_WRAP)).commit();
     }
 
-    /** Devolve null se não existir ou se já não der para decifrar. */
+    /** Returns null if there is none or if it can no longer be decrypted. */
     static String ler(Context c, String nome) {
         String guardado = ficheiro(c).getString(nome, null);
         if (guardado == null) return null;

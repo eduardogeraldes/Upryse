@@ -11,7 +11,7 @@ import java.util.List;
 import java.util.Map;
 import org.json.JSONObject;
 
-/** Entrar e renovar o acesso à conta Garmin, contra um servidor inventado que confere tudo o que recebe. Corre no computador. */
+/** Signing in and renewing the Garmin account token, against a made-up server that checks everything it receives. Runs on a computer. */
 public class ProvaExtras {
     static int certos, falhas;
 
@@ -37,7 +37,7 @@ public class ProvaExtras {
         return m;
     }
 
-    /** Um dia inteiro, com cada endereço a responder o que se disser: um número é um erro, o resto é a resposta. */
+    /** A whole day, with each address answering what it is told: a number is an error, anything else is the response. */
     static String dia(Object stress, Object sono, Object sonoNovo, Object passos) {
         List<String> feitos = new ArrayList<>();
         Rede r = new Rede() {
@@ -63,7 +63,7 @@ public class ProvaExtras {
         }
     }
 
-    /** O sono tem duas moradas. Só se vai à segunda quando a primeira não responde, e só é uma porta fechada se todas o disserem. */
+    /** Sleep has two addresses. The second is used only when the first does not answer, and it is a closed door only if both say so. */
     static void moradas() {
         String sono = "{\"dailySleepDTO\":{\"sleepStartTimestampGMT\":1772665200000,\"sleepStartTimestampLocal\":1772665200000,\"sleepEndTimestampGMT\":1772690400000},\"sleepLevels\":[{\"startGMT\":\"2026-03-04T23:00:00.0\",\"endGMT\":\"2026-03-05T01:00:00.0\",\"activityLevel\":1.0},{\"startGMT\":\"2026-03-05T01:00:00.0\",\"endGMT\":\"2026-03-05T06:00:00.0\",\"activityLevel\":0.0}]}";
         String fases = "[[-60,60,1],[60,360,0]]", andar = "[{\"startGMT\":\"2026-03-05T08:00:00.0\",\"steps\":120}]";
@@ -76,7 +76,7 @@ public class ProvaExtras {
         ver("um erro não passa por falta de dados", dia(404, 500, sono, andar), "ww HTTP 500");
     }
 
-    /** Aceita só o cliente e o bilhete certos; anota cada pedido. */
+    /** Accepts only the right client and ticket; notes down each request. */
     static class Servidor implements Rede {
         final List<Map<String, String>> pedidos = new ArrayList<>();
         String cliente = "GARMIN_CONNECT_MOBILE_ANDROID_DI_2024Q4", resposta;
@@ -138,7 +138,7 @@ public class ProvaExtras {
         ver("página escura", Extras.pagina(false), "https://sso.garmin.com/mobile/sso/pt_PT/sign-in?clientId=GCM_ANDROID_DARK&service=https%3A%2F%2Fmobile.integration.garmin.com%2Fgcm%2Fandroid");
         ver("página de reserva", Extras.RESERVA, "https://sso.garmin.com/portal/sso/pt-PT/sign-in?clientId=GarminConnect&service=https%3A%2F%2Fconnect.garmin.com%2Fapp");
 
-        // Os recados da página para telemóvel.
+        // The messages from the phone page.
         Object[][] recados = {
             {"{\"eventType\":\"USER_AUTHENTICATED\",\"flowName\":\"AUTHENTICATION\",\"logMessage\":\"\",\"data\":{\"serviceTicket\":\"ST-12-aB_c-cas\",\"serviceUrl\":\"" + s + "\"}}", "[bilhete, ST-12-aB_c-cas]"},
             {"{\"eventType\":\"USER_AUTHENTICATED\",\"data\":{\"serviceTicket\":null}}", "null"}, {"{\"eventType\":\"USER_AUTHENTICATED\",\"data\":{\"serviceTicket\":\"ST-1&x=2\"}}", "null"}, {"{\"eventType\":\"USER_AUTHENTICATED\",\"data\":{\"serviceTicket\":\"TGT-1\"}}", "null"}, {"{\"eventType\":\"USER_AUTHENTICATED\"}", "null"},
@@ -149,7 +149,7 @@ public class ProvaExtras {
         };
         for (Object[] r : recados) ver("recado " + r[0], Arrays.toString(Extras.recado((String) r[0])), r[1]);
 
-        // Entrar: o primeiro nome de cliente é recusado, o segundo serve.
+        // Signing in: the first client name is refused, the second one works.
         Servidor v = new Servidor();
         long agora = System.currentTimeMillis();
         v.resposta = new JSONObject().put("access_token", jwt("GARMIN_CONNECT_MOBILE_ANDROID_DI_2024Q4", 1000, 1000 + 90000)).put("refresh_token", "R/1+a=").put("expires_in", 7200).put("refresh_token_expires_in", 5000000).toString();
@@ -160,7 +160,7 @@ public class ProvaExtras {
         ver("acesso", a.getString("acesso").endsWith(".assinatura") + " " + a.getString("renovar") + " " + a.getString("cliente") + " " + a.has("nome"), "true R/1+a= GARMIN_CONNECT_MOBILE_ANDROID_DI_2024Q4 false");
         ver("dura o que o servidor diz", Math.abs(a.getLong("ate") - agora - 7_200_000) < 5000, true);
 
-        // Sem a duração na resposta, vale a que vem escrita no acesso, contada a partir de agora; sem nenhuma, uma hora.
+        // Without the duration in the response, the one written in the token counts, starting from now; with neither, one hour.
         v.resposta = new JSONObject().put("access_token", jwt("OUTRO", 5, 5 + 90000)).put("refresh_token", "R2").toString();
         a = Extras.entrar(v, "ST-2", s);
         ver("duração do próprio acesso", Math.abs(a.getLong("ate") - System.currentTimeMillis() - 90_000_000L) < 5000, true);
@@ -171,7 +171,7 @@ public class ProvaExtras {
         JSONObject semChave = a;
         ver("sem chave de renovar", falha(() -> Extras.renovar(v, semChave)), "401 null");
 
-        // Renovar: envia a chave, guarda a nova e mantém o nome da conta.
+        // Renewing: sends the key, stores the new one and keeps the account name.
         JSONObject antes = new JSONObject().put("acesso", "velho").put("renovar", "R/1+a=").put("cliente", v.cliente).put("nome", "eu próprio");
         v.pedidos.clear();
         v.resposta = "{\"access_token\":\"novo\",\"refresh_token\":\"R3\",\"expires_in\":60}";
@@ -181,7 +181,7 @@ public class ProvaExtras {
         v.resposta = "{\"access_token\":\"novo\"}";
         ver("se não vier chave nova fica a antiga", Extras.renovar(v, antes).getString("renovar"), "R/1+a=");
 
-        // O que corre mal.
+        // What goes wrong.
         v.resposta = "{}";
         ver("resposta sem acesso", falha(() -> Extras.entrar(v, "ST-4", s)), "IOException resposta sem acesso");
         v.resposta = "<html>";

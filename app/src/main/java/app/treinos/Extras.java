@@ -16,15 +16,15 @@ import org.json.JSONObject;
 import org.json.JSONTokener;
 
 /**
- * O que a ligação oficial não dá e só se lê entrando na conta Garmin: o stress, as fases do sono e os passos ao longo do dia, e a previsão de tempos.
- * Só faz pedidos de leitura. É o caminho da app da própria Garmin, que não o oferece a outras: pode mudar sem aviso.
+ * What the official connection does not give and can be read only by signing in to the Garmin account: stress, sleep stages and steps through the day, and race predictions.
+ * It makes only read requests. This is the route Garmin's own app takes, not offered to others: it can change without notice.
  */
 final class Extras {
     static final String API = "https://connectapi.garmin.com", ACESSOS = "https://diauth.garmin.com/di-oauth2-service/oauth/token";
     private static final String TROCA = API + "/di-oauth2-service/oauth/grant/service_ticket";
-    /** A quem pertence o bilhete que a página para telemóvel entrega. */
+    /** Who the ticket handed over by the phone page belongs to. */
     static final String SERVICO = "https://mobile.integration.garmin.com/gcm/android";
-    /** A entrada do site da Garmin, de reserva: no fim segue para o endereço pedido, com o bilhete lá dentro. */
+    /** The sign-in of Garmin's website, as a fallback: at the end it goes to the requested address, with the ticket in it. */
     static final String RESERVA = "https://sso.garmin.com/portal/sso/pt-PT/sign-in?clientId=GarminConnect&service=" + para("https://connect.garmin.com/app");
     private static final String[] CLIENTES = {"GARMIN_CONNECT_MOBILE_ANDROID_DI_2025Q2", "GARMIN_CONNECT_MOBILE_ANDROID_DI_2024Q4", "GARMIN_CONNECT_MOBILE_ANDROID_DI"};
     private static final Pattern BILHETE = Pattern.compile("(https://[^/?#]+[^?#]*)\\?(?:([^#]*)&)?ticket=(ST-[^&#]+)(?:&([^#]*))?(?:#.*)?");
@@ -50,7 +50,7 @@ final class Extras {
         return url != null && url.matches("https://([\\w-]+\\.)*garmin\\.com(:443)?([/?#].*)?");
     }
 
-    /** {bilhete, endereço a que pertence} se este endereço da Garmin trouxer um; senão, null. */
+    /** {ticket, address it belongs to} if this Garmin address carries one; otherwise, null. */
     static String[] bilhete(String url) {
         if (!daGarmin(url)) return null;
         Matcher m = BILHETE.matcher(url);
@@ -59,12 +59,12 @@ final class Extras {
         return new String[] {m.group(3), resto.isEmpty() ? m.group(1) : m.group(1) + "?" + resto};
     }
 
-    /** A entrada que a Garmin fez para se abrir dentro de uma app: não tem cabeçalho nem fundo, e fala com a app por recados. */
+    /** The sign-in Garmin made to be opened inside an app: it has no header or footer, and talks to the app through messages. */
     static String pagina(boolean clara) {
         return "https://sso.garmin.com/mobile/sso/pt_PT/sign-in?clientId=GCM_ANDROID_" + (clara ? "LIGHT" : "DARK") + "&service=" + para(SERVICO);
     }
 
-    /** O que um recado dessa página quer dizer: {"bilhete", bilhete}, {"erro", texto}, {"aviso", texto}, {"acabou"}, {"sair"} ou, se não interessar, null. */
+    /** What a message from that page means: {"bilhete", ticket}, {"erro", text}, {"aviso", text}, {"acabou"}, {"sair"} or, if it does not matter, null. */
     static String[] recado(String texto) {
         Object r;
         try {
@@ -90,7 +90,7 @@ final class Extras {
         }
     }
 
-    /** Troca o bilhete por um acesso. A Garmin vai mudando o nome com que a app se apresenta: tenta os que se conhecem. */
+    /** Exchanges the ticket for a token. Garmin changes the name the app introduces itself with from time to time: tries the known ones. */
     static JSONObject entrar(Rede rede, String bilhete, String servico) throws IOException {
         List<String> motivos = new ArrayList<>();
         int codigo = 0;
@@ -106,7 +106,7 @@ final class Extras {
         throw new Rede.ErroHttp(codigo, String.join(", ", motivos));
     }
 
-    /** Cada renovação dá também uma chave de renovar nova, e a antiga deixa de servir. */
+    /** Each renewal also gives a new renewal key, and the old one stops working. */
     static JSONObject renovar(Rede rede, JSONObject antes) throws IOException {
         String cliente = antes.optString("cliente"), chave = J.texto(antes, "renovar");
         if (chave == null) throw new Rede.ErroHttp(401);
@@ -119,14 +119,14 @@ final class Extras {
         if (acesso == null) throw new IOException("resposta sem acesso");
         Object dentro = dentro(acesso);
         String dono = J.texto(dentro, "client_id");
-        // Conta-se a duração a partir de agora: assim não importa se o relógio do telemóvel estiver errado.
+        // The duration counts from now: that way it does not matter if the phone's clock is wrong.
         Double dura = J.num(r, 0, "expires_in"), de = J.num(dentro, 0, "iat"), ate = J.num(dentro, 0, "exp");
         if (dura == null && de != null && ate != null) dura = ate - de;
         return J.obj("acesso", acesso, "renovar", chave != null ? chave : J.texto(antes, "renovar"), "cliente", dono != null ? dono : cliente,
                 "ate", System.currentTimeMillis() + (dura == null ? 3600L : dura.longValue()) * 1000, "nome", J.texto(antes, "nome"));
     }
 
-    /** O acesso traz escrito para que app é e quanto dura. */
+    /** The token says which app it is for and how long it lasts. */
     private static Object dentro(String acesso) {
         String[] p = acesso.split("\\.");
         try {
@@ -143,11 +143,11 @@ final class Extras {
         } catch (Rede.ErroHttp erro) {
             if (erro.codigo == 403) recusas++;
             else if (erro.codigo != 404) throw erro;
-            return null; // este relógio ou esta conta não tem estes dados
+            return null; // this watch or this account does not have this data
         }
     }
 
-    /** O nome interno da conta, que vai em alguns endereços. */
+    /** The account's internal name, which goes in some addresses. */
     String nome() throws IOException {
         Object r = Rede.json(rede.pedir("GET", API + "/userprofile-service/socialProfile", autorizacao));
         for (String n : new String[] {"displayName", "userName"}) if (J.texto(r, n) != null && !J.texto(r, n).trim().isEmpty()) return J.texto(r, n).trim();
@@ -158,13 +158,13 @@ final class Extras {
         pedidos = recusas = 0;
         Object stress = pedir("/wellness-service/wellness/dailyStress/" + dia);
         Object sono = pedir("/wellness-service/wellness/dailySleepData/" + para(nome) + "?date=" + dia + "&nonSleepBufferMinutes=60");
-        if (sono == null) sono = pedir("/sleep-service/sleep/dailySleepData?date=" + dia + "&nonSleepBufferMinutes=60"); // o endereço mais novo, com a mesma resposta
+        if (sono == null) sono = pedir("/sleep-service/sleep/dailySleepData?date=" + dia + "&nonSleepBufferMinutes=60"); // the newer address, with the same response
         Object passos = pedir("/wellness-service/wellness/dailySummaryChart/" + para(nome) + "?date=" + dia);
-        if (recusas == pedidos) throw new Rede.ErroHttp(403); // não é falta de dados: a Garmin está a fechar a porta
+        if (recusas == pedidos) throw new Rede.ErroHttp(403); // this is not missing data: Garmin is closing the door
         return dia(dia, stress, sono, passos, System.currentTimeMillis());
     }
 
-    /** Stress e passos em pares [minuto do dia, valor]; fases do sono em [início, fim, nível], com 0 profundo, 1 leve, 2 REM e 3 acordado. */
+    /** Stress and steps as [minute of the day, value] pairs; sleep stages as [start, end, level], with 0 deep, 1 light, 2 REM and 3 awake. */
     static JSONObject dia(LocalDate dia, Object stress, Object sono, Object passos, long agora) {
         Long local = Garmin.instanteLocal(J.campo(sono, "dailySleepDTO.sleepStartTimestampLocal")), geral = Garmin.instanteLocal(J.campo(sono, "dailySleepDTO.sleepStartTimestampGMT"));
         Long noite = local == null || geral == null ? null : (Long) (local - geral), desvio = Garmin.desvio(stress);
@@ -175,7 +175,7 @@ final class Extras {
         for (JSONObject x : J.lista(sono, "sleepLevels")) {
             Double a = Garmin.minuto(x.opt("startGMT"), dia, noite), b = Garmin.minuto(x.opt("endGMT"), dia, noite), nivel = J.num(x, 0, "activityLevel");
             if (a == null || b == null || nivel == null || nivel < 0 || nivel > 3) continue;
-            if (deitou != null) a = Math.max(a, deitou); // o que vem antes de adormecer e depois de acordar não é sono
+            if (deitou != null) a = Math.max(a, deitou); // what comes before falling asleep and after waking up is not sleep
             if (levantou != null) b = Math.min(b, levantou);
             if (b > a) fases.put(new JSONArray().put((Object) a).put((Object) b).put((Object) nivel));
         }
@@ -186,12 +186,12 @@ final class Extras {
         return J.obj("dia", dia.toString(), "lida", agora, "stress", Garmin.pares(stress, "stressValuesArray", dia, 0, desvio), "fases", fases, "passos", andar);
     }
 
-    /** A previsão de cada dia do último ano. */
+    /** The prediction for each day of the last year. */
     JSONArray previsoes(LocalDate hoje, String nome) throws IOException {
         return previsoes(pedir("/metrics-service/metrics/racepredictions/daily/" + para(nome) + "?fromCalendarDate=" + hoje.minusDays(365) + "&toCalendarDate=" + hoje));
     }
 
-    /** [dia, 5 km, 10 km, meia, maratona], em segundos, do mais antigo para o mais recente. */
+    /** [day, 5 km, 10 km, half, marathon], in seconds, from the oldest to the most recent. */
     static JSONArray previsoes(Object r) {
         TreeMap<String, JSONArray> l = new TreeMap<>();
         for (JSONObject x : r instanceof JSONObject o && o.has("time5K") ? List.of(o) : J.lista(r, "racePredictions")) {

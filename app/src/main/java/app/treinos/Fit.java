@@ -8,13 +8,13 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Lê os ficheiros do relógio. O formato FIT é uma lista de mensagens: uma definição diz que campos vêm a seguir e com que tamanho,
- * e as mensagens de dados trazem só os valores. Aqui só interessam os números inteiros sem sinal, que é o que a app usa.
+ * Reads the watch's files. The FIT format is a list of messages: a definition says which fields come next and how big they are,
+ * and the data messages carry only the values. Only unsigned integers matter here, which is all the app uses.
  */
 final class Fit {
     static final int SESSAO = 18, REGISTO = 20, SERIE = 225, INSTANTE = 253;
-    private static final long INICIO = 631_065_600; // o relógio conta os segundos desde 31/12/1989
-    private static final int[] BYTES = {1, 1, 1, 2, 2, 4, 4, 1, 4, 8, 1, 2, 4, 1, 8, 8, 8}; // de cada tipo de campo
+    private static final long INICIO = 631_065_600; // the watch counts seconds since 31/12/1989
+    private static final int[] BYTES = {1, 1, 1, 2, 2, 4, 4, 1, 4, 8, 1, 2, 4, 1, 8, 8, 8}; // for each field type
 
     static final class Mensagem {
         final int tipo;
@@ -24,7 +24,7 @@ final class Fit {
             this.tipo = tipo;
         }
 
-        /** Os valores deste campo que estão mesmo preenchidos. */
+        /** The values of this field that are actually filled in. */
         long[] todos(int campo) {
             return campos.getOrDefault(campo, new long[0]);
         }
@@ -34,7 +34,7 @@ final class Fit {
             return v.length == 0 ? null : v[0];
         }
 
-        /** Em milissegundos, como no resto da app. */
+        /** In milliseconds, like the rest of the app. */
         Long instante(int campo) {
             Long s = um(campo);
             return s == null ? null : (s + INICIO) * 1000;
@@ -43,9 +43,9 @@ final class Fit {
 
     private static final class Definicao {
         int tipo;
-        boolean grandePrimeiro; // a ordem dos bytes de cada número
-        int[][] campos; // número, tamanho e tipo
-        int resto; // bytes dos campos inventados por outras apps
+        boolean grandePrimeiro; // the byte order of each number
+        int[][] campos; // number, size and type
+        int resto; // bytes of fields made up by other apps
     }
 
     private final byte[] f;
@@ -55,12 +55,12 @@ final class Fit {
         this.f = f;
     }
 
-    /** As mensagens destes tipos, pela ordem em que estão no ficheiro. */
+    /** The messages of these types, in the order they have in the file. */
     static List<Mensagem> ler(byte[] ficheiro, Integer... tipos) throws IOException {
         List<Mensagem> l = new ArrayList<>();
         Fit x = new Fit(ficheiro);
         try {
-            do x.parte(Arrays.asList(tipos), l); while (x.cabecalho()); // pode trazer vários ficheiros seguidos
+            do x.parte(Arrays.asList(tipos), l); while (x.cabecalho()); // it may carry several files in a row
         } catch (ArrayIndexOutOfBoundsException erro) {
             throw new IOException("ficheiro do relógio incompleto", erro);
         }
@@ -88,7 +88,7 @@ final class Fit {
         long ultimo = 0;
         while (p < fim) {
             int c = f[p++] & 0xff;
-            boolean curta = (c & 0x80) != 0; // traz só os últimos 5 bits do instante, na própria marca
+            boolean curta = (c & 0x80) != 0; // carries only the last 5 bits of the timestamp, in the marker itself
             if (!curta && (c & 0x40) != 0) {
                 definicoes[c & 15] = definicao((c & 0x20) != 0);
                 continue;
@@ -119,7 +119,7 @@ final class Fit {
             else if (m.um(INSTANTE) != null) ultimo = m.um(INSTANTE);
             if (interessa) saida.add(m);
         }
-        p = fim + 2; // e os dois bytes de conferência
+        p = fim + 2; // and the two check bytes
     }
 
     private Definicao definicao(boolean comOutros) {

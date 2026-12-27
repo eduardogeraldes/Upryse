@@ -14,15 +14,15 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 /**
- * A ligação opcional à conta Garmin: guarda o acesso cifrado, renova-o e vai buscar os extras. A palavra-passe nunca passa por aqui.
- * Se a Garmin deixar de aceitar esta ligação, perdem-se estes gráficos e mais nada.
+ * The optional connection to the Garmin account: stores the token encrypted, renews it and fetches the extras. The password never goes through here.
+ * If Garmin stops accepting this connection, these charts are lost and nothing else.
  */
 final class Conta {
     static final String EXTRAS = "extras", PREVISOES = "previsoes.json";
     private static final String PAUSA = "conta_pausa", RECUSADA = "conta_recusada";
     private static final long ANTES_DO_FIM = 15 * 60_000L, HORAS_6 = 6 * 3_600_000L;
     private static final Object RENOVAR = new Object();
-    private static int vez; // sobe sempre que se entra ou sai: o que vier de um pedido anterior já não se grava
+    private static int vez; // goes up with every sign-in or sign-out: whatever comes from an earlier request is no longer saved
 
     private Conta() {}
 
@@ -47,7 +47,7 @@ final class Conta {
         return Instant.ofEpochMilli(pausa(c)).atZone(ZoneId.systemDefault()).format(DateTimeFormatter.ofPattern("HH:mm", Locale.ROOT));
     }
 
-    /** O que o ecrã precisa de saber sobre esta ligação. */
+    /** What the screen needs to know about this connection. */
     static JSONObject estado(Context c) {
         return J.obj("ligada", ligada(c), "recusada", !ligada(c) && Dados.opcoes(c).getBoolean(RECUSADA, false), "pausa", pausa(c) == 0 ? null : fimDaPausa(c));
     }
@@ -69,7 +69,7 @@ final class Conta {
         if (minha == vez) Chaves.guardar(c, Chaves.CONTA, acesso.toString());
     }
 
-    /** Troca o bilhete da página da Garmin por um acesso. Devolve null se ficou ligada, ou a explicação, com o passo e o erro. */
+    /** Exchanges the ticket from Garmin's page for a token. Returns null if it is connected, or the explanation, with the step and the error. */
     static String entrar(Context c, Rede rede, String bilhete, String servico) {
         int minha;
         synchronized (Conta.class) {
@@ -95,13 +95,13 @@ final class Conta {
         }
     }
 
-    /** Esquece o acesso. O que ainda vier de um pedido a meio já não se guarda. */
+    /** Forgets the token. Whatever still comes from a request under way is no longer saved. */
     static synchronized void esquecer(Context c) {
         vez++;
         Chaves.apagar(c, Chaves.CONTA);
     }
 
-    /** Esquece o acesso e apaga tudo o que veio com ele. */
+    /** Forgets the token and deletes everything that came with it. */
     static synchronized void sair(Context c) {
         esquecer(c);
         Dados.opcoes(c).edit().remove(PAUSA).remove(RECUSADA).commit();
@@ -115,7 +115,7 @@ final class Conta {
         return erro instanceof java.net.UnknownHostException || erro instanceof java.net.SocketException || erro instanceof java.net.SocketTimeoutException;
     }
 
-    /** O acesso que está a valer, renovado quando está a acabar ou quando o Garmin acabou de recusar este. Só um pedido o renova de cada vez. */
+    /** The token in use, renewed when it is about to run out or when Garmin has just refused this one. Only one request renews it at a time. */
     private static JSONObject acesso(Context c, Rede rede, String recusado) throws IOException, GeneralSecurityException {
         synchronized (RENOVAR) {
             int minha = agora();
@@ -129,14 +129,14 @@ final class Conta {
                 guardar(c, minha, novo);
                 return novo;
             } catch (IOException erro) {
-                if (serve) return a; // ainda dura uns minutos; volta a tentar no próximo pedido
+                if (serve) return a; // it still lasts a few minutes; tries again on the next request
                 if (erro instanceof Rede.ErroHttp e && (e.codigo == 400 || e.codigo == 401)) perder(c, minha);
                 throw erro;
             }
         }
     }
 
-    /** O Garmin já não renova este acesso: só entrando outra vez. O que já se leu fica. */
+    /** Garmin no longer renews this token: only signing in again will do. What was already read stays. */
     private static synchronized void perder(Context c, int minha) {
         if (minha != vez) return;
         esquecer(c);
@@ -165,7 +165,7 @@ final class Conta {
     }
 
     private static synchronized void gravar(Context c, int minha, File f, JSONObject o) throws IOException {
-        if (minha != vez) return; // entretanto saiu da conta ou apagou tudo
+        if (minha != vez) return; // meanwhile they signed out or deleted everything
         if (!f.getParentFile().isDirectory() && !f.getParentFile().mkdirs()) throw new IOException("sem espaço");
         Dados.escrever(f, o.toString());
     }
@@ -178,7 +178,7 @@ final class Conta {
         return Dados.recente(ficheiro(c, dia), dia, "stress", "passos");
     }
 
-    /** Vai buscar os extras de um dia que se abriu no ecrã. Devolve null se correu bem ou se já cá estavam, ou a explicação. */
+    /** Fetches the extras for a day opened on the screen. Returns null if it went well or they were already here, or the explanation. */
     static String pedir(Context c, Rede rede, LocalDate dia) {
         if (recente(c, dia)) return null;
         if (pausa(c) != 0) return emPausa(c);
@@ -208,7 +208,7 @@ final class Conta {
         return "Não consegui ler esta parte (" + erro.getClass().getSimpleName() + ").";
     }
 
-    /** No fim de cada atualização: os extras da última semana e, uma vez por dia, a previsão de tempos. Se falhar, tudo o resto já está guardado. */
+    /** At the end of each update: the extras for the last week and, once a day, the race predictions. If it fails, everything else is already saved. */
     static void atualizar(Context c, Rede rede, Consumer<String> progresso) {
         if (!ligada(c) || pausa(c) != 0) return;
         try {

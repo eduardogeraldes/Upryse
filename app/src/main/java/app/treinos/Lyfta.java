@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.time.Instant;
 import java.time.LocalDateTime;
 import java.time.OffsetDateTime;
+import java.time.ZoneId;
 import java.time.ZoneOffset;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -11,7 +12,7 @@ import java.util.List;
 import java.util.Map;
 import org.json.JSONObject;
 
-/** Treinos registados no Lyfta: exercícios, pesos e repetições. */
+/** Workouts logged in Lyfta: exercises, weights and reps. */
 final class Lyfta {
     static final String API = "https://my.lyfta.app/api/v1/workouts";
 
@@ -19,6 +20,8 @@ final class Lyfta {
         final String exercicio, superserie;
         final double peso;
         final int reps;
+        Double rir; // how many more reps they could have done; null if they did not say
+        long quando; // the moment it ended, only for workouts logged in the app
 
         Serie(String exercicio, double peso, int reps, String superserie) {
             this.exercicio = exercicio;
@@ -27,7 +30,7 @@ final class Lyfta {
             this.superserie = superserie;
         }
 
-        /** Peso máximo estimado para uma repetição (Epley); acima de 12 repetições não é fiável. */
+        /** Estimated one-rep max (Epley); above 12 reps it is not reliable. */
         Double rm1() {
             return peso != 0 && reps <= 12 ? J.arredondar(peso * (1 + reps / 30.0), 1) : null;
         }
@@ -35,9 +38,11 @@ final class Lyfta {
 
     static final class Treino {
         String titulo;
-        Instant inicio;
+        Instant inicio, fim; // Lyfta gives only one time, so there is no end
+        ZoneId zona; // where it was done; null means where the phone is now
         double volume;
         List<Serie> series = new ArrayList<>();
+        JSONObject meu; // the original, if it was logged in the app
     }
 
     private Lyfta() {}
@@ -50,9 +55,19 @@ final class Lyfta {
         }
     }
 
+    /** Lyfta sends it as a number, as text or empty; outside 0 to 10 it means nothing. */
+    static Double rir(Object v) {
+        try {
+            double n = v == null ? -1 : Double.parseDouble(v.toString().trim().replace(',', '.'));
+            return n >= 0 && n <= 10 ? n : null;
+        } catch (NumberFormatException erro) {
+            return null;
+        }
+    }
+
     static Instant instante(String data) {
         data = data.trim().replace(' ', 'T');
-        // Sem fuso, o Lyfta usa UTC.
+        // With no time zone, Lyfta uses UTC.
         return data.matches(".*(Z|[+-]\\d\\d:?\\d\\d)$") ? OffsetDateTime.parse(data).toInstant() : LocalDateTime.parse(data).toInstant(ZoneOffset.UTC);
     }
 
@@ -65,11 +80,14 @@ final class Lyfta {
             for (JSONObject w : lote) {
                 Treino t = new Treino();
                 for (JSONObject e : J.lista(w.opt("exercises"))) {
-                    String nome = J.texto(e, "excercise_name"); // o erro é do Lyfta
+                    String nome = J.texto(e, "excercise_name"); // the error is Lyfta's
                     Object grupo = J.campo(e, "exercise_superset_id");
                     for (JSONObject s : J.lista(e.opt("sets"))) {
                         int reps = (int) numero(J.campo(s, "reps"));
-                        if (reps != 0) t.series.add(new Serie(nome == null ? "?" : nome.trim(), numero(J.campo(s, "weight")), reps, grupo == null ? "" : grupo.toString()));
+                        if (reps == 0) continue;
+                        Serie serie = new Serie(nome == null ? "?" : nome.trim(), numero(J.campo(s, "weight")), reps, grupo == null ? "" : grupo.toString());
+                        serie.rir = rir(J.campo(s, "rir"));
+                        t.series.add(serie);
                     }
                 }
                 String data = J.texto(w, "workout_perform_date"), titulo = J.texto(w, "title");
@@ -77,7 +95,7 @@ final class Lyfta {
                 t.titulo = titulo == null || titulo.trim().isEmpty() ? "Treino" : titulo.trim();
                 t.inicio = instante(data);
                 t.series = ordemDeExecucao(t.series);
-                t.volume = numero(J.campo(w, "total_volume")); // conta os dois halteres; peso x reps daria menos
+                t.volume = numero(J.campo(w, "total_volume")); // it counts both dumbbells; weight x reps would give less
                 if (t.volume == 0) for (Serie s : t.series) t.volume += s.peso * s.reps;
                 treinos.add(t);
             }
@@ -87,7 +105,7 @@ final class Lyfta {
         return treinos;
     }
 
-    /** O Lyfta agrupa por exercício; numa superssérie os exercícios são alternados. */
+    /** Lyfta groups by exercise; in a superset the exercises alternate. */
     static List<Serie> ordemDeExecucao(List<Serie> series) {
         List<Serie> saida = new ArrayList<>();
         for (int i = 0; i < series.size(); ) {

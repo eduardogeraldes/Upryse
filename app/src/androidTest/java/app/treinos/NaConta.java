@@ -25,7 +25,7 @@ import java.util.concurrent.TimeUnit;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-/** A ligação à conta Garmin dentro do Android, contra um servidor inventado: entrar, renovar, ler, falhar e sair. */
+/** The Garmin account connection inside Android, against a made-up server: signing in, renewing, reading, failing and signing out. */
 final class NaConta {
     static final String BOM = "ST-1-bom-cas", SEGUNDO = "GARMIN_CONNECT_MOBILE_ANDROID_DI_2024Q4";
     private final NoTelemovel t;
@@ -41,7 +41,7 @@ final class NaConta {
         this.s = new Servidor(base, respostas);
     }
 
-    /** Dá um acesso novo a cada entrada ou renovação e só aceita o último. O resto dos pedidos vai para as respostas do costume. */
+    /** Gives a new token at each sign-in or renewal and accepts only the latest one. Every other request goes to the usual responses. */
     static final class Servidor implements Rede {
         final Rede base;
         final JSONObject respostas;
@@ -49,7 +49,7 @@ final class NaConta {
         volatile String acesso = "nenhum", renovar = "nenhum";
         volatile int numero, codigoEnviar, codigoLer, codigoPerfil;
         volatile IOException avaria;
-        volatile Runnable aMeio; // corre uma vez, com o pedido já a meio
+        volatile Runnable aMeio; // runs once, with the request already under way
 
         Servidor(Rede base, JSONObject respostas) {
             this.base = base;
@@ -84,7 +84,7 @@ final class NaConta {
             lidos.add(url);
             parar();
             if (avaria != null) throw avaria;
-            if (!metodo.equals("GET")) throw new ErroHttp(405); // a app só lê
+            if (!metodo.equals("GET")) throw new ErroHttp(405); // the app only reads
             if (!autorizacao.equals("Bearer " + acesso)) throw new ErroHttp(401);
             if (url.endsWith("/socialProfile") && codigoPerfil != 0) throw new ErroHttp(codigoPerfil);
             if (codigoLer != 0) throw new ErroHttp(codigoLer);
@@ -116,7 +116,7 @@ final class NaConta {
         return Conta.extras(c, d);
     }
 
-    /** Compara com o que o computador calculou, sem ligar à diferença entre 3 e 3.0. */
+    /** Compares with what the computer worked out, ignoring the difference between 3 and 3.0. */
     private static boolean iguais(Object a, Object b) {
         if (a instanceof JSONArray x && b instanceof JSONArray y) {
             if (x.length() != y.length()) return false;
@@ -148,7 +148,7 @@ final class NaConta {
         Dados.atualizar(c, s, x -> {});
         t.ver("atualizar sem conta não toca na conta", s.lidos.isEmpty() && s.enviados.isEmpty() && new JSONObject(Dados.paraEcra(c)).getJSONArray("avisos").length() == 0, s.lidos.size() + " pedidos");
 
-        // Entrar, e o que pode correr mal ao entrar.
+        // Signing in, and what can go wrong while signing in.
         String r = entrar("ST-2-mau");
         t.ver("bilhete recusado explica-se", !Conta.ligada(c) && r.startsWith("O Garmin não deixou ligar a conta. Passo 1, erro 401 (invalid_client, invalid_grant, invalid_client)"), r);
         s.codigoEnviar = 429;
@@ -177,7 +177,7 @@ final class NaConta {
         t.ver("acesso cifrado no disco", disco.contains("\"conta\"") && !disco.contains("secreto") && !Dados.ler(new File(c.getDataDir(), "shared_prefs/opcoes.xml"), "").contains("secreto"), disco.length() + " caracteres");
         t.ver("o ecrã não recebe o acesso", !Dados.paraEcra(c).contains("secreto"), true);
 
-        // A semana e as previsões.
+        // The week and the predictions.
         s.lidos.clear();
         Dados.atualizar(c, s, x -> {});
         int primeira = s.lidos.size(), certos = 0;
@@ -194,7 +194,7 @@ final class NaConta {
         r = Conta.pedir(c, s, hoje.minusDays(40));
         t.ver("dia sem nada não é erro", r == null && new JSONObject(lido(hoje.minusDays(40))).getJSONArray("stress").length() == 0, r == null ? "vazio" : r);
 
-        // Renovar.
+        // Renewing.
         mudar("ate", System.currentTimeMillis() - 1000);
         String antes = s.renovar;
         s.enviados.clear();
@@ -228,7 +228,7 @@ final class NaConta {
         for (Thread f : fios) f.join(60_000);
         t.ver("quatro pedidos ao mesmo tempo renovam uma só vez", s.enviados.size() == 1 && diaCerto(0) && diaCerto(1) && diaCerto(2) && diaCerto(3), s.enviados.size());
 
-        // Erros a ler: o que já cá está fica, e o resto da app não dá por nada.
+        // Errors while reading: what is already here stays, and the rest of the app does not notice.
         s.codigoLer = 500;
         r = Conta.pedir(c, s, hoje.minusDays(6));
         t.ver("erro do Garmin a ler", "O Garmin respondeu com um erro (500). Tenta mais tarde.".equals(r) && lido(hoje.minusDays(6)).isEmpty() && !estado().has("pausa"), r);
@@ -263,7 +263,7 @@ final class NaConta {
         Conta.pedir(c, s, hoje);
         t.ver("sair a meio de um pedido não deixa nada para trás", lido(hoje).isEmpty() && !Conta.ligada(c) && estado().toString().equals("{\"ligada\":false,\"recusada\":false}"), estado());
 
-        // O Garmin deixa de renovar: diz-se, e fica o que já se leu.
+        // Garmin stops renewing: the app says so, and what was already read stays.
         entrar(BOM);
         Conta.atualizar(c, s, x -> {});
         mudar("ate", 0);
@@ -277,7 +277,7 @@ final class NaConta {
         Conta.sair(c);
         t.ver("desligar apaga tudo o que veio da conta", !Conta.ligada(c) && lido(hoje).isEmpty() && !previsoes.exists() && pasta.list().length == 0 && new JSONObject(Dados.paraEcra(c)).getJSONObject("garmin").getJSONArray("dias").length() > 0, estado());
 
-        // O relatório para pedir ajuda: diz o que se passou, sem nada de quem usa a app.
+        // The report for asking for help: it says what happened, with nothing about the person using the app.
         entrar(BOM);
         Registo.esquecer();
         Rede anotada = Registo.anotar(s);
@@ -300,7 +300,7 @@ final class NaConta {
         t.ver("apagar tudo também apaga a conta", havia && !Conta.ligada(c) && lido(hoje).isEmpty() && !previsoes.exists() && !Dados.ler(new File(c.getDataDir(), "shared_prefs/chaves.xml"), "").contains("conta"), estado());
     }
 
-    // ---------------------------------------------------------------- a janela de entrada
+    // ---------------------------------------------------------------- the sign-in window
 
     private interface Condicao {
         boolean vale() throws Exception;
@@ -322,7 +322,7 @@ final class NaConta {
         return r[0];
     }
 
-    /** Uma página inventada no lugar da da Garmin, que ao fim de um instante faz o que se disser. */
+    /** A made-up page in place of Garmin's, which after a moment does whatever it is told. */
     private void fingirCom(Activity a, String codigo) {
         t.runOnMainSync(() -> pagina(a).loadDataWithBaseURL("https://sso.garmin.com/mobile/sso/pt_PT/sign-in", "<h1 id=ola>Entrar</h1><script>document.cookie='sessao=1;path=/';localStorage.x=1;setTimeout(()=>{" + codigo + "},300)</script>", "text/html", "utf-8", null));
     }
@@ -331,7 +331,7 @@ final class NaConta {
         fingirCom(a, "location.href='" + destino + "'");
     }
 
-    /** O recado que a página verdadeira deixa à app; depois do bilhete, ela segue logo para outro endereço. */
+    /** The message the real page leaves for the app; right after the ticket, it moves on to another address. */
     private void fingirRecado(Activity a, String tipo, JSONObject dados) {
         fingirCom(a, "GMNEventHandler.handleEvent(JSON.stringify(" + J.obj("eventType", tipo, "flowName", "AUTHENTICATION", "logMessage", "", "data", dados) + "));" + (tipo.equals("USER_AUTHENTICATED") ? "location.href='/portal/sso/embed'" : ""));
     }
@@ -344,7 +344,7 @@ final class NaConta {
         return J.obj("communication", J.obj("type", tipo, "message", texto, "confirmationText", "OK"));
     }
 
-    /** O que diz a caixa de aviso, com os botões que tem; vazio se não houver nenhuma. */
+    /** What the dialog says, with the buttons it has; empty if there is none. */
     private String caixa(Entrar e) {
         String[] r = {""};
         t.runOnMainSync(() -> {
@@ -367,7 +367,7 @@ final class NaConta {
         return r[0];
     }
 
-    // ---------------------------------------------------------------- a app a sério, com estas respostas
+    // ---------------------------------------------------------------- the real app, with these responses
 
     private final List<Activity> abertas = Collections.synchronizedList(new ArrayList<>());
     private volatile Activity aFrente;
@@ -383,7 +383,7 @@ final class NaConta {
         @Override public void onActivityDestroyed(Activity a) { abertas.remove(a); }
     };
 
-    /** A janela deste tipo que está viva agora: o Android pode ter recriado a que se abriu. */
+    /** The window of this kind that is alive now: Android may have recreated the one that was opened. */
     private <T extends Activity> T viva(Class<T> tipo) {
         synchronized (abertas) {
             for (int i = abertas.size() - 1; i >= 0; i--) if (tipo.isInstance(abertas.get(i))) return tipo.cast(abertas.get(i));
@@ -398,7 +398,7 @@ final class NaConta {
     }
 
     private Entrar abrirEntrada() throws Exception {
-        esperar(90, () -> js("typeof redesenhar === 'function' && !!document.querySelector('nav button')").equals("true")); // mudar de tema recria o ecrã
+        esperar(90, () -> js("typeof redesenhar === 'function' && !!document.querySelector('nav button')").equals("true")); // changing the theme recreates the screen
         js("ir('Hoje'); abrir('definicoes'); document.querySelector('#conta .principal').click(); 1");
         esperar(60, () -> aFrente instanceof Entrar);
         Entrar e = viva(Entrar.class);
@@ -416,9 +416,9 @@ final class NaConta {
         }
     }
 
-    /** Com o teclado aberto, o rodapé sai da frente e o espaço é todo para a página; quando fecha, volta. */
+    /** With the keyboard open, the footer moves out of the way and all the space goes to the page; when it closes, the footer comes back. */
     private void teclado(Activity e, String foto) throws Exception {
-        // O campo está dentro da página: é ela que diz onde, e toca-se lá com o dedo.
+        // The field is inside the page: the page says where it is, and the test taps there with a finger.
         String[] xy = {""};
         esperar(20, () -> (xy[0] = t.js(pagina(e), "(function(){var c=document.querySelector('input[type=password]');if(!c)return '';c.scrollIntoView({block:'center'});var b=c.getBoundingClientRect();"
                 + "return Math.round((b.left+b.width/2)*devicePixelRatio)+' '+Math.round((b.top+b.height/2)*devicePixelRatio)})()")).matches("\\d+ \\d+"));
@@ -429,12 +429,12 @@ final class NaConta {
         boolean saiu = esperar(20, () -> rotulo(e, R.id.mudar).equals("(escondido)"));
         Thread.sleep(1500);
         foto(foto);
-        t.comando("input keyevent 4"); // com o teclado aberto, «voltar» só o fecha
+        t.comando("input keyevent 4"); // with the keyboard open, "back" only closes it
         boolean voltou = esperar(20, () -> !rotulo(e, R.id.mudar).equals("(escondido)"));
         t.ver("o teclado aberto não tapa a página", saiu && voltou && aFrente == e, xy[0] + ", " + saiu + ", " + voltou);
     }
 
-    /** O que está copiado no telemóvel. */
+    /** What is on the phone's clipboard. */
     private String colado() {
         String[] r = {""};
         t.runOnMainSync(() -> {
@@ -452,13 +452,13 @@ final class NaConta {
         return "https://connect.garmin.com/app?ticket=" + (bom ? BOM : "ST-9-mau");
     }
 
-    /** O serviço a que a app disse que o último bilhete pertence. */
+    /** The service the app said the last ticket belongs to. */
     private String servico() throws Exception {
         String ultimo = s.enviados.get(s.enviados.size() - 1);
         return java.net.URLDecoder.decode(ultimo.replaceFirst(".*service_url=([^&]*).*", "$1"), "UTF-8");
     }
 
-    /** Com real, abre a página verdadeira da Garmin; precisa de rede no telemóvel. */
+    /** With real, opens Garmin's actual page; the phone needs a network. */
     void janela(boolean real) throws Exception {
         Rede verdadeira = Dados.rede;
         Dados.rede = s;
@@ -466,7 +466,7 @@ final class NaConta {
         app.registerActivityLifecycleCallbacks(olho);
         t.verJanelas();
         t.comando("cmd statusbar collapse");
-        t.comando("settings put secure show_ime_with_hard_keyboard 1"); // o emulador julga que tem um teclado ligado
+        t.comando("settings put secure show_ime_with_hard_keyboard 1"); // the emulator thinks it has a keyboard attached
         try {
             Conta.sair(c);
             Dados.atualizar(c, s, x -> {});
@@ -488,7 +488,7 @@ final class NaConta {
         t.ver("sem conta há um convite", js("document.getElementById('pagina').innerText").contains("Ver o stress hora a hora"), true);
         Entrar e = abrirEntrada();
         t.ver("o botão abre a janela da Garmin", e != null, e == null ? "não abriu" : ((TextView) e.findViewById(R.id.sitio)).getText());
-        // O telemóvel de teste não chega ao Garmin: é o mesmo que não ter internet.
+        // The test phone cannot reach Garmin: the same as having no internet.
         boolean falhou = esperar(120, () -> painel(e).contains("[Tentar outra vez]"));
         t.ver("página que não abre explica-se", falhou && painel(e).startsWith("Não consegui abrir a página da Garmin."), painel(e));
         foto("entrar-sem-rede");
@@ -502,7 +502,7 @@ final class NaConta {
         t.ver("tentar outra vez começa do zero", pagina(e) != velha && String.valueOf(bolacha).contains("sessao=1") && esperar(20, () -> CookieManager.getInstance().getCookie("https://sso.garmin.com/") == null), bolacha + " -> " + CookieManager.getInstance().getCookie("https://sso.garmin.com/"));
         esperar(120, () -> painel(e).contains("[Tentar outra vez]"));
 
-        // Outros sítios não abrem aqui dentro, nem levam nada.
+        // Other sites do not open in here, and get nothing.
         for (String fora : new String[] {"https://example.com/?ticket=" + BOM, "http://sso.garmin.com/?ticket=" + BOM, "intent://sso.garmin.com/#Intent;scheme=https;end", "https://garmin.com.example.com/"}) {
             int enviados = s.enviados.size();
             fingir(e, fora);
@@ -511,7 +511,7 @@ final class NaConta {
         }
         t.ver("a página só pode deixar recados", t.js(pagina(e), "[typeof Android, typeof GMNEventHandler, typeof GMNEventHandler.handleEvent, typeof GMNEventHandler.getClass, typeof GMNEventHandler.toString()].join()").matches("undefined,object,function,undefined,.*"), t.js(pagina(e), "typeof GMNEventHandler.getClass"));
 
-        // Recados da página: os erros mostram-se, o resto não faz nada.
+        // Messages from the page: errors are shown, the rest does nothing.
         int antesDeles = s.enviados.size();
         fingirRecado(e, "COMMUNICATION", conversa("ERROR", "Início de sessão inválido. (As palavras-passe são <b>sensíveis</b> a maiúsculas.)"));
         esperar(30, () -> !caixa(e).isEmpty());
@@ -521,7 +521,7 @@ final class NaConta {
         esperar(30, () -> caixa(e).startsWith("Enviámos"));
         t.ver("um aviso não oferece outra página", caixa(e).equals("Enviámos um código novo. [OK]"), caixa(e));
         t.runOnMainSync(() -> e.aviso.getButton(android.app.AlertDialog.BUTTON_POSITIVE).performClick());
-        String painelAntes = painel(e); // ainda lá está o de «não consegui abrir», de quando se tentou outra vez
+        String painelAntes = painel(e); // the "could not open" one from the earlier attempt is still there
         fingirCom(e, "['', 'lixo', 'null', '[1]', '{}', '{\"eventType\":5}', '{\"eventType\":\"PAGE_LOAD\"}', '{\"eventType\":\"USER_AUTHENTICATED\"}', '{\"eventType\":\"USER_AUTHENTICATED\",\"data\":{\"serviceTicket\":\"TGT-1\"}}', '{\"eventType\":\"COMMUNICATION\",\"data\":{}}'].forEach(x => GMNEventHandler.handleEvent(x)); GMNEventHandler.handleEvent(null)");
         Thread.sleep(3000);
         t.ver("recados sem sentido não fazem nada", caixa(e).isEmpty() && painel(e).equals(painelAntes) && s.enviados.size() == antesDeles && aFrente == e, caixa(e) + painel(e));
@@ -530,7 +530,7 @@ final class NaConta {
         esperar(30, () -> !caixa(e).isEmpty());
         t.ver("se a página expirar, começa outra vez", pagina(e) != comTempo && caixa(e).startsWith("Passou demasiado tempo") && caixa(e).endsWith("começares outra vez. [OK]"), caixa(e));
 
-        // O teclado. O painel de «não consegui abrir» sai da frente, como quando há rede.
+        // The keyboard. The "could not open" panel moves out of the way, as it does when there is a network.
         esperar(120, () -> painel(e).contains("[Tentar outra vez]"));
         t.runOnMainSync(() -> {
             e.aviso.dismiss();
@@ -539,7 +539,7 @@ final class NaConta {
         });
         teclado(e, "entrar-teclado");
 
-        // A outra página da Garmin.
+        // Garmin's other page.
         t.ver("há uma página de reserva", rotulo(e, R.id.mudar).equals("Não funciona? Usa a outra página da Garmin"), rotulo(e, R.id.mudar));
         fingirRecado(e, "COMMUNICATION", conversa("ERROR", ""));
         esperar(30, () -> caixa(e).startsWith("A Garmin não aceitou"));
@@ -555,7 +555,7 @@ final class NaConta {
         fingir(e, "https://sso.garmin.com.example.com/");
         Thread.sleep(2500);
 
-        // Rodar o telemóvel a meio não perde a página.
+        // Rotating the phone halfway through does not lose the page.
         WebView antes = pagina(e);
         t.runOnMainSync(() -> e.setRequestedOrientation(android.content.pm.ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE));
         Thread.sleep(4000);
@@ -563,10 +563,10 @@ final class NaConta {
         t.runOnMainSync(() -> e.setRequestedOrientation(android.content.pm.ActivityInfo.SCREEN_ORIENTATION_PORTRAIT));
         Thread.sleep(3000);
 
-        // Ir ao e-mail buscar um código e voltar. Aqui a app abriu-se da primeira vez como o instalador a abre, sem ser pelo ícone.
+        // Going to the email for a code and coming back. Here the app was first opened the way the installer opens it, not from its icon.
         irEVoltar(e, antes, "aberta pelo instalador");
 
-        // Agora a sério.
+        // Now for real.
         fingirRecado(e, "USER_AUTHENTICATED", bilhete(true));
         t.ver("entra e fecha a janela", fechou(e) && Conta.ligada(c) && servico().equals(Extras.SERVICO), Conta.estado(c) + " " + servico());
         t.ver("não fica nenhuma sessão da Garmin", CookieManager.getInstance().getCookie("https://sso.garmin.com/") == null, CookieManager.getInstance().getCookie("https://sso.garmin.com/"));
@@ -594,8 +594,8 @@ final class NaConta {
     }
 
     /**
-     * O processador do emulador dá −1 a contas de bits com «undefined», que num telemóvel dão 0, e a página da Garmin fica em branco.
-     * Isto dá-lhe um 0 de partida. Num telemóvel a sério não muda nada.
+     * The emulator's processor gives −1 for bit operations with "undefined", which give 0 on a phone, and Garmin's page stays blank.
+     * This gives it a 0 to start from. On a real phone it changes nothing.
      */
     private void emendarEmulador(Activity e) {
         android.os.Handler h = new android.os.Handler(android.os.Looper.getMainLooper());
@@ -609,7 +609,7 @@ final class NaConta {
         });
     }
 
-    /** A página verdadeira. O que se escreve nela fica aqui: a resposta ao entrar é inventada, sem o pedido sair do telemóvel. */
+    /** The real page. What is typed into it stays here: the response to signing in is made up, and the request never leaves the phone. */
     private void verdadeira() throws Exception {
         for (boolean escuro : new boolean[] {false, true}) {
             t.comando("cmd uimode night " + (escuro ? "yes" : "no"));
@@ -658,7 +658,7 @@ final class NaConta {
         fechou(e);
     }
 
-    /** Fica entre a página verdadeira e a rede: ao pedido de entrar responde ela, e o resto segue. */
+    /** Sits between the real page and the network: it answers the sign-in request itself, and lets the rest through. */
     private static final class Fingida extends android.webkit.WebViewClient {
         private final android.webkit.WebViewClient antes;
         volatile String resposta;
@@ -695,7 +695,7 @@ final class NaConta {
 
     private void irEVoltar(Activity e, WebView antes, String como) throws Exception {
         for (String por : new String[] {"ícone", "notificação"}) {
-            if (por.equals("notificação")) { // uma a sério, aberta da lista de notificações do Android
+            if (por.equals("notificação")) { // a real one, opened from Android's list of notifications
                 Dados.opcoes(c).edit().putBoolean("aviso", true).putBoolean("por_confirmar", true).commit();
                 Trabalho.confirmar(c);
             }
@@ -708,13 +708,13 @@ final class NaConta {
                 saiu &= t.tocarTexto("O aviso de manhã está ligado", 60);
             }
             boolean voltou = esperar(40, () -> aFrente == e && abertas.size() == 2);
-            Thread.sleep(2500); // e fica
+            Thread.sleep(2500); // and stays
             t.ver("voltar pelo ícone ou aviso não perde a página: " + por + ", " + como, saiu && voltou && aFrente == e && pagina(e) == antes && abertas.size() == 2 && t.js(antes, "document.getElementById('ola').textContent").equals("Entrar"), saiu + ", " + aFrente + ", " + abertas.size() + " janelas, " + criadas + " criadas");
         }
     }
 
     private void recuperacao() throws Exception {
-        // Aberta pelo ícone desde o princípio.
+        // Opened from the icon from the start.
         MainActivity velha = viva(MainActivity.class);
         t.runOnMainSync(velha::finish);
         fechou(velha);
@@ -728,7 +728,7 @@ final class NaConta {
         t.sendKeyDownUpSync(android.view.KeyEvent.KEYCODE_BACK);
         fechou(e0);
 
-        // Fechar antes de acabar: não fica ligada às escondidas.
+        // Closing before finishing: it does not stay connected behind your back.
         Entrar e = abrirEntrada();
         CountDownLatch espera = new CountDownLatch(1);
         s.aMeio = () -> {
@@ -747,13 +747,13 @@ final class NaConta {
         Thread.sleep(3000);
         t.ver("voltar atrás a meio cancela", aLigar && fechou && !Conta.ligada(c) && aFrente instanceof MainActivity, Conta.estado(c));
 
-        // Voltar atrás sem fazer nada.
+        // Going back without doing anything.
         Entrar e2 = abrirEntrada();
         esperar(120, () -> painel(e2).contains("[Tentar outra vez]"));
         t.sendKeyDownUpSync(android.view.KeyEvent.KEYCODE_BACK);
         t.ver("voltar atrás fecha a janela", fechou(e2) && !Conta.ligada(c) && esperar(20, () -> aFrente instanceof MainActivity), true);
 
-        // O Android fecha o motor das páginas, por exemplo por falta de memória.
+        // Android shuts down the page engine, for example when memory runs out.
         Entrar e3 = abrirEntrada();
         esperar(120, () -> painel(e3).contains("[Tentar outra vez]"));
         fingir(e3, "https://sso.garmin.com/nada");

@@ -24,11 +24,11 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 import org.json.JSONTokener;
 
-/** Corre dentro do Android: chaves cifradas, sincronização com respostas de exemplo, aviso da manhã e widget. */
+/** Runs inside Android: encrypted keys, syncing with sample responses, morning notification and widget. */
 public class NoTelemovel extends Instrumentation {
     private final Bundle resultado = new Bundle();
     private int falhas, n;
-    private String ecra; // "nao" salta o ecrã; "simples" só vê se o motor de páginas funciona; "conta", "janela" e "real" são a ligação à conta Garmin
+    private String ecra; // "nao" skips the screen; "simples" only checks that the page engine works; "conta", "janela" and "real" are the Garmin account connection; "registo-…" are the workouts logged in the app
 
     @Override
     public void onCreate(Bundle args) {
@@ -39,7 +39,7 @@ public class NoTelemovel extends Instrumentation {
 
     void ver(String nome, boolean certo, Object valor) {
         if (!certo) falhas++;
-        Bundle b = new Bundle(); // mostra cada resultado logo que existe
+        Bundle b = new Bundle(); // shows each result as soon as there is one
         b.putString(String.format("%02d", ++n), (certo ? "OK    " : "FALHA ") + nome + ": " + valor);
         sendStatus(0, b);
     }
@@ -50,7 +50,10 @@ public class NoTelemovel extends Instrumentation {
         try {
             if (ecra.equals("simples")) motor();
             else if (ecra.startsWith("aviso-")) permissao(getTargetContext(), ecra.substring(6));
-            else if (ecra.equals("conta") || ecra.equals("janela") || ecra.equals("real")) conta(getTargetContext());
+            else if (ecra.startsWith("registo-")) {
+                List<String> pedidos = new ArrayList<>();
+                new NoRegisto(this, getTargetContext(), rede(respostas(), pedidos), pedidos).correr(ecra.substring(8));
+            } else if (ecra.equals("conta") || ecra.equals("janela") || ecra.equals("real")) conta(getTargetContext());
             else testar(getTargetContext());
         } catch (Throwable erro) {
             falhas++;
@@ -75,7 +78,7 @@ public class NoTelemovel extends Instrumentation {
         else n.janela(ecra.equals("real"));
     }
 
-    /** Responde como o Garmin e o Lyfta responderiam, com os dados de exemplo. */
+    /** Answers the way Garmin and Lyfta would, with the sample data. */
     private Rede rede(JSONObject respostas, List<String> pedidos) {
         return (metodo, url, autorizacao) -> {
             pedidos.add(url);
@@ -144,7 +147,7 @@ public class NoTelemovel extends Instrumentation {
         Dados.atualizar(c, rede, passos::add);
         novidades(c, rede, pedidos, respostas);
 
-        // Uma noite de hoje, para o aviso e o widget.
+        // A night from today, for the notification and the widget.
         LocalDate hoje = LocalDate.now();
         File f = new File(c.getFilesDir(), Dados.GARMIN);
         JSONObject dados = Dados.objeto(f);
@@ -173,7 +176,7 @@ public class NoTelemovel extends Instrumentation {
         Trabalho.agendar(c);
         ver("atualização em segundo plano agendada", c.getSystemService(android.app.job.JobScheduler.class).getPendingJob(1) != null, true);
 
-        Dados.escrever(new File(c.getExternalFilesDir(null), "ecra.json"), Dados.paraEcra(c)); // para ver no computador o que o telemóvel produziu
+        Dados.escrever(new File(c.getExternalFilesDir(null), "ecra.json"), Dados.paraEcra(c)); // so the computer can look at what the phone produced
         if (this.ecra.equals("nao")) return;
         Activity a = startActivitySync(new Intent(c, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
         ver("a app abre", a != null && !a.isFinishing(), true);
@@ -192,7 +195,7 @@ public class NoTelemovel extends Instrumentation {
             String r = js(web, "abreM('" + q + "'); var r = document.querySelectorAll('#pagina svg.g').length + ' gráficos em ' + document.getElementById('titulo').textContent; voltar(); r");
             ver("página " + q, r.matches("[1-9][0-9]* gráficos em .+"), r);
         }
-        texto = js(web, "abreM('idade'); var r = document.getElementById('pagina').innerText; voltar(); r"); // com uma só medição ainda não há evolução para desenhar
+        texto = js(web, "abreM('idade'); var r = document.getElementById('pagina').innerText; voltar(); r"); // with a single reading there is no trend to draw yet
         ver("página idade", texto.contains("O corpo parece 2,5 anos mais novo") && texto.contains("O que conta"), texto.length() + " caracteres");
         js(web, "abrir('definicoes'); document.querySelectorAll('#pagina input')[0].value = 'primeira'; 1");
         js(web, "redesenhar(); 1");
@@ -201,7 +204,7 @@ public class NoTelemovel extends Instrumentation {
         js(web, "ir('Hoje'); 1");
     }
 
-    /** As respostas foram feitas para um certo dia: passa as do Garmin para o dia em que o teste corre. */
+    /** The responses were made for a certain day: moves Garmin's to the day the test runs on. */
     private static JSONObject paraHoje(JSONObject o) throws Exception {
         long dias = LocalDate.now().toEpochDay() - LocalDate.parse(o.getString("_hoje")).toEpochDay();
         Pattern datas = Pattern.compile("(\\d{4}-\\d{2}-\\d{2})|\\b(1[78]\\d{11})\\b");
@@ -243,7 +246,7 @@ public class NoTelemovel extends Instrumentation {
         return n;
     }
 
-    /** O que a 1.4 trouxe: mais dados por dia, idade física e o dia ao pormenor. */
+    /** What 1.4 brought: more data per day, fitness age and the day in detail. */
     private void novidades(Context c, Rede rede, List<String> pedidos, JSONObject respostas) throws Exception {
         LocalDate hoje = LocalDate.now();
         File f = new File(c.getFilesDir(), Dados.GARMIN);
@@ -265,7 +268,7 @@ public class NoTelemovel extends Instrumentation {
         }
         ver("campos novos de cada dia", total > 0 && iguais == total, iguais + " de " + total + " dias");
         ver("horas de deitar e acordar", noites > 0, noites + " noites");
-        // Só há idade nos dias em que já havia relógio, e nunca um dia feito só dela.
+        // There is an age only on days when there was already a watch, and never a day made of nothing else.
         int esperadas = 0;
         boolean soIdade = false;
         JSONObject todos = Dados.objeto(f).getJSONObject("dias");
@@ -281,7 +284,7 @@ public class NoTelemovel extends Instrumentation {
         for (int k = 0; k < 7; k++) if (!Dados.curvas(c, hoje.minusDays(k)).isEmpty()) guardadas++;
         ver("a semana inteira fica guardada", guardadas == 7 && new JSONObject(Dados.curvas(c, hoje.minusDays(5))).getJSONArray("fc").length() == 60, guardadas + " dias");
 
-        // Um dia antigo, aberto no ecrã.
+        // An old day, opened on the screen.
         LocalDate velho = hoje.minusDays(20);
         ver("dia por ler vem vazio", Dados.curvas(c, velho).isEmpty() && !Dados.curvasRecentes(c, velho), true);
         String erro = Dados.pedirCurvas(c, (m, u, a) -> { throw new java.net.UnknownHostException(); }, velho);
@@ -296,7 +299,7 @@ public class NoTelemovel extends Instrumentation {
         }, velho);
         ver("curva de um dia antigo, com o acesso expirado", erro == null && Dados.curvasRecentes(c, velho) && new JSONObject(Dados.curvas(c, velho)).optString("dia").equals(velho.toString()), erro == null ? "lida" : erro);
 
-        // Quem vem da 1.3 tem os dias sem os campos novos: relê o ano uma vez, sem perder nada.
+        // Coming from 1.3, the days lack the new fields: it reads the year again once, without losing anything.
         JSONObject dados = Dados.objeto(f);
         dados.remove("formato");
         J.por(dados.getJSONObject("dias"), hoje.minusDays(200).toString(), J.obj("hrv", 44));
@@ -310,7 +313,7 @@ public class NoTelemovel extends Instrumentation {
         Dados.atualizar(c, rede, t -> {});
         ver("e só uma vez", contar(pedidos, n, "/dailysummaries") == 1, contar(pedidos, n, "/dailysummaries"));
 
-        // Relógio ou conta sem estes dados, e o Garmin a falhar: o resto continua inteiro.
+        // A watch or an account without this data, and Garmin failing: the rest stays whole.
         int antes = dados.getJSONObject("dias").length();
         for (int codigo : new int[] {403, 500}) {
             dados = Dados.objeto(f);
@@ -330,7 +333,7 @@ public class NoTelemovel extends Instrumentation {
         apagarCurvas(c);
         Dados.atualizar(c, rede, t -> {});
         ver("volta a ler o que faltou", Double.valueOf(21.5).equals(J.num(Dados.objeto(f), 1, "idade.fisica")) && curvasIguais(new JSONObject(Dados.curvas(c, hoje)), curvas.getJSONObject(0)), true);
-        // Amanhã o Garmin não dá a idade: fica a última que havia.
+        // Tomorrow Garmin gives no age: the last one stays.
         dados = Dados.objeto(f);
         J.por(dados.getJSONObject("idade"), "dia", hoje.minusDays(1).toString());
         Dados.escrever(f, dados.toString());
@@ -342,11 +345,11 @@ public class NoTelemovel extends Instrumentation {
         ver("sem idade nova fica a última", Double.valueOf(21.5).equals(J.num(dados, 1, "idade.fisica")) && hoje.toString().equals(J.texto(dados, "idade.dia")), dados.opt("idade"));
     }
 
-    /** No emulador o motor de páginas cai; aqui só interessa a parte Android, por isso a app não se fecha. */
+    /** On the emulator the page engine crashes; only the Android side matters here, so the app does not close. */
     @Override
     public void callActivityOnCreate(Activity a, Bundle b) {
         super.callActivityOnCreate(a, b);
-        if (!ecra.startsWith("aviso-") || !(a instanceof MainActivity)) return;
+        if (!ecra.startsWith("aviso-") && !ecra.startsWith("registo-") || !(a instanceof MainActivity)) return;
         ((android.webkit.WebView) ((android.view.ViewGroup) a.findViewById(android.R.id.content)).getChildAt(0)).setWebViewClient(new android.webkit.WebViewClient() {
             @Override
             public boolean onRenderProcessGone(android.webkit.WebView v, android.webkit.RenderProcessGoneDetail d) {
@@ -355,8 +358,8 @@ public class NoTelemovel extends Instrumentation {
         });
     }
 
-    /** Carrega num botão da janela que estiver à frente, seja de que app for. */
-    private boolean tocar(String id, int segundos) throws Exception {
+    /** Presses a button in whichever window is in front, of any app. */
+    boolean tocar(String id, int segundos) throws Exception {
         for (int i = 0; i < segundos; i++) {
             android.view.accessibility.AccessibilityNodeInfo r = getUiAutomation().getRootInActiveWindow();
             if (r != null) for (android.view.accessibility.AccessibilityNodeInfo b : r.findAccessibilityNodeInfosByViewId("com.android.permissioncontroller:id/" + id)) return b.performAction(android.view.accessibility.AccessibilityNodeInfo.ACTION_CLICK);
@@ -372,8 +375,8 @@ public class NoTelemovel extends Instrumentation {
     }
 
     /**
-     * Onde está este texto, em qualquer janela que esteja no ecrã. Percorre tudo, porque a procura do Android não entra
-     * nas notificações nem nas páginas.
+     * Where this text is, in any window on the screen. It goes through everything, because Android's own search does not look
+     * inside notifications or pages.
      */
     private android.graphics.Rect onde(String texto) {
         List<android.view.accessibility.AccessibilityNodeInfo> porVer = new ArrayList<>();
@@ -392,7 +395,7 @@ public class NoTelemovel extends Instrumentation {
         return null;
     }
 
-    /** Toca com o dedo no que tiver este texto, depois de parar quieto no ecrã. */
+    /** Taps whatever has this text with a finger, once it has stopped moving on the screen. */
     boolean tocarTexto(String texto, int segundos) throws Exception {
         for (long fim = System.currentTimeMillis() + segundos * 1000L; System.currentTimeMillis() < fim; ) {
             android.graphics.Rect antes = onde(texto);
@@ -430,7 +433,7 @@ public class NoTelemovel extends Instrumentation {
         return e;
     }
 
-    /** caso: sim (toca em Permitir), nao (toca em Não permitir) ou fixo (o Android já não pergunta). */
+    /** caso: sim (taps Allow), nao (taps Don't allow) or fixo (Android no longer asks). */
     private void permissao(Context c, String caso) throws Exception {
         verJanelas();
         String ligado = "ligado, O aviso de manhã está ligado", bloqueado = "bloqueado, sem notificação";
@@ -448,14 +451,15 @@ public class NoTelemovel extends Instrumentation {
             a.new Ponte().abrirNotificacoes();
             for (int i = 0; i < 90 && !aFrente().equals("com.android.settings"); i++) Thread.sleep(1000);
             ver("abre as definições do Android", aFrente().equals("com.android.settings"), aFrente());
-            getUiAutomation().grantRuntimePermission(c.getPackageName(), "android.permission.POST_NOTIFICATIONS"); // o que o botão das definições faz
+            getUiAutomation().grantRuntimePermission(c.getPackageName(), "android.permission.POST_NOTIFICATIONS"); // what the settings button does
             getUiAutomation().performGlobalAction(android.accessibilityservice.AccessibilityService.GLOBAL_ACTION_BACK);
             e = esperar(c, ligado);
             ver("ao voltar fica ligado sozinho", e.equals(ligado), e);
         }
         c.getSystemService(NotificationManager.class).cancelAll();
         a.new Ponte().aviso(false);
-        ver("desliga", estadoAviso(c).equals("desligado, sem notificação"), estadoAviso(c));
+        e = esperar(c, "desligado, sem notificação"); // Android takes a moment to remove the notification
+        ver("desliga", e.equals("desligado, sem notificação"), e);
         a.new Ponte().aviso(true);
         e = esperar(c, ligado);
         ver("volta a ligar sem perguntar", e.equals(ligado), e);

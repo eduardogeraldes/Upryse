@@ -10,9 +10,9 @@ android {
     defaultConfig {
         applicationId 'app.treinos'
         minSdk 29
-        targetSdk 34 // a partir do 35 o Android desenha por baixo das barras do sistema
-        versionCode 8
-        versionName '1.5.1'
+        targetSdk 34 // from 35 on, Android draws underneath the system bars
+        versionCode 9
+        versionName '1.6'
         testInstrumentationRunner 'app.treinos.NoTelemovel'
     }
     signingConfigs {
@@ -32,14 +32,14 @@ android {
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard.pro'
             if (assinatura.ficheiro) signingConfig signingConfigs.minha
         }
-        debug { applicationIdSuffix '.teste' } // para se instalar ao lado da verdadeira
+        debug { applicationIdSuffix '.teste' } // so it installs next to the real one
     }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
     }
     testOptions { unitTests.returnDefaultValues = true }
-    // -PtestarFinal corre os testes na app tal como é entregue, já reduzida e assinada.
+    // -PtestarFinal runs the tests on the app exactly as released, already shrunk and signed.
     if (project.hasProperty('testarFinal')) testBuildType 'release'
     lint {
         disable 'ApplySharedPref', 'UnusedAttribute', 'OldTargetApi', 'ExpiredTargetSdkVersion', 'GradleDependency', 'AndroidGradlePluginVersion'
@@ -47,10 +47,10 @@ android {
     }
 }
 
-// Só para os testes no computador: a app não leva bibliotecas de outros.
+// Only for the tests on a computer: the app ships no third-party libraries.
 dependencies {
     testImplementation 'junit:junit:4.13.2'
-    testImplementation 'com.vaadin.external.google:android-json:0.0.20131108.vaadin1' // o JSON do Android, que no computador vem vazio
+    testImplementation 'com.vaadin.external.google:android-json:0.0.20131108.vaadin1' // Android's JSON, which is an empty stub on a computer
 }
 
 tasks.withType(Test).configureEach { systemProperty 'user.timezone', 'UTC' }
