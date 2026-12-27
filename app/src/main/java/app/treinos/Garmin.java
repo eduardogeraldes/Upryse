@@ -1,16 +1,19 @@
 package app.treinos;
 
 import java.io.IOException;
+import java.net.ConnectException;
+import java.net.UnknownHostException;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.time.ZoneOffset;
 import java.time.format.DateTimeParseException;
-import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 import java.util.function.Consumer;
+import javax.net.ssl.SSLHandshakeException;
+import javax.net.ssl.SSLPeerUnverifiedException;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
@@ -57,30 +60,29 @@ final class Garmin {
                 "ApiKey " + chave), "UTF-8").trim();
     }
 
-    /** Adds the new data to what is already there. An area that fails does not spoil the others. */
-    List<String> atualizar(Consumer<String> progresso) throws IOException {
-        List<String> falhas = new ArrayList<>();
-        String[] nomes = {"o resumo diário", "o sono", "a HRV", "as atividades", "o peso", "o VO2 máx.", "as zonas"};
+    /** Adds the new data to what is already there. An area that fails does not spoil the others. Returns what to tell the person, for Lingua.ler. */
+    List<JSONArray> atualizar(Consumer<String> progresso) throws IOException {
+        JSONArray falhas = new JSONArray();
+        String[] nomes = {Lingua.n("o resumo diário"), Lingua.n("o sono"), Lingua.n("a HRV"), Lingua.n("as atividades"), Lingua.n("o peso"), Lingua.n("o VO2 máx."), Lingua.n("as zonas")};
         Area[] areas = {this::resumos, this::sono, this::hrv, this::atividades, this::peso, this::vo2, this::zonas};
         boolean completo = true;
         for (int i = 0; i < areas.length; i++) {
-            progresso.accept("A ler " + nomes[i] + "…");
+            progresso.accept(Lingua.t("A ler {0}…", Lingua.t(nomes[i])));
             try {
                 areas[i].ler();
             } catch (IOException | RuntimeException erro) {
                 int codigo = erro instanceof Rede.ErroHttp e ? e.codigo : 0;
-                if (codigo == 401 || codigo == 403 || erro instanceof java.net.UnknownHostException || erro instanceof java.net.ConnectException) throw erro; // key refused or no network: the other areas would fail too
+                if (codigo == 401 || codigo == 403 || erro instanceof UnknownHostException || erro instanceof ConnectException || erro instanceof SSLHandshakeException || erro instanceof SSLPeerUnverifiedException) throw erro; // key refused or no network: the other areas would fail too
                 if (i < 4) completo = false;
-                if (codigo != 404) falhas.add(nomes[i]); // 404: does not offer this data
+                if (codigo != 404) falhas.put(nomes[i]); // 404: does not offer this data
             }
         }
         if (completo) { // if something failed, next time it asks for the same period again
             J.por(dados, "ate", hoje.toString());
             J.por(dados, "formato", FORMATO);
         }
-        int n = falhas.size();
-        if (n == 0) return falhas;
-        return List.of(n == areas.length ? "Não consegui ler os dados do Garmin. Tenta mais tarde." : "Não consegui ler " + (n == 1 ? falhas.get(0) : String.join(", ", falhas.subList(0, n - 1)) + " e " + falhas.get(n - 1)) + " do Garmin.");
+        if (falhas.length() == 0) return List.of();
+        return List.of(falhas.length() == areas.length ? Lingua.guardada("Não consegui ler os dados do Garmin. Tenta mais tarde.") : Lingua.guardada("Não consegui ler {0} do Garmin.", falhas));
     }
 
     private Object pedir(String caminho) throws IOException {

@@ -81,17 +81,17 @@ final class Conta {
             passo = 2;
             J.por(acesso, "nome", new Extras(rede, acesso.optString("acesso")).nome());
             guardar(c, minha, acesso);
-            if (!ligada(c)) return "A ligação foi cancelada.";
+            if (!ligada(c)) return Lingua.t("A ligação foi cancelada.");
             Dados.opcoes(c).edit().remove(PAUSA).remove(RECUSADA).commit();
             return null;
         } catch (Rede.ErroHttp erro) {
-            String codigo = "Passo " + passo + ", erro " + erro.codigo + (erro.motivo == null ? "" : " (" + erro.motivo + ")") + ".";
-            if (erro.codigo == 429) return "O Garmin está a limitar as entradas. Tenta daqui a umas horas. " + codigo;
-            if (erro.codigo >= 500) return "O Garmin está com problemas. Tenta mais tarde. " + codigo;
-            return "O Garmin não deixou ligar a conta. " + codigo;
+            String codigo = " " + Lingua.t("Passo {0}, erro {1}.", passo, erro.codigo + (erro.motivo == null ? "" : " (" + erro.motivo + ")"));
+            if (erro.codigo == 429) return Lingua.t("O Garmin está a limitar as entradas. Tenta daqui a umas horas.") + codigo;
+            if (erro.codigo >= 500) return Lingua.t("O Garmin está com problemas. Tenta mais tarde.") + codigo;
+            return Lingua.t("O Garmin não deixou ligar a conta.") + codigo;
         } catch (IOException | GeneralSecurityException | RuntimeException erro) {
-            Registo.erro("conta, passo " + passo, erro);
-            return semRede(erro) ? "Sem ligação ao Garmin. Tenta outra vez." : "Não consegui ligar a conta. Passo " + passo + ", " + erro.getClass().getSimpleName() + ".";
+            Registo.erro("conta, passo {0}", erro, passo);
+            return Rede.semLigacao(erro) ? Lingua.t("Sem ligação ao Garmin. Tenta outra vez.") : Lingua.t("Não consegui ligar a conta. Passo {0}, {1}.", passo, erro.getClass().getSimpleName());
         }
     }
 
@@ -109,10 +109,6 @@ final class Conta {
         if (l != null) for (File f : l) if (!f.delete()) android.util.Log.w("Treinos", "não apaguei " + f.getName());
         File p = new File(c.getFilesDir(), PREVISOES);
         if (p.exists() && !p.delete()) android.util.Log.w("Treinos", "não apaguei as previsões");
-    }
-
-    private static boolean semRede(Exception erro) {
-        return erro instanceof java.net.UnknownHostException || erro instanceof java.net.SocketException || erro instanceof java.net.SocketTimeoutException;
     }
 
     /** The token in use, renewed when it is about to run out or when Garmin has just refused this one. Only one request renews it at a time. */
@@ -191,28 +187,28 @@ final class Conta {
     }
 
     private static String emPausa(Context c) {
-        return "O Garmin está a limitar os pedidos desta parte. Volto a tentar às " + fimDaPausa(c) + ".";
+        return Lingua.t("O Garmin está a limitar os pedidos desta parte. Volto a tentar às {0}.", fimDaPausa(c));
     }
 
     private static String explicar(Context c, Exception erro) {
-        if (!ligada(c)) return "O Garmin pediu para entrares outra vez na conta.";
+        if (!ligada(c)) return Lingua.t("O Garmin pediu para entrares outra vez na conta.");
         if (erro instanceof Rede.ErroHttp e) {
             if (e.codigo == 429 || e.codigo == 403) {
                 Dados.opcoes(c).edit().putLong(PAUSA, System.currentTimeMillis() + HORAS_6).commit();
                 return emPausa(c);
             }
-            return "O Garmin respondeu com um erro (" + e.codigo + "). Tenta mais tarde.";
+            return Lingua.t("O {0} respondeu com um erro ({1}). Tenta mais tarde.", "Garmin", e.codigo);
         }
-        if (semRede(erro)) return "Sem ligação ao Garmin.";
+        if (Rede.semLigacao(erro)) return Lingua.t("Sem ligação ao Garmin.");
         Registo.erro("extras", erro);
-        return "Não consegui ler esta parte (" + erro.getClass().getSimpleName() + ").";
+        return Lingua.t("Não consegui ler esta parte ({0}).", erro.getClass().getSimpleName());
     }
 
     /** At the end of each update: the extras for the last week and, once a day, the race predictions. If it fails, everything else is already saved. */
     static void atualizar(Context c, Rede rede, Consumer<String> progresso) {
         if (!ligada(c) || pausa(c) != 0) return;
         try {
-            progresso.accept("A ler o stress e as fases do sono…");
+            progresso.accept(Lingua.t("A ler o stress e as fases do sono…"));
             LocalDate hoje = LocalDate.now();
             for (int k = 0; k < 7; k++) if (!recente(c, hoje.minusDays(k))) lerDia(c, rede, hoje.minusDays(k));
             File f = new File(c.getFilesDir(), PREVISOES);

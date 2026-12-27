@@ -24,8 +24,6 @@ final class Extras {
     private static final String TROCA = API + "/di-oauth2-service/oauth/grant/service_ticket";
     /** Who the ticket handed over by the phone page belongs to. */
     static final String SERVICO = "https://mobile.integration.garmin.com/gcm/android";
-    /** The sign-in of Garmin's website, as a fallback: at the end it goes to the requested address, with the ticket in it. */
-    static final String RESERVA = "https://sso.garmin.com/portal/sso/pt-PT/sign-in?clientId=GarminConnect&service=" + para("https://connect.garmin.com/app");
     private static final String[] CLIENTES = {"GARMIN_CONNECT_MOBILE_ANDROID_DI_2025Q2", "GARMIN_CONNECT_MOBILE_ANDROID_DI_2024Q4", "GARMIN_CONNECT_MOBILE_ANDROID_DI"};
     private static final Pattern BILHETE = Pattern.compile("(https://[^/?#]+[^?#]*)\\?(?:([^#]*)&)?ticket=(ST-[^&#]+)(?:&([^#]*))?(?:#.*)?");
 
@@ -61,7 +59,16 @@ final class Extras {
 
     /** The sign-in Garmin made to be opened inside an app: it has no header or footer, and talks to the app through messages. */
     static String pagina(boolean clara) {
-        return "https://sso.garmin.com/mobile/sso/pt_PT/sign-in?clientId=GCM_ANDROID_" + (clara ? "LIGHT" : "DARK") + "&service=" + para(SERVICO);
+        return "https://sso.garmin.com/mobile/sso/" + (ingles() ? "en_US" : "pt_PT") + "/sign-in?clientId=GCM_ANDROID_" + (clara ? "LIGHT" : "DARK") + "&service=" + para(SERVICO);
+    }
+
+    /** The sign-in of Garmin's website, as a fallback: at the end it goes to the requested address, with the ticket in it. */
+    static String reserva() {
+        return "https://sso.garmin.com/portal/sso/" + (ingles() ? "en-US" : "pt-PT") + "/sign-in?clientId=GarminConnect&service=" + para("https://connect.garmin.com/app");
+    }
+
+    private static boolean ingles() {
+        return Lingua.EN.equals(Lingua.atual());
     }
 
     /** What a message from that page means: {"bilhete", ticket}, {"erro", text}, {"aviso", text}, {"acabou"}, {"sair"} or, if it does not matter, null. */

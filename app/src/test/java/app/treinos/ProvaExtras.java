@@ -64,6 +64,26 @@ public class ProvaExtras {
     }
 
     /** Sleep has two addresses. The second is used only when the first does not answer, and it is a closed door only if both say so. */
+    static void semLigacao() {
+        for (Exception e : new Exception[] {new java.net.UnknownHostException(), new java.net.ConnectException(), new java.net.SocketTimeoutException(), new java.net.SocketException(), new javax.net.ssl.SSLHandshakeException(""), new javax.net.ssl.SSLPeerUnverifiedException("")}) {
+            ver("sem ligação: " + e.getClass().getSimpleName(), Rede.semLigacao(e), true);
+            int[] pedidos = {0};
+            Object como;
+            try {
+                como = new Garmin((m, u, a) -> {
+                    pedidos[0]++;
+                    throw (IOException) e;
+                }, "acesso", new JSONObject(), java.time.LocalDate.parse("2026-03-05")).atualizar(t -> {}).toString();
+            } catch (IOException erro) {
+                como = erro == e ? "para logo" : erro;
+            }
+            // A single slow or interrupted answer says nothing about the next ones.
+            boolean insiste = e.getClass() == java.net.SocketTimeoutException.class || e.getClass() == java.net.SocketException.class;
+            ver("o que se faz depois: " + e.getClass().getSimpleName() + ", " + pedidos[0] + " pedidos", insiste ? pedidos[0] > 1 && como.toString().startsWith("[[\"Não consegui ler os dados do Garmin") : pedidos[0] == 1 && como.equals("para logo"), true);
+        }
+        for (Exception e : new Exception[] {new IOException("resposta inesperada"), new Rede.ErroHttp(500), new IllegalStateException()}) ver("não é falta de ligação: " + e.getClass().getSimpleName(), Rede.semLigacao(e), false);
+    }
+
     static void moradas() {
         String sono = "{\"dailySleepDTO\":{\"sleepStartTimestampGMT\":1772665200000,\"sleepStartTimestampLocal\":1772665200000,\"sleepEndTimestampGMT\":1772690400000},\"sleepLevels\":[{\"startGMT\":\"2026-03-04T23:00:00.0\",\"endGMT\":\"2026-03-05T01:00:00.0\",\"activityLevel\":1.0},{\"startGMT\":\"2026-03-05T01:00:00.0\",\"endGMT\":\"2026-03-05T06:00:00.0\",\"activityLevel\":0.0}]}";
         String fases = "[[-60,60,1],[60,360,0]]", andar = "[{\"startGMT\":\"2026-03-05T08:00:00.0\",\"steps\":120}]";
@@ -123,7 +143,7 @@ public class ProvaExtras {
             {s + "?a=b&ticket=ST-1&c=d", "[ST-1, " + s + "?a=b&c=d]"},
             {s + "?ticket=ST-1&c=d%20e", "[ST-1, " + s + "?c=d%20e]"},
             {"https://sso.garmin.com/sso/embed?ticket=ST-9_x", "[ST-9_x, https://sso.garmin.com/sso/embed]"},
-            {Extras.pagina(true), "null"}, {Extras.pagina(false), "null"}, {Extras.RESERVA, "null"}, {"https://connect.garmin.com/app?ticket=ST-7-z-cas", "[ST-7-z-cas, https://connect.garmin.com/app]"}, {s, "null"}, {s + "?ticket=", "null"}, {s + "?ticket=TGT-1", "null"}, {s + "?outroticket=ST-1", "null"}, {null, "null"}, {"", "null"}, {"about:blank", "null"},
+            {Extras.pagina(true), "null"}, {Extras.pagina(false), "null"}, {Extras.reserva(), "null"}, {"https://connect.garmin.com/app?ticket=ST-7-z-cas", "[ST-7-z-cas, https://connect.garmin.com/app]"}, {s, "null"}, {s + "?ticket=", "null"}, {s + "?ticket=TGT-1", "null"}, {s + "?outroticket=ST-1", "null"}, {null, "null"}, {"", "null"}, {"about:blank", "null"},
             {"https://sso.garmin.com/?service=https%3A%2F%2Fx.garmin.com%3Fticket%3DST-1", "null"},
             {"https://sso.garmin.com/#?ticket=ST-1", "null"},
             {"http://sso.garmin.com/?ticket=ST-1", "null"}, {"https://evilgarmin.com/?ticket=ST-1", "null"}, {"https://garmin.com.evil.com/?ticket=ST-1", "null"},
@@ -136,7 +156,7 @@ public class ProvaExtras {
 
         ver("página clara", Extras.pagina(true), "https://sso.garmin.com/mobile/sso/pt_PT/sign-in?clientId=GCM_ANDROID_LIGHT&service=https%3A%2F%2Fmobile.integration.garmin.com%2Fgcm%2Fandroid");
         ver("página escura", Extras.pagina(false), "https://sso.garmin.com/mobile/sso/pt_PT/sign-in?clientId=GCM_ANDROID_DARK&service=https%3A%2F%2Fmobile.integration.garmin.com%2Fgcm%2Fandroid");
-        ver("página de reserva", Extras.RESERVA, "https://sso.garmin.com/portal/sso/pt-PT/sign-in?clientId=GarminConnect&service=https%3A%2F%2Fconnect.garmin.com%2Fapp");
+        ver("página de reserva", Extras.reserva(), "https://sso.garmin.com/portal/sso/pt-PT/sign-in?clientId=GarminConnect&service=https%3A%2F%2Fconnect.garmin.com%2Fapp");
 
         // The messages from the phone page.
         Object[][] recados = {
@@ -195,6 +215,7 @@ public class ProvaExtras {
             v.pedidos.clear();
             ver("com " + codigo + " não insiste", falha(() -> Extras.entrar(v, "ST-6", s)) + " " + v.pedidos.size(), codigo + " limite 1");
         }
+        semLigacao();
         moradas();
         System.out.println(certos + " certos, " + falhas + " falhas");
     }

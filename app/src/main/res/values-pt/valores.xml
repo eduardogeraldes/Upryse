@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nome_widget">Stryde: recuperação</string>
+    <string name="sono">Sono</string>
+    <string name="fc">FC repouso</string>
+    <string name="bateria">Bateria</string>
+    <string name="entrar_titulo">Entrar na conta Garmin</string>
+</resources>

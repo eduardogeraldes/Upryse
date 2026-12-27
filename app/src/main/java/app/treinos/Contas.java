@@ -72,30 +72,30 @@ final class Contas {
 
     static String horas(double h) {
         long minutos = Math.round(h * 60);
-        return minutos / 60 + " h " + (minutos % 60 < 10 ? "0" : "") + minutos % 60;
+        return Lingua.t("{0} h {1}", minutos / 60, (minutos % 60 < 10 ? "0" : "") + minutos % 60);
     }
 
     private static long inteiro(double v) {
         return (long) J.arredondar(v, 0);
     }
 
-    /** Compares last night with your normal. Uses only data from today or yesterday. */
+    /** Compares last night with your normal. Uses only data from today or yesterday. The name also tells the page which one it is, so it is translated only when shown. */
     static JSONArray sinais(JSONObject dias, LocalDate hoje) {
         JSONArray saida = new JSONArray();
         Double hrv = ultimo(dias, hoje, "hrv"), minimo = ultimo(dias, hoje, "hrv_min"), media = normal(dias, hoje, "hrv");
         if (hrv != null && (minimo != null || media != null)) {
             double limite = minimo != null ? minimo : media * 0.9;
-            saida.put(J.obj("nome", "HRV", "bom", hrv >= limite, "texto", inteiro(hrv) + " ms; o teu normal começa em " + inteiro(limite) + " ms"));
+            saida.put(J.obj("nome", "HRV", "bom", hrv >= limite, "texto", Lingua.t("{0} ms; o teu normal começa em {1} ms", inteiro(hrv), inteiro(limite))));
         }
         Double fc = ultimo(dias, hoje, "fc_repouso");
         media = normal(dias, hoje, "fc_repouso");
         if (fc != null && media != null)
-            saida.put(J.obj("nome", "FC em repouso", "bom", fc <= media + 3, "texto", inteiro(fc) + " bpm; a tua média é " + inteiro(media) + " bpm"));
+            saida.put(J.obj("nome", "FC em repouso", "bom", fc <= media + 3, "texto", Lingua.t("{0} bpm; a tua média é {1} bpm", inteiro(fc), inteiro(media))));
         Double nota = ultimo(dias, hoje, "sono_nota"), horas = ultimo(dias, hoje, "sono");
         if (nota != null || horas != null) {
             List<String> partes = new ArrayList<>();
-            if (horas != null) partes.add(horas(horas) + " min");
-            if (nota != null) partes.add("nota " + inteiro(nota) + " em 100");
+            if (horas != null) partes.add(Lingua.t("{0} min|horas", horas(horas)));
+            if (nota != null) partes.add(Lingua.t("nota {0} em 100", inteiro(nota)));
             saida.put(J.obj("nome", "Sono", "bom", (nota == null || nota >= 70) && (horas == null || horas >= 6), "texto", String.join("; ", partes)));
         }
         return saida;
@@ -186,7 +186,7 @@ final class Contas {
     }
 
     static String nivel(double nota) {
-        return nota >= 85 ? "Em grande forma" : nota >= 65 ? "Pronto para treinar" : nota >= 40 ? "Vai com calma" : "Dia de recuperar";
+        return nota >= 85 ? Lingua.t("Em grande forma") : nota >= 65 ? Lingua.t("Pronto para treinar") : nota >= 40 ? Lingua.t("Vai com calma") : Lingua.t("Dia de recuperar");
     }
 
     /** "Readiness 78: ready to train", or null while there is no score for today. */
@@ -195,7 +195,7 @@ final class Contas {
         JSONObject u = p == null || p.length() == 0 ? null : p.optJSONObject(p.length() - 1);
         if (u == null || !u.has("nota") || !hoje.toString().equals(u.optString("dia"))) return null;
         String nivel = nivel(u.optDouble("nota"));
-        return "Prontidão " + inteiro(u.optDouble("nota")) + ": " + nivel.substring(0, 1).toLowerCase(java.util.Locale.ROOT) + nivel.substring(1);
+        return Lingua.t("Prontidão {0}: {1}", inteiro(u.optDouble("nota")), nivel.substring(0, 1).toLowerCase(java.util.Locale.ROOT) + nivel.substring(1));
     }
 
     /** What the screen shows from Garmin. */

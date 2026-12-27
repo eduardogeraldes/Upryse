@@ -483,6 +483,67 @@ final class NaConta {
         }
     }
 
+    /** The sign-in window with the app in English. With real, Garmin's two actual pages; the phone needs a network. */
+    void emIngles(boolean real) throws Exception {
+        Rede verdadeira = Dados.rede;
+        Dados.rede = s;
+        Application app = (Application) c.getApplicationContext();
+        app.registerActivityLifecycleCallbacks(olho);
+        Lingua.mudar(c, Lingua.EN);
+        try {
+            Conta.sair(c);
+            Entrar e = (Entrar) t.startActivitySync(new Intent(c, Entrar.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+            String[] fechar = new String[1];
+            t.runOnMainSync(() -> fechar[0] = e.getTitle() + " / " + e.findViewById(R.id.fechar).getContentDescription() + " / " + ((TextView) e.findViewById(R.id.outra)).getText());
+            t.ver("os textos da janela", fechar[0].equals("Sign in to Garmin / Close / Try again") && rotulo(e, R.id.titulo).equals("Sign in to Garmin") && rotulo(e, R.id.nota).equals("This page is Garmin’s. The app does not see your password.") && rotulo(e, R.id.mudar).equals("Not working? Use Garmin’s other page"), fechar[0] + " / " + rotulo(e, R.id.nota) + " / " + rotulo(e, R.id.mudar));
+            if (real) {
+                for (String parte : new String[] {"/mobile/sso/en-US/", "/portal/sso/en-US/"}) { // the app asks for en_US in the first one, and the page itself changes it
+                    emendarEmulador(e);
+                    boolean abriu = esperar(180, () -> pagina(e) != null && t.js(pagina(e), "document.querySelectorAll('input[type=password]').length").equals("1"));
+                    Thread.sleep(3000);
+                    String texto = t.js(pagina(e), "document.body.innerText").replaceAll("\\s*\n\\s*", " | ");
+                    t.ver("a página da Garmin abre em inglês, " + parte, abriu && painel(e).isEmpty() && endereco(e).contains(parte) && texto.matches("(?is).*sign in.*") && !texto.matches("(?is).*(palavra-passe|sessão).*"),
+                            (abriu ? "abriu" : "NÃO ABRIU") + " em " + Registo.endereco(endereco(e)) + " " + painel(e) + " " + texto);
+                    foto("real-en" + parte.split("/")[1]);
+                    t.runOnMainSync(() -> e.findViewById(R.id.mudar).performClick());
+                }
+            } else {
+                esperar(120, () -> painel(e).contains("[Tentar outra vez]")); // the test phone cannot reach Garmin
+                t.ver("página que não abre", painel(e).startsWith("Could not open Garmin’s page. Check your internet connection and try again."), painel(e));
+                fingirRecado(e, "SESSION_EXPIRED", new JSONObject());
+                esperar(30, () -> !caixa(e).isEmpty());
+                t.ver("se a página expirar", caixa(e).equals("It took too long and Garmin asks you to start again. [OK]"), caixa(e));
+                esperar(120, () -> painel(e).contains("[Tentar outra vez]"));
+                fingirRecado(e, "COMMUNICATION", conversa("ERROR", ""));
+                esperar(30, () -> caixa(e).startsWith("Garmin did not"));
+                t.ver("palavra-passe errada", caixa(e).equals("Garmin did not accept it. Check your email and password. [OK] [Use the other page]"), caixa(e));
+                t.runOnMainSync(() -> e.aviso.getButton(android.app.AlertDialog.BUTTON_NEUTRAL).performClick());
+                t.ver("a outra página", esperar(30, () -> endereco(e).equals(Extras.reserva())) && endereco(e).contains("/en-US/") && rotulo(e, R.id.mudar).equals("Back to the first page"), endereco(e) + " " + rotulo(e, R.id.mudar));
+                esperar(120, () -> painel(e).contains("[Tentar outra vez]"));
+                String[] frases = {"Garmin did not let the app connect to your account. Step 1, error 401 (invalid_client, invalid_grant, invalid_client).", "Garmin is limiting sign-ins. Try again in a few hours. Step 1, error 429.", "Garmin is having problems. Try again later. Step 1, error 503."};
+                int[] codigos = {0, 429, 503};
+                for (int i = 0; i < 3; i++) {
+                    s.codigoEnviar = codigos[i];
+                    String certa = frases[i] + " [Tentar outra vez]";
+                    fingirRecado(e, "USER_AUTHENTICATED", bilhete(false));
+                    esperar(60, () -> painel(e).equals(certa));
+                    t.ver("bilhete recusado, " + codigos[i], painel(e).equals(certa), painel(e));
+                    foto("entrar-en-" + codigos[i]);
+                }
+                s.codigoEnviar = 0;
+                s.avaria = new java.net.UnknownHostException();
+                fingirRecado(e, "USER_AUTHENTICATED", bilhete(true));
+                esperar(60, () -> painel(e).startsWith("No connection"));
+                t.ver("sem rede", painel(e).equals("No connection to Garmin. Try again. [Tentar outra vez]"), painel(e));
+                s.avaria = null;
+            }
+            t.runOnMainSync(e::finish);
+        } finally {
+            Dados.rede = verdadeira;
+            app.unregisterActivityLifecycleCallbacks(olho);
+        }
+    }
+
     private void entrada() throws Exception {
         js("abreM('stress'); 1");
         t.ver("sem conta há um convite", js("document.getElementById('pagina').innerText").contains("Ver o stress hora a hora"), true);
@@ -544,7 +605,7 @@ final class NaConta {
         fingirRecado(e, "COMMUNICATION", conversa("ERROR", ""));
         esperar(30, () -> caixa(e).startsWith("A Garmin não aceitou"));
         t.runOnMainSync(() -> e.aviso.getButton(android.app.AlertDialog.BUTTON_NEUTRAL).performClick());
-        t.ver("o aviso de erro leva à outra página", esperar(30, () -> endereco(e).equals(Extras.RESERVA)) && rotulo(e, R.id.mudar).equals("Voltar à primeira página"), endereco(e));
+        t.ver("o aviso de erro leva à outra página", esperar(30, () -> endereco(e).equals(Extras.reserva())) && rotulo(e, R.id.mudar).equals("Voltar à primeira página"), endereco(e));
         esperar(120, () -> painel(e).contains("[Tentar outra vez]"));
         fingir(e, endereco(false));
         esperar(60, () -> painel(e).contains("Passo 1"));

@@ -28,7 +28,7 @@ import org.json.JSONTokener;
 public class NoTelemovel extends Instrumentation {
     private final Bundle resultado = new Bundle();
     private int falhas, n;
-    private String ecra; // "nao" skips the screen; "simples" only checks that the page engine works; "conta", "janela" and "real" are the Garmin account connection; "registo-…" are the workouts logged in the app
+    private String ecra; // "nao" skips the screen; "simples" only checks that the page engine works; "conta", "janela", "ingles" and "real" are the Garmin account connection; "registo-…" are the workouts logged in the app; "lingua-…" is its language
 
     @Override
     public void onCreate(Bundle args) {
@@ -48,12 +48,16 @@ public class NoTelemovel extends Instrumentation {
     public void onStart() {
         super.onStart();
         try {
+            // The other tests read the texts in Portuguese, whatever language the phone is in. Over an older version, the app has to get there by itself.
+            runOnMainSync(() -> {}); // the app is still starting on its own thread, and that is where it settles on a language
+            if (!ecra.startsWith("lingua-") && !ecra.equals("registo-igual")) Lingua.mudar(getTargetContext(), Lingua.PT);
             if (ecra.equals("simples")) motor();
             else if (ecra.startsWith("aviso-")) permissao(getTargetContext(), ecra.substring(6));
             else if (ecra.startsWith("registo-")) {
                 List<String> pedidos = new ArrayList<>();
                 new NoRegisto(this, getTargetContext(), rede(respostas(), pedidos), pedidos).correr(ecra.substring(8));
-            } else if (ecra.equals("conta") || ecra.equals("janela") || ecra.equals("real")) conta(getTargetContext());
+            } else if (ecra.startsWith("lingua-")) new NaLingua(this, getTargetContext(), rede(respostas(), new ArrayList<>())).correr(ecra.substring(7));
+            else if (ecra.equals("conta") || ecra.equals("janela") || ecra.startsWith("ingles") || ecra.equals("real")) conta(getTargetContext());
             else testar(getTargetContext());
         } catch (Throwable erro) {
             falhas++;
@@ -75,6 +79,7 @@ public class NoTelemovel extends Instrumentation {
         Chaves.guardar(c, Chaves.LYFTA, "L");
         NaConta n = new NaConta(this, c, rede(respostas, new ArrayList<>()), respostas);
         if (ecra.equals("conta")) n.contas();
+        else if (ecra.startsWith("ingles")) n.emIngles(ecra.equals("ingles-real"));
         else n.janela(ecra.equals("real"));
     }
 

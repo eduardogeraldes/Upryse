@@ -55,6 +55,10 @@ public class ProvaMeus {
         return p;
     }
 
+    static void apagarPastas() {
+        PASTAS.forEach(ProvaMeus::apagar);
+    }
+
     private static void apagar(File f) {
         File[] l = f.listFiles();
         if (l != null) for (File x : l) apagar(x);
@@ -367,7 +371,7 @@ public class ProvaMeus {
         relogio();
         juntar();
         relatorio();
-        PASTAS.forEach(ProvaMeus::apagar);
+        apagarPastas();
         System.out.println(certos + " certos, " + falhas + " falhas");
     }
 }

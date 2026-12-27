@@ -5,10 +5,14 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.HttpURLConnection;
+import java.net.SocketException;
+import java.net.SocketTimeoutException;
 import java.net.URL;
+import java.net.UnknownHostException;
 import java.nio.charset.StandardCharsets;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import javax.net.ssl.SSLException;
 import org.json.JSONException;
 import org.json.JSONTokener;
 
@@ -95,6 +99,11 @@ interface Rede {
         byte[] b = new byte[16384];
         for (int n; (n = e.read(b)) > 0; ) s.write(b, 0, n);
         return s.toByteArray();
+    }
+
+    /** No internet, or a network that gets in the way of secure connections, such as public Wi-Fi that still wants a sign-in of its own. */
+    static boolean semLigacao(Exception erro) {
+        return erro instanceof UnknownHostException || erro instanceof SocketException || erro instanceof SocketTimeoutException || erro instanceof SSLException;
     }
 
     /** Makes a request; if the server says to slow down, waits and tries again. */

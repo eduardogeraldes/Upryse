@@ -1,19 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="nome">Stryde</string>
-    <string name="nome_widget">Stryde: recuperação</string>
-    <string name="vazio">–</string>
-    <string name="sono">Sono</string>
-    <string name="hrv">HRV</string>
-    <string name="fc">FC repouso</string>
-    <string name="bateria">Bateria</string>
-    <string name="entrar_titulo">Entrar na conta Garmin</string>
-    <string name="entrar_outra">Tentar outra vez</string>
-    <string name="entrar_fechar">Fechar</string>
-    <string name="entrar_nota">Esta página é da Garmin. A app não vê a tua palavra-passe.</string>
-    <string name="entrar_reserva">Não funciona? Usa a outra página da Garmin</string>
-    <string name="entrar_primeira">Voltar à primeira página</string>
-    <string name="entrar_mudar">Usar outra página</string>
+    <string translatable="false" name="nome">Stryde</string>
+    <string translatable="false" name="vazio">–</string>
+    <string translatable="false" name="hrv">HRV</string>
+    <!-- Only what Android shows by itself, such as the list of widgets, in the phone's language. All the rest is in assets/en.json. -->
+    <string name="nome_widget">Stryde: recovery</string>
+    <string name="sono">Sleep</string>
+    <string name="fc">Resting HR</string>
+    <string name="bateria">Body Battery</string>
+    <string name="entrar_titulo">Sign in to Garmin</string>
     <color name="fundo">#F7F7F6</color>
     <color name="cartao">#FFFFFF</color>
     <color name="texto">#191919</color>

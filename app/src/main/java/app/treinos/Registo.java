@@ -59,10 +59,10 @@ final class Registo {
         String onde = endereco(url);
         try {
             byte[] b = p.fazer();
-            juntar(onde + (b.length < 3 ? " → vazio" : " → certo"), b.length < 3 ? "" : ", " + Math.max(1, b.length / 1024) + " KB");
+            juntar(onde + " → " + (b.length < 3 ? Lingua.t("vazio") : Lingua.t("certo")), b.length < 3 ? "" : ", " + Math.max(1, b.length / 1024) + " KB");
             return b;
         } catch (IOException | RuntimeException erro) {
-            juntar(onde + " → " + (erro instanceof Rede.ErroHttp e ? "erro " + e.codigo + (e.motivo == null ? "" : " " + e.motivo) : erro.getClass().getSimpleName()), "");
+            juntar(onde + " → " + (erro instanceof Rede.ErroHttp e ? Lingua.t("erro {0}", e.codigo) + (e.motivo == null ? "" : " " + e.motivo) : erro.getClass().getSimpleName()), "");
             throw erro;
         }
     }
@@ -70,8 +70,8 @@ final class Registo {
     /** The address with nothing that identifies anyone: only the path is left, without the account name, workout numbers and dates. */
     static String endereco(String url) {
         return url.replaceFirst("^https://", "").replaceFirst("[?#].*", "")
-                .replaceAll("/(dailySleepData|dailySummaryChart|racepredictions/daily)/[^/]+", "/$1/(conta)")
-                .replaceAll("/\\d{4}-\\d\\d-\\d\\d(?=/|$)", "/(dia)").replaceAll("/\\d+(?=/|$)", "/(número)");
+                .replaceAll("/(dailySleepData|dailySummaryChart|racepredictions/daily)/[^/]+", "/$1/(" + Lingua.t("conta") + ")")
+                .replaceAll("/\\d{4}-\\d\\d-\\d\\d(?=/|$)", "/(" + Lingua.t("dia") + ")").replaceAll("/\\d+(?=/|$)", "/(" + Lingua.t("número") + ")");
     }
 
     static void nota(String texto) {
@@ -79,20 +79,20 @@ final class Registo {
     }
 
     /** An error of the app itself. The type and the place are kept; the message is not, because it may carry data. */
-    static void erro(String onde, Throwable erro) {
-        android.util.Log.w("Treinos", onde, erro);
-        String sitio = "";
+    static void erro(String onde, Throwable erro, Object... valores) {
+        String frase = Lingua.t(onde, valores), tipo = erro.getClass().getSimpleName(), sitio = null;
+        android.util.Log.w("Treinos", frase, erro);
         for (StackTraceElement e : erro.getStackTrace()) if (e.getClassName().startsWith("app.treinos.")) {
-            sitio = " em " + e.getFileName() + ":" + e.getLineNumber();
+            sitio = e.getFileName() + ":" + e.getLineNumber();
             break;
         }
-        juntar("! " + onde + ": " + erro.getClass().getSimpleName() + sitio, "");
+        juntar(sitio == null ? "! " + frase + ": " + tipo : Lingua.t("! {0}: {1} em {2}", frase, tipo, sitio), "");
     }
 
     /** An error of the page, without whatever is in quotes. */
     static void daPagina(String mensagem, int linha) {
         String limpa = mensagem.replaceAll("(?s)([\"'`])(?:(?!\\1).)*\\1?", "$1…$1"); // it may be the name of an exercise
-        juntar("! página, linha " + linha + ": " + limpa.substring(0, Math.min(160, limpa.length())), "");
+        juntar(Lingua.t("! página, linha {0}: {1}", linha, limpa.substring(0, Math.min(160, limpa.length()))), "");
     }
 
     private static synchronized void juntar(String chave, String tamanho) {
@@ -130,28 +130,40 @@ final class Registo {
         File pasta = c.getFilesDir();
         JSONObject estado = Dados.objeto(new File(pasta, Dados.ESTADO)), garmin = Dados.objeto(new File(pasta, Dados.GARMIN)), conta = Conta.estado(c);
         StringBuilder s = new StringBuilder();
-        s.append("Relatório: ").append(c.getString(R.string.nome)).append(' ').append(Dados.versao(c)).append('\n')
-                .append("Telemóvel: ").append(Build.MANUFACTURER).append(' ').append(Build.MODEL).append(", Android ").append(Build.VERSION.RELEASE)
-                .append(", motor de páginas ").append(motor == null ? "?" : motor.versionName).append('\n')
-                .append("Garmin: chave ").append(Chaves.existe(c, Chaves.GARMIN) ? "sim" : "não").append(", conta ")
-                .append(conta.optBoolean("ligada") ? "ligada" : conta.optBoolean("recusada") ? "recusada" : "não").append(conta.isNull("pausa") ? "" : ", em pausa até às " + conta.optString("pausa")).append('\n')
-                .append("Lyfta: chave ").append(Chaves.existe(c, Chaves.LYFTA) ? "sim" : "não").append('\n')
-                .append("Aviso de manhã: ").append(Dados.opcoes(c).getBoolean("aviso", false) ? Trabalho.podeAvisar(c) ? "ligado" : "bloqueado pelo Android" : "desligado").append('\n')
-                .append("Dados de ").append(hora(estado.optLong("quando"))).append(", última tentativa ").append(hora(estado.optLong("tentou"))).append('\n');
-        JSONArray avisos = estado.optJSONArray("avisos");
-        for (int i = 0; avisos != null && i < avisos.length(); i++) s.append("Aviso: ").append(avisos.optString(i)).append('\n');
-        s.append("Dias com cada coisa: ").append(contar(garmin.optJSONObject("dias"))).append('\n')
-                .append("Atividades: ").append(garmin.optJSONObject("atividades") == null ? 0 : garmin.optJSONObject("atividades").length())
-                .append(", treinos do Lyfta: ").append(quantos(new File(pasta, Dados.LYFTA))).append(", juntos: ").append(quantos(new File(pasta, Dados.SESSOES))).append("\n\n");
+        linha(s, Lingua.t("Relatório: {0} {1}", c.getString(R.string.nome), Dados.versao(c)));
+        linha(s, Lingua.t("Telemóvel: {0} {1}, Android {2}, motor de páginas {3}", Build.MANUFACTURER, Build.MODEL, Build.VERSION.RELEASE, motor == null ? "?" : motor.versionName));
+        linha(s, Lingua.t("Garmin: chave {0}, conta {1}", simOuNao(Chaves.existe(c, Chaves.GARMIN)), conta.optBoolean("ligada") ? Lingua.t("ligada") : conta.optBoolean("recusada") ? Lingua.t("recusada") : Lingua.t("não"))
+                + (conta.isNull("pausa") ? "" : ", " + Lingua.t("em pausa até às {0}", conta.optString("pausa"))));
+        linha(s, Lingua.t("Lyfta: chave {0}", simOuNao(Chaves.existe(c, Chaves.LYFTA))));
+        linha(s, Lingua.t("Aviso de manhã: {0}", Dados.opcoes(c).getBoolean("aviso", false) && !Trabalho.podeAvisar(c) ? Lingua.t("bloqueado pelo Android") : ligado(Dados.opcoes(c).getBoolean("aviso", false))));
+        linha(s, Lingua.t("Dados de {0}, última tentativa {1}", hora(estado.optLong("quando")), hora(estado.optLong("tentou"))));
+        JSONArray avisos = Dados.avisos(estado);
+        for (int i = 0; i < avisos.length(); i++) linha(s, Lingua.t("Aviso: {0}", avisos.optString(i)));
+        linha(s, Lingua.t("Dias com cada coisa: {0}", contar(garmin.optJSONObject("dias"))));
+        linha(s, Lingua.t("Atividades: {0}, treinos do Lyfta: {1}, juntos: {2}", garmin.optJSONObject("atividades") == null ? 0 : garmin.optJSONObject("atividades").length(),
+                quantos(new File(pasta, Dados.LYFTA)), quantos(new File(pasta, Dados.SESSOES))));
         boolean registo = Dados.opcoes(c).getBoolean("registo", false);
         int meus = quantos(new File(pasta, Meus.TREINOS));
-        if (registo || meus != 0) s.insert(s.length() - 1, "Registo na app: " + (registo ? "ligado" : "desligado") + ", treinos: " + meus + ", juntos: " + quantos(new File(pasta, Meus.SESSOES)) + "\n");
+        if (registo || meus != 0) linha(s, Lingua.t("Registo na app: {0}, treinos: {1}, juntos: {2}", ligado(registo), meus, quantos(new File(pasta, Meus.SESSOES))));
         String agora = texto();
-        return s.append(agora.isEmpty() ? "Da última vez que a app esteve aberta:\n" + Dados.ler(new File(pasta, FICHEIRO), "nada") : agora).toString().trim() + "\n";
+        s.append('\n').append(agora.isEmpty() ? Lingua.t("Da última vez que a app esteve aberta:") + "\n" + Dados.ler(new File(pasta, FICHEIRO), Lingua.t("nada")) : agora);
+        return s.toString().trim() + "\n";
+    }
+
+    private static void linha(StringBuilder s, String texto) {
+        s.append(texto).append('\n');
+    }
+
+    private static String simOuNao(boolean sim) {
+        return sim ? Lingua.t("sim") : Lingua.t("não");
+    }
+
+    private static String ligado(boolean sim) {
+        return sim ? Lingua.t("ligado") : Lingua.t("desligado");
     }
 
     private static String hora(long t) {
-        return t <= 0 ? "nunca" : Instant.ofEpochMilli(t).atZone(ZoneId.systemDefault()).format(DateTimeFormatter.ofPattern("dd/MM HH:mm", Locale.ROOT));
+        return t <= 0 ? Lingua.t("nunca") : Instant.ofEpochMilli(t).atZone(ZoneId.systemDefault()).format(DateTimeFormatter.ofPattern(Lingua.t("dd/MM HH:mm"), Locale.ROOT));
     }
 
     private static int quantos(File f) {
@@ -172,6 +184,6 @@ final class Registo {
                 if (!d.isNull(nome)) n.merge(nome, 1, Integer::sum);
             }
         }
-        return n.isEmpty() ? "nenhum" : n.toString().replaceAll("[{}]", "").replace('=', ' ');
+        return n.isEmpty() ? Lingua.t("nenhum") : n.toString().replaceAll("[{}]", "").replace('=', ' ');
     }
 }

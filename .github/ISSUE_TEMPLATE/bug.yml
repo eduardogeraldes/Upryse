@@ -17,5 +17,5 @@ body:
     id: report
     attributes:
       label: Report from the app
-      description: In the app, Definições › Copiar relatório (Settings › Copy report). It has no keys, names or values of yours.
+      description: In the app, Settings › Copy report. It has no keys, names or values of yours.
       render: text

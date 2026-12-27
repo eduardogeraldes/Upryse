@@ -30,12 +30,12 @@ final class Meus {
     static final int MAX_COPIA = 5_000_000; // enough for more than ten years of workouts
     private static final int MAX_TREINO = 200_000, MAX_SERIES = 300;
     private static final long DIA = 86_400_000L, ANO_2000 = 946_684_800_000L;
-    private static final String ILEGIVEL = "Não consegui ler este treino.";
+    private static final String ILEGIVEL = Lingua.n("Não consegui ler este treino.");
 
     /** What is wrong with a workout, in a sentence to show. */
     static final class Recusado extends Exception {
-        Recusado(String frase) {
-            super(frase);
+        Recusado(String frase, Object... valores) {
+            super(Lingua.t(frase, valores));
         }
     }
 
@@ -77,16 +77,18 @@ final class Meus {
             Double peso = numero(s, "peso"), reps = numero(s, "reps"), quando = numero(s, "quando"), rir = numero(s, "rir");
             if (nome.isEmpty()) throw new Recusado("Falta o nome de um exercício.");
             if (nome.length() > 120) throw new Recusado("Há um exercício com o nome comprido demais.");
-            if (peso == null || peso < 0 || peso > 1500) throw new Recusado("O peso em «" + nome + "» não está certo.");
-            if (reps == null || reps < 1 || reps > 1000 || reps != Math.rint(reps)) throw new Recusado("As repetições em «" + nome + "» não estão certas.");
-            if (rir == null ? !s.isNull("rir") : rir < 0 || rir > 10) throw new Recusado("As repetições que ainda fazias em «" + nome + "» têm de ser de 0 a 10.");
+            if (peso == null || peso < 0 || peso > 1500) throw new Recusado("O peso em «{0}» não está certo.", nome);
+            if (reps == null || reps < 1 || reps > 1000 || reps != Math.rint(reps)) throw new Recusado("As repetições em «{0}» não estão certas.", nome);
+            if (rir == null ? !s.isNull("rir") : rir < 0 || rir > 10) throw new Recusado("As repetições que ainda fazias em «{0}» têm de ser de 0 a 10.", nome);
             boolean sabe = quando != null && quando >= ANO_2000 && quando <= agora + DIA;
             if (sabe && quando - inicio <= DIA) ultima = Math.max(ultima, quando);
             certas.put(J.obj("exercicio", nome, "peso", peso, "reps", reps.intValue(), "rir", rir == null ? JSONObject.NULL : rir, "quando", sabe ? (Object) quando.longValue() : JSONObject.NULL));
         }
         // A workout left open from one day to the next ended at its last set.
         if (fim == null || fim < inicio || fim - inicio > DIA) fim = ultima;
-        return J.obj("id", id, "titulo", titulo.isEmpty() ? "Treino" : titulo, "inicio", inicio.longValue(), "fim", fim.longValue(), "series", certas, "fuso", fuso);
+        // The page turns the names of the exercises it knows into the language the app is in. Without this, they are in Portuguese.
+        String lingua = Lingua.EN.equals(texto(o.opt("lingua"))) ? Lingua.EN : null;
+        return J.obj("id", id, "titulo", titulo.isEmpty() ? Lingua.t("Treino") : titulo, "inicio", inicio.longValue(), "fim", fim.longValue(), "series", certas, "fuso", fuso, "lingua", lingua);
     }
 
     // ---------- Files ----------
@@ -102,7 +104,7 @@ final class Meus {
         try {
             return lista(Dados.ler(new File(pasta, TREINOS), "[]"));
         } catch (JSONException erro) {
-            Registo.nota("! treinos da app ilegíveis"); // without the error, which carries the text of the file
+            Registo.nota(Lingua.t("! treinos da app ilegíveis")); // without the error, which carries the text of the file
             return new ArrayList<>();
         }
     }
@@ -118,7 +120,7 @@ final class Meus {
         try {
             return lista(texto);
         } catch (JSONException erro) {
-            Registo.nota("! treinos da app ilegíveis"); // without the error, which carries the text of the file
+            Registo.nota(Lingua.t("! treinos da app ilegíveis")); // without the error, which carries the text of the file
             if (!f.renameTo(new File(pasta, "meus-estragado-" + System.currentTimeMillis() + ".json"))) throw new IOException("não consegui pôr de lado o ficheiro estragado");
             return new ArrayList<>();
         }
@@ -132,7 +134,7 @@ final class Meus {
     /** Saves a workout, or replaces the one with the same number. Returns empty text, or what is wrong. */
     static synchronized String guardar(File pasta, String json) {
         try {
-            if (json == null || json.length() > MAX_TREINO) return json == null ? ILEGIVEL : "Este treino é grande demais.";
+            if (json == null || json.length() > MAX_TREINO) return json == null ? Lingua.t(ILEGIVEL) : Lingua.t("Este treino é grande demais.");
             JSONObject novo = limpo(new JSONTokener(json).nextValue(), System.currentTimeMillis());
             String id = novo.optString("id"), fuso = null;
             List<JSONObject> l = paraMudar(pasta);
@@ -151,10 +153,10 @@ final class Meus {
         } catch (Recusado erro) {
             return erro.getMessage();
         } catch (JSONException | StackOverflowError erro) {
-            return ILEGIVEL;
+            return Lingua.t(ILEGIVEL);
         } catch (IOException erro) {
             Registo.erro("treino por guardar", erro);
-            return "Não consegui guardar o treino. Vê se o telemóvel ainda tem espaço.";
+            return Lingua.t("Não consegui guardar o treino. Vê se o telemóvel ainda tem espaço.");
         }
     }
 
@@ -200,7 +202,7 @@ final class Meus {
     }
 
     private static String quantos(int n) {
-        return n == 1 ? "1 treino" : n + " treinos";
+        return n == 1 ? Lingua.t("1 treino") : Lingua.t("{0} treinos", n);
     }
 
     static String guardarEm(Context c, Uri onde) {
@@ -210,9 +212,9 @@ final class Meus {
             s.write(copia(c.getFilesDir(), c.getString(R.string.nome)).getBytes(StandardCharsets.UTF_8));
         } catch (IOException | RuntimeException erro) { // each file app fails in its own way
             Registo.erro("cópia por guardar", erro);
-            return "Não consegui guardar a cópia. Experimenta noutra pasta.";
+            return Lingua.t("Não consegui guardar a cópia. Experimenta noutra pasta.");
         }
-        return "Cópia guardada, com " + quantos(n) + ".";
+        return Lingua.t("Cópia guardada, com {0}.", quantos(n));
     }
 
     static String reporDe(Context c, Uri de) {
@@ -221,7 +223,7 @@ final class Meus {
             return repor(c.getFilesDir(), e);
         } catch (IOException | RuntimeException erro) {
             Registo.erro("cópia por ler", erro);
-            return "Não consegui ler o ficheiro. Não mudei nada.";
+            return Lingua.t("Não consegui ler o ficheiro. Não mudei nada.");
         }
     }
 
@@ -230,12 +232,12 @@ final class Meus {
         ByteArrayOutputStream lido = new ByteArrayOutputStream();
         byte[] parte = new byte[16_384];
         for (int n; (n = entrada.read(parte)) > 0; lido.write(parte, 0, n))
-            if (lido.size() + n > MAX_COPIA) return "Este ficheiro é grande demais para ser uma cópia dos teus treinos.";
+            if (lido.size() + n > MAX_COPIA) return Lingua.t("Este ficheiro é grande demais para ser uma cópia dos teus treinos.");
         List<JSONObject> novos = new ArrayList<>();
         int maus = 0;
         try {
             Object o = new JSONTokener(new String(lido.toByteArray(), StandardCharsets.UTF_8)).nextValue();
-            if (!((o instanceof JSONObject x ? x.opt("treinos") : o) instanceof JSONArray l)) return "Este ficheiro não é uma cópia dos teus treinos.";
+            if (!((o instanceof JSONObject x ? x.opt("treinos") : o) instanceof JSONArray l)) return Lingua.t("Este ficheiro não é uma cópia dos teus treinos.");
             for (int i = 0; i < l.length(); i++) {
                 try {
                     novos.add(limpo(l.opt(i), System.currentTimeMillis()));
@@ -244,7 +246,7 @@ final class Meus {
                 }
             }
         } catch (JSONException | StackOverflowError | OutOfMemoryError erro) {
-            return "Este ficheiro não é uma cópia dos teus treinos.";
+            return Lingua.t("Este ficheiro não é uma cópia dos teus treinos.");
         }
         int entraram = 0;
         synchronized (Meus.class) {
@@ -259,9 +261,9 @@ final class Meus {
             }
             if (entraram > 0) escrever(pasta, l);
         }
-        String resto = maus == 0 ? "" : " Não consegui ler " + quantos(maus) + ".";
-        if (entraram > 0) return (entraram == 1 ? "Entrou " : "Entraram ") + quantos(entraram) + "." + resto;
-        return (novos.isEmpty() ? maus == 0 ? "Esta cópia não tem treinos." : "" : "Estes treinos já cá estavam.").concat(resto).trim();
+        String resto = maus == 0 ? "" : " " + Lingua.t("Não consegui ler {0}.", quantos(maus));
+        if (entraram > 0) return (entraram == 1 ? Lingua.t("Entrou {0}.", quantos(1)) : Lingua.t("Entraram {0}.", quantos(entraram))) + resto;
+        return (novos.isEmpty() ? maus == 0 ? Lingua.t("Esta cópia não tem treinos.") : "" : Lingua.t("Estes treinos já cá estavam.")).concat(resto).trim();
     }
 
     // ---------- Watch ----------
@@ -277,7 +279,7 @@ final class Meus {
         Lyfta.Treino t = new Lyfta.Treino();
         String fuso = fuso(o.optString("fuso"));
         long inicio = o.optLong("inicio"), fim = Math.max(inicio, o.optLong("fim")), ultima = 0;
-        t.titulo = o.optString("titulo", "Treino");
+        t.titulo = o.optString("titulo", Lingua.t("Treino"));
         t.inicio = Instant.ofEpochMilli(inicio);
         t.zona = fuso == null ? null : ZoneId.of(fuso);
         t.meu = o;
@@ -388,7 +390,7 @@ final class Meus {
                 l.add(t);
             }
         } catch (JSONException | DateTimeException erro) {
-            Registo.nota("! treinos do Lyfta ilegíveis");
+            Registo.nota(Lingua.t("! treinos do Lyfta ilegíveis"));
         }
         return l;
     }

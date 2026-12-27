@@ -65,13 +65,13 @@ public final class Trabalho extends JobService {
         JSONObject dados = Dados.objeto(new File(c.getFilesDir(), Dados.GARMIN)), dias = dados.optJSONObject("dias");
         Double sono = J.num(dias, 4, hoje + ".sono");
         if (sono == null) return;
-        List<String> maus = new ArrayList<>(), numeros = new ArrayList<>();
-        for (JSONObject s : J.lista(Contas.sinais(dias, hoje))) if (!s.optBoolean("bom")) maus.add(s.optString("nome") + ": " + s.optString("texto"));
+        List<String> maus = new ArrayList<>();
+        for (JSONObject s : J.lista(Contas.sinais(dias, hoje))) if (!s.optBoolean("bom")) maus.add(Lingua.t(s.optString("nome")) + ": " + s.optString("texto"));
         Double hrv = J.num(dias, 0, hoje + ".hrv"), fc = J.num(dias, 0, hoje + ".fc_repouso");
-        if (hrv != null) numeros.add("HRV " + hrv.intValue() + " ms");
-        if (fc != null) numeros.add("FC em repouso " + fc.intValue() + " bpm");
-        String frase = Contas.frase(dados, hoje), texto = (frase == null ? "" : frase + ". ") + (maus.isEmpty() ? "Tudo dentro do normal. " + String.join(", ", numeros) : "Atenção. " + String.join(". ", maus));
-        mostrar(c, "Dormiste " + Contas.horas(sono), texto);
+        String numeros = hrv != null && fc != null ? Lingua.t("HRV {0} ms, FC em repouso {1} bpm", hrv.intValue(), fc.intValue())
+                : hrv != null ? "HRV " + hrv.intValue() + " ms" : fc != null ? Lingua.t("FC em repouso {0} bpm", fc.intValue()) : "";
+        String frase = Contas.frase(dados, hoje), texto = (frase == null ? "" : frase + ". ") + (maus.isEmpty() ? Lingua.t("Tudo dentro do normal.") + " " + numeros : Lingua.t("Atenção.") + " " + String.join(". ", maus));
+        mostrar(c, Lingua.t("Dormiste {0}", Contas.horas(sono)), texto);
         Dados.opcoes(c).edit().putString("avisado", hoje.toString()).apply();
     }
 
@@ -83,7 +83,7 @@ public final class Trabalho extends JobService {
     }
 
     static void criarCanal(Context c) {
-        c.getSystemService(NotificationManager.class).createNotificationChannel(new NotificationChannel(CANAL, "Aviso de manhã", NotificationManager.IMPORTANCE_DEFAULT));
+        c.getSystemService(NotificationManager.class).createNotificationChannel(new NotificationChannel(CANAL, Lingua.t("Aviso de manhã"), NotificationManager.IMPORTANCE_DEFAULT));
     }
 
     private static void mostrar(Context c, String titulo, String texto) {
@@ -96,7 +96,7 @@ public final class Trabalho extends JobService {
     static void confirmar(Context c) {
         if (!Dados.opcoes(c).getBoolean("por_confirmar", false) || !Dados.opcoes(c).getBoolean("aviso", false) || !podeAvisar(c)) return;
         Dados.opcoes(c).edit().putBoolean("por_confirmar", false).commit();
-        mostrar(c, "O aviso de manhã está ligado", "É aqui que te digo como dormiste e se estás pronto para treinar.");
+        mostrar(c, Lingua.t("O aviso de manhã está ligado"), Lingua.t("É aqui que te digo como dormiste e se estás pronto para treinar."));
     }
 
     static PendingIntent abrir(Context c) {

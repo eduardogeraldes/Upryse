@@ -50,7 +50,8 @@ public class ProvaContas {
         Rede rede = rede(respostas);
         pedidos = 0;
         JSONObject dados = new JSONObject();
-        List<String> avisos = new Garmin(rede, Garmin.entrar(rede, "k"), dados, hoje).atualizar(t -> {});
+        JSONArray avisos = new JSONArray();
+        for (JSONArray a : new Garmin(rede, Garmin.entrar(rede, "k"), dados, hoje).atualizar(t -> {})) avisos.put(Lingua.ler(a));
         int primeira = pedidos;
         dados = new JSONObject(dados.toString());
         new Garmin(rede, "acesso", dados, hoje).atualizar(t -> {});
@@ -77,7 +78,7 @@ public class ProvaContas {
             }
         }
         return new JSONObject().put("garmin", Contas.resumo(dados, hoje)).put("sessoes", sessoes).put("lyfta", Forca.resumo(lyfta, zona))
-                .put("avisos", new JSONArray(avisos)).put("pedidos", primeira).put("curvas", curvas).put("extras", extras);
+                .put("avisos", avisos).put("pedidos", primeira).put("curvas", curvas).put("extras", extras);
     }
 
     /** Always writes the same way: fields in alphabetical order, equal numbers written alike, one line for each item of the lists above. */

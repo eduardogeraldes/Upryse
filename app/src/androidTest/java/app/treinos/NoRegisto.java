@@ -376,11 +376,17 @@ final class NoRegisto {
 
     // ---------- Updating the app ----------
 
-    /** Installed over a version without logging: the screen gets the same data that version left in ecra.json. */
+    /** Installed over an older version: the screen gets the same data that version left in ecra.json. */
     private void igual() throws Exception {
         JSONObject antes = new JSONObject(Dados.ler(new File(c.getExternalFilesDir(null), "ecra.json"), "{}")), depois = ecra();
+        t.ver("quem já tinha a app continua em português", Lingua.atual().equals("pt"), Lingua.atual() + ", com o telemóvel em " + java.util.Locale.getDefault());
         t.ver("o registo vem desligado e vazio", depois.remove("registo").toString().equals("{\"ligado\":false,\"atual\":null,\"treinos\":[]}"), antes.remove("versao") + " para " + depois.remove("versao"));
-        t.ver("o resto vem igual", antes.length() > 8 && antes.toString().equals(depois.toString()), antes.length() + " campos, " + antes.toString().length() + " caracteres");
+        Object registo = antes.remove("registo"); // 1.5 did not have it
+        t.ver("e já era assim", registo == null || registo.toString().equals("{\"ligado\":false,\"atual\":null,\"treinos\":[]}"), registo);
+        java.util.Set<String> campos = new java.util.TreeSet<>(), mudou = new java.util.TreeSet<>();
+        for (JSONObject o : new JSONObject[] {antes, depois}) o.keys().forEachRemaining(campos::add);
+        for (String x : campos) if (!String.valueOf(antes.opt(x)).equals(String.valueOf(depois.opt(x)))) mudou.add(x);
+        t.ver("o resto vem igual", antes.length() > 8 && mudou.isEmpty() && antes.toString().equals(depois.toString()), campos + ", " + antes.toString().length() + " caracteres; mudou: " + mudou);
         Dados.atualizar(c, rede, x -> {});
         depois = ecra();
         for (String k : new String[] {"lyfta", "sessoes"}) t.ver("e depois de atualizar, " + k, antes.getJSONArray(k).length() > 0 && antes.getJSONArray(k).toString().equals(depois.getJSONArray(k).toString()), depois.getJSONArray(k).length());

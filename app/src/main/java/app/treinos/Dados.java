@@ -71,9 +71,9 @@ final class Dados {
         JSONObject estado = objeto(new File(c.getFilesDir(), ESTADO));
         String quando = estado.has("quando") ? Instant.ofEpochMilli(estado.optLong("quando")).atZone(ZoneId.systemDefault())
                 .format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm", Locale.ROOT)) : null;
-        JSONArray avisos = estado.optJSONArray("avisos");
+        JSONArray avisos = avisos(estado);
         boolean quer = opcoes(c).getBoolean("aviso", false), pode = Trabalho.podeAvisar(c);
-        JSONObject resto = J.obj("avisos", avisos == null ? new JSONArray() : avisos, "quando", quando, "nome", c.getString(R.string.nome), "versao", versao(c), "conta", Conta.estado(c),
+        JSONObject resto = J.obj("avisos", avisos, "quando", quando, "nome", c.getString(R.string.nome), "versao", versao(c), "conta", Conta.estado(c),
                 "aviso", quer && pode, "aviso_bloqueado", quer && !pode,
                 "chaves", J.obj("garmin", Chaves.existe(c, Chaves.GARMIN), "lyfta", Chaves.existe(c, Chaves.LYFTA)),
                 "garmin", Contas.resumo(objeto(new File(c.getFilesDir(), GARMIN)), LocalDate.now()));
@@ -82,6 +82,13 @@ final class Dados {
         return r.substring(0, r.length() - 1) + ",\"previsoes\":" + ler(new File(c.getFilesDir(), Conta.PREVISOES), "{}") + ",\"lyfta\":" + ler(new File(c.getFilesDir(), LYFTA), "[]")
                 + ",\"sessoes\":" + seguidas(ler(new File(c.getFilesDir(), SESSOES), "[]"), ler(new File(c.getFilesDir(), Meus.SESSOES), "[]"))
                 + ",\"registo\":" + Meus.paraEcra(c.getFilesDir(), opcoes(c).getBoolean("registo", false)) + "}";
+    }
+
+    /** What went wrong in the last update, in the app's language. */
+    static JSONArray avisos(JSONObject estado) {
+        JSONArray l = estado.optJSONArray("avisos"), saida = new JSONArray();
+        for (int i = 0; l != null && i < l.length(); i++) saida.put(Lingua.ler(l.opt(i)));
+        return saida;
     }
 
     /** Two lists as text, joined into one. */
@@ -111,7 +118,7 @@ final class Dados {
 
     static void atualizar(Context c, Rede rede, Consumer<String> progresso) {
         synchronized (UM_DE_CADA_VEZ) {
-            List<String> avisos = new ArrayList<>();
+            List<JSONArray> avisos = new ArrayList<>();
             if (!temChaves(c)) return;
             boolean algum = false;
             if (Chaves.existe(c, Chaves.GARMIN)) {
@@ -124,7 +131,7 @@ final class Dados {
             }
             if (Chaves.existe(c, Chaves.LYFTA)) {
                 try {
-                    progresso.accept("A ler os treinos do Lyfta…");
+                    progresso.accept(Lingua.t("A ler os treinos do Lyfta…"));
                     lyfta(c, rede);
                     algum = true;
                 } catch (IOException | RuntimeException erro) {
@@ -150,15 +157,14 @@ final class Dados {
         }
     }
 
-    private static String explicar(String nome, Exception erro) {
+    private static JSONArray explicar(String nome, Exception erro) {
         if (erro instanceof Rede.ErroHttp e) {
-            if (e.chaveRecusada()) return "O " + nome + " recusou a chave: está errada ou expirou. Cria outra e cola-a nas Definições.";
-            return "O " + nome + " respondeu com um erro (" + e.codigo + "). Tenta mais tarde.";
+            if (e.chaveRecusada()) return Lingua.guardada("O {0} recusou a chave: está errada ou expirou. Cria outra e cola-a nas Definições.", nome);
+            return Lingua.guardada("O {0} respondeu com um erro ({1}). Tenta mais tarde.", nome, e.codigo);
         }
-        if (erro instanceof java.net.UnknownHostException || erro instanceof java.net.SocketException || erro instanceof java.net.SocketTimeoutException)
-            return "Sem ligação ao " + nome + ". Estás a ver os últimos dados guardados.";
+        if (Rede.semLigacao(erro)) return Lingua.guardada("Sem ligação ao {0}. Estás a ver os últimos dados guardados.", nome);
         Registo.erro(nome, erro);
-        return "Não consegui atualizar o " + nome + " (" + erro.getClass().getSimpleName() + ").";
+        return Lingua.guardada("Não consegui atualizar o {0} ({1}).", nome, erro.getClass().getSimpleName());
     }
 
     private static String chave(Context c, String nome) throws IOException {
@@ -179,7 +185,7 @@ final class Dados {
         return acesso;
     }
 
-    private static void garmin(Context c, Rede rede, Consumer<String> progresso, List<String> avisos) throws IOException, GeneralSecurityException {
+    private static void garmin(Context c, Rede rede, Consumer<String> progresso, List<JSONArray> avisos) throws IOException, GeneralSecurityException {
         File f = new File(c.getFilesDir(), GARMIN);
         for (boolean novo = false; ; novo = true) {
             boolean jaHavia = Chaves.existe(c, Chaves.ACESSO);
@@ -200,7 +206,7 @@ final class Dados {
     /** Fitness age and the curves of the last week. If it fails, the rest is already saved and it tries again next time. */
     private static void pormenores(Context c, Garmin g, File f, JSONObject dados, Consumer<String> progresso) {
         try {
-            progresso.accept("A ler a frequência cardíaca…");
+            progresso.accept(Lingua.t("A ler a frequência cardíaca…"));
             g.idade();
             escrever(f, dados.toString());
             LocalDate hoje = LocalDate.now();
@@ -248,9 +254,9 @@ final class Dados {
                 guardarCurvas(c, new Garmin(rede, acesso(c, rede, novo), new JSONObject(), LocalDate.now()), dia);
                 return null;
             } catch (Rede.ErroHttp erro) {
-                if (erro.codigo != 401 || novo) return explicar("Garmin", erro);
+                if (erro.codigo != 401 || novo) return Lingua.ler(explicar("Garmin", erro));
             } catch (IOException | RuntimeException | GeneralSecurityException erro) {
-                return explicar("Garmin", erro);
+                return Lingua.ler(explicar("Garmin", erro));
             }
         }
     }
@@ -266,7 +272,7 @@ final class Dados {
             String id = i.next();
             File f = new File(pasta, id + ".json");
             if (!"forca".equals(J.texto(atividades.optJSONObject(id), "grupo")) || f.exists() || dias != null && !Meus.nestesDias(atividades.optJSONObject(id), dias)) continue;
-            progresso.accept("A ler os treinos de força…");
+            progresso.accept(Lingua.t("A ler os treinos de força…"));
             byte[] zip;
             try {
                 zip = g.ficheiro(id);
@@ -309,7 +315,7 @@ final class Dados {
             Descanso.cancelar(c);
             for (String n : new String[] {Chaves.GARMIN, Chaves.LYFTA, Chaves.ACESSO}) Chaves.apagar(c, n);
             Conta.sair(c);
-            opcoes(c).edit().clear().commit();
+            Lingua.esquecerOResto(c);
             synchronized (Meus.class) { // so that no workout from the app is written again halfway through this
                 apagar(c.getFilesDir());
             }

@@ -8,6 +8,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.graphics.Bitmap;
 import android.net.Uri;
+import android.net.http.SslError;
 import android.os.Build;
 import android.os.Bundle;
 import android.text.Html;
@@ -17,6 +18,7 @@ import android.view.WindowInsets;
 import android.webkit.CookieManager;
 import android.webkit.JavascriptInterface;
 import android.webkit.RenderProcessGoneDetail;
+import android.webkit.SslErrorHandler;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
@@ -44,6 +46,7 @@ public final class Entrar extends Activity {
     private WebView web;
     AlertDialog aviso;
     private boolean aTrocar, reserva, teclado;
+    private String pagina; // the address of the page that was asked for
 
     @Override
     @SuppressWarnings("deprecation") // the keyboard's size on Android 10
@@ -59,6 +62,7 @@ public final class Entrar extends Activity {
         texto = findViewById(R.id.texto);
         rodape = findViewById(R.id.rodape);
         mudar = findViewById(R.id.mudar);
+        escrever();
         findViewById(R.id.fechar).setOnClickListener(v -> finish());
         outra.setOnClickListener(v -> abrir());
         mudar.setOnClickListener(v -> trocarPagina());
@@ -69,6 +73,14 @@ public final class Entrar extends Activity {
             return v.onApplyWindowInsets(i);
         });
         abrir();
+    }
+
+    private void escrever() {
+        setTitle(Lingua.t("Entrar na conta Garmin"));
+        this.<TextView>findViewById(R.id.titulo).setText(getTitle());
+        this.<TextView>findViewById(R.id.nota).setText(Lingua.t("Esta página é da Garmin. A app não vê a tua palavra-passe."));
+        this.<TextView>findViewById(R.id.outra).setText(Lingua.t("Tentar outra vez"));
+        findViewById(R.id.fechar).setContentDescription(Lingua.t("Fechar"));
     }
 
     private void arrumar() {
@@ -86,7 +98,7 @@ public final class Entrar extends Activity {
     private void abrir() {
         fecharPagina();
         painel.setVisibility(View.GONE);
-        mudar.setText(reserva ? R.string.entrar_primeira : R.string.entrar_reserva);
+        mudar.setText(reserva ? Lingua.t("Voltar à primeira página") : Lingua.t("Não funciona? Usa a outra página da Garmin"));
         arrumar();
         WebView nova = web = new WebView(this);
         nova.setBackgroundColor(getColor(R.color.fundo));
@@ -105,7 +117,7 @@ public final class Entrar extends Activity {
             }
         });
         area.addView(nova, 0, new FrameLayout.LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT));
-        String pagina = reserva ? Extras.RESERVA : Extras.pagina(getResources().getBoolean(R.bool.claro));
+        pagina = reserva ? Extras.reserva() : Extras.pagina(getResources().getBoolean(R.bool.claro));
         sitio.setText(Uri.parse(pagina).getHost());
         limpar(nova, () -> {
             if (web == nova) nova.loadUrl(pagina);
@@ -155,7 +167,7 @@ public final class Entrar extends Activity {
         if (aTrocar) return;
         aTrocar = true;
         web.stopLoading();
-        mostrar("A ligar a conta…", true);
+        mostrar(Lingua.t("A ligar a conta…"), true);
         Context c = getApplicationContext();
         TROCA.execute(() -> {
             String erro = Conta.entrar(c, Dados.rede, bilhete, servico);
@@ -168,18 +180,18 @@ public final class Entrar extends Activity {
     private void ler(String recado) {
         String[] r = Extras.recado(recado);
         if (r == null) return;
-        Registo.nota("página da Garmin → " + r[0]);
+        Registo.nota(Lingua.t("página da Garmin") + " → " + r[0]);
         switch (r[0]) {
             case "bilhete" -> trocar(r[1], Extras.SERVICO);
             case "sair" -> finish();
             case "acabou" -> {
                 abrir();
-                dizer("Passou demasiado tempo e a Garmin pede para começares outra vez.", false);
+                dizer(Lingua.t("Passou demasiado tempo e a Garmin pede para começares outra vez."), false);
             }
             default -> {
                 String limpo = Html.fromHtml(r[1], Html.FROM_HTML_MODE_COMPACT).toString().trim();
                 boolean erro = r[0].equals("erro");
-                if (!limpo.isEmpty() || erro) dizer(limpo.isEmpty() ? "A Garmin não aceitou. Confirma o e-mail e a palavra-passe." : limpo, erro);
+                if (!limpo.isEmpty() || erro) dizer(limpo.isEmpty() ? Lingua.t("A Garmin não aceitou. Confirma o e-mail e a palavra-passe.") : limpo, erro);
             }
         }
     }
@@ -188,7 +200,7 @@ public final class Entrar extends Activity {
         if (isFinishing()) return;
         if (aviso != null) aviso.dismiss();
         AlertDialog.Builder b = new AlertDialog.Builder(this).setMessage(mensagem).setPositiveButton(android.R.string.ok, null);
-        if (erro) b.setNeutralButton(R.string.entrar_mudar, (d, qual) -> trocarPagina());
+        if (erro) b.setNeutralButton(Lingua.t("Usar outra página"), (d, qual) -> trocarPagina());
         aviso = b.show();
     }
 
@@ -261,22 +273,32 @@ public final class Entrar extends Activity {
 
         @Override
         public void onReceivedError(WebView v, WebResourceRequest r, WebResourceError erro) {
-            if (v != web || !r.isForMainFrame() || aTrocar || apanhar(r.getUrl().toString())) return;
-            Registo.nota(Registo.endereco(r.getUrl().toString()) + " → não abriu, " + erro.getErrorCode());
-            mostrar("Não consegui abrir a página da Garmin. Vê se tens internet e tenta outra vez.", false);
+            if (v == web && r.isForMainFrame() && !aTrocar && !apanhar(r.getUrl().toString())) naoAbriu(r.getUrl().toString(), erro.getErrorCode());
+        }
+
+        /** The network gets in the way of the secure connection, as public Wi-Fi does until you sign in to it. The app never goes ahead, but Android would leave the window blank. */
+        @Override
+        public void onReceivedSslError(WebView v, SslErrorHandler h, SslError erro) {
+            h.cancel();
+            if (v == web && !aTrocar && Registo.endereco(erro.getUrl()).equals(Registo.endereco(pagina))) naoAbriu(erro.getUrl(), "SSL " + erro.getPrimaryError()); // for a picture or a script, the page itself is there
+        }
+
+        private void naoAbriu(String url, Object codigo) {
+            Registo.nota(Registo.endereco(url) + " → " + Lingua.t("não abriu, {0}", codigo));
+            mostrar(Lingua.t("Não consegui abrir a página da Garmin. Vê se tens internet e tenta outra vez."), false);
         }
 
         /** Only for the report: the page itself deals with these errors. */
         @Override
         public void onReceivedHttpError(WebView v, WebResourceRequest r, WebResourceResponse resposta) {
-            Registo.nota(Registo.endereco(r.getUrl().toString()) + " → erro " + resposta.getStatusCode());
+            Registo.nota(Registo.endereco(r.getUrl().toString()) + " → " + Lingua.t("erro {0}", resposta.getStatusCode()));
         }
 
         @Override
         public boolean onRenderProcessGone(WebView v, RenderProcessGoneDetail d) {
             if (v != web) return true;
             fecharPagina();
-            if (!aTrocar) mostrar("O Android fechou a página. Tenta outra vez.", false);
+            if (!aTrocar) mostrar(Lingua.t("O Android fechou a página. Tenta outra vez."), false);
             return true;
         }
     }

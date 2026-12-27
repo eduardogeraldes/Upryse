@@ -23,10 +23,10 @@ public final class Descanso extends BroadcastReceiver {
     private static final long[] TOQUES = {0, 400, 200, 400, 200, 400};
 
     static void criarCanais(Context c) {
-        NotificationChannel contagem = new NotificationChannel(CONTAGEM, "Contagem do descanso", NotificationManager.IMPORTANCE_LOW), fim = new NotificationChannel(FIM, "Fim do descanso", NotificationManager.IMPORTANCE_HIGH);
-        contagem.setDescription("Mostra quanto falta para a série seguinte. Não faz barulho nem vibra.");
+        NotificationChannel contagem = new NotificationChannel(CONTAGEM, Lingua.t("Contagem do descanso"), NotificationManager.IMPORTANCE_LOW), fim = new NotificationChannel(FIM, Lingua.t("Fim do descanso"), NotificationManager.IMPORTANCE_HIGH);
+        contagem.setDescription(Lingua.t("Mostra quanto falta para a série seguinte. Não faz barulho nem vibra."));
         contagem.setShowBadge(false);
-        fim.setDescription("Avisa quando o descanso acaba. Também pode chegar ao relógio.");
+        fim.setDescription(Lingua.t("Avisa quando o descanso acaba. Também pode chegar ao relógio."));
         fim.setSound(null, null); // at the end the phone vibrates, even without notifications; here it would vibrate twice
         fim.enableVibration(false);
         NotificationManager n = c.getSystemService(NotificationManager.class);
@@ -48,12 +48,12 @@ public final class Descanso extends BroadcastReceiver {
         vista(c);
         long dura = Math.min(segundos, MAX) * 1000L, quando = SystemClock.elapsedRealtime() + dura;
         AlarmManager a = c.getSystemService(AlarmManager.class);
-        PendingIntent p = alarme(c, curto(titulo, "Descanso terminado"), curto(texto, "")); // it is always the same one, so the new alarm takes the place of the previous one
+        PendingIntent p = alarme(c, curto(titulo, Lingua.t("Descanso acabado")), curto(texto, "")); // it is always the same one, so the new alarm takes the place of the previous one
         // On Android 12 this permission can be taken away in the settings. Without it, the notice may come a little late.
         if (Build.VERSION.SDK_INT < 31 || a.canScheduleExactAlarms()) a.setExactAndAllowWhileIdle(AlarmManager.ELAPSED_REALTIME_WAKEUP, quando, p);
         else a.setAndAllowWhileIdle(AlarmManager.ELAPSED_REALTIME_WAKEUP, quando, p);
         c.getSystemService(NotificationManager.class).notify(ID_CONTAGEM, new Notification.Builder(c, CONTAGEM).setSmallIcon(R.drawable.ic_aviso)
-                .setContentTitle("A descansar").setContentText(curto(texto, "")).setWhen(System.currentTimeMillis() + dura).setShowWhen(true).setUsesChronometer(true).setChronometerCountDown(true)
+                .setContentTitle(Lingua.t("A descansar")).setContentText(curto(texto, "")).setWhen(System.currentTimeMillis() + dura).setShowWhen(true).setUsesChronometer(true).setChronometerCountDown(true)
                 .setOngoing(true).setLocalOnly(true).setTimeoutAfter(dura + 1000).setContentIntent(Trabalho.abrir(c)).build());
     }
 

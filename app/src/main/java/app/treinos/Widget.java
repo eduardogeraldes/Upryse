@@ -29,6 +29,9 @@ public final class Widget extends AppWidgetProvider {
         JSONObject dados = Dados.objeto(new File(c.getFilesDir(), Dados.GARMIN)), dias = dados.optJSONObject("dias");
         if (dias == null) dias = new JSONObject();
         RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.widget);
+        v.setTextViewText(R.id.nome_sono, Lingua.t("Sono"));
+        v.setTextViewText(R.id.nome_fc, Lingua.t("FC repouso"));
+        v.setTextViewText(R.id.nome_bateria, Lingua.t("Bateria"));
         Double sono = Contas.ultimo(dias, hoje, "sono");
         v.setTextViewText(R.id.sono, sono == null ? "–" : Contas.horas(sono));
         v.setTextViewText(R.id.hrv, inteiro(Contas.ultimo(dias, hoje, "hrv")));
@@ -37,8 +40,9 @@ public final class Widget extends AppWidgetProvider {
         List<String> maus = new ArrayList<>();
         String frase = Contas.frase(dados, hoje);
         List<JSONObject> sinais = J.lista(Contas.sinais(dias, hoje));
-        for (JSONObject s : sinais) if (!s.optBoolean("bom")) maus.add(s.optString("nome"));
-        v.setTextViewText(R.id.estado, sinais.isEmpty() ? "Ainda sem dados" : maus.isEmpty() ? frase != null ? frase : "✓ Tudo dentro do normal" : "! " + (frase != null ? frase.substring(0, frase.indexOf(':')) + ". " : "") + "Atenção: " + String.join(", ", maus));
+        for (JSONObject s : sinais) if (!s.optBoolean("bom")) maus.add(Lingua.t(s.optString("nome") + "|widget"));
+        v.setTextViewText(R.id.estado, sinais.isEmpty() ? Lingua.t("Ainda sem dados") : maus.isEmpty() ? frase != null ? frase : Lingua.t("✓ Tudo dentro do normal")
+                : "! " + (frase != null ? frase.substring(0, frase.indexOf(':')) + ". " : "") + Lingua.t("Atenção: {0}", String.join(", ", maus)));
         v.setOnClickPendingIntent(R.id.widget, Trabalho.abrir(c));
         return v;
     }

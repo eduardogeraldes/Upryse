@@ -32,6 +32,7 @@ import org.json.JSONObject;
 
 /** The screen is a page included in the app; the Android side handles the keys, the internet and the files. */
 public final class MainActivity extends Activity {
+    private static final String PAGINA = "file:///android_asset/app.html";
     private static final ExecutorService FILA = Executors.newSingleThreadExecutor(), CURVAS = Executors.newSingleThreadExecutor(), EXTRAS = Executors.newSingleThreadExecutor();
     private static final int ENTRAR = 2, GUARDAR = 3, REPOR = 4;
     private static final int PEDIR_AVISO = 1, PEDIR_DESCANSO = 2;
@@ -67,7 +68,7 @@ public final class MainActivity extends Activity {
         web.setWebViewClient(new WebViewClient() {
             @Override
             public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
-                return true; // the page never leaves where it is
+                return !PAGINA.equals(r.getUrl().toString()); // the page never leaves where it is; it only opens itself again when the language changes
             }
 
             /** Android sometimes shuts down the page's engine, for example when memory runs out. Without this the app would crash. */
@@ -89,7 +90,7 @@ public final class MainActivity extends Activity {
         });
         web.addJavascriptInterface(new Ponte(), "Android");
         setContentView(web);
-        web.loadUrl("file:///android_asset/app.html");
+        web.loadUrl(PAGINA);
     }
 
     /** The page uses things that exist only from engine 97 on, from 2022. On an older one it would stay blank without saying why. */
@@ -98,14 +99,14 @@ public final class MainActivity extends Activity {
     }
 
     private void pedirMotor(String pacote) {
-        new AlertDialog.Builder(this).setMessage("Para mostrar os ecrãs, a app precisa de uma versão mais recente do motor de páginas do Android. Atualiza-o na Play Store e volta a abrir a app.")
-                .setPositiveButton("Abrir a Play Store", (d, qual) -> {
+        new AlertDialog.Builder(this).setMessage(Lingua.t("Para mostrar os ecrãs, a app precisa de uma versão mais recente do motor de páginas do Android. Atualiza-o na Play Store e volta a abrir a app."))
+                .setPositiveButton(Lingua.t("Abrir a Play Store"), (d, qual) -> {
                     try {
                         startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=" + pacote)));
                     } catch (ActivityNotFoundException erro) {
                         Registo.erro("sem Play Store", erro);
                     }
-                }).setNegativeButton(android.R.string.cancel, null).setOnDismissListener(d -> finish()).show();
+                }).setNegativeButton(Lingua.t("Cancelar"), null).setOnDismissListener(d -> finish()).show();
     }
 
     @Override
@@ -132,9 +133,10 @@ public final class MainActivity extends Activity {
         });
     }
 
+    /** While the page is opening there is no one to tell; as soon as it is ready it reads everything. */
     private void js(String codigo) {
         runOnUiThread(() -> {
-            if (web != null) web.evaluateJavascript(codigo, null);
+            if (web != null && pronta) web.evaluateJavascript(codigo, null);
         });
     }
 
@@ -145,11 +147,15 @@ public final class MainActivity extends Activity {
         if (Dados.temChaves(this) && Math.abs(System.currentTimeMillis() - quando) > 20 * 60_000) atualizar();
     }
 
+    private void progresso(String frase) {
+        js("progresso(" + JSONObject.quote(frase) + ")");
+    }
+
     private void atualizar() {
         ocupada = true;
-        js("progresso('A atualizar…')");
+        progresso(Lingua.t("A atualizar…"));
         FILA.execute(() -> {
-            Dados.atualizar(getApplicationContext(), Dados.rede, t -> js("progresso(" + JSONObject.quote(t) + ")"));
+            Dados.atualizar(getApplicationContext(), Dados.rede, this::progresso);
             Widget.atualizar(getApplicationContext());
             ocupada = false;
             js("terminou()");
@@ -167,7 +173,8 @@ public final class MainActivity extends Activity {
     /** Just signed in to the account: fetches the missing charts right away. */
     private void entrou() {
         ocupada = true;
-        js("redesenhar();progresso('A ler o stress e as fases do sono…')");
+        js("redesenhar()");
+        progresso(Lingua.t("A ler o stress e as fases do sono…"));
         FILA.execute(() -> {
             Conta.atualizar(getApplicationContext(), Dados.rede, t -> {});
             ocupada = false;
@@ -180,11 +187,11 @@ public final class MainActivity extends Activity {
     private void escolherFicheiro(boolean guardar) {
         Intent i = new Intent(guardar ? Intent.ACTION_CREATE_DOCUMENT : Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
                 .setType(guardar ? "application/json" : "*/*"); // when opening, some apps give the same file another type
-        if (guardar) i.putExtra(Intent.EXTRA_TITLE, "treinos-" + LocalDate.now() + ".json");
+        if (guardar) i.putExtra(Intent.EXTRA_TITLE, Lingua.t("treinos") + "-" + LocalDate.now() + ".json");
         try {
             startActivityForResult(i, guardar ? GUARDAR : REPOR);
         } catch (ActivityNotFoundException erro) {
-            dizer("copiaFeita('Este telemóvel não tem onde escolher ficheiros.')");
+            copiaFeita(Lingua.t("Este telemóvel não tem onde escolher ficheiros."));
         }
     }
 
@@ -192,8 +199,12 @@ public final class MainActivity extends Activity {
         new Thread(() -> {
             String frase = guardar ? Meus.guardarEm(getApplicationContext(), onde) : Meus.reporDe(getApplicationContext(), onde);
             if (!guardar) juntarMeus();
-            dizer("copiaFeita(" + JSONObject.quote(frase) + ")");
+            copiaFeita(frase);
         }, "copia").start();
+    }
+
+    private void copiaFeita(String frase) {
+        dizer("copiaFeita(" + JSONObject.quote(frase) + ")");
     }
 
     /** A workout from the app that changed may already have its heart rate on the phone. */
@@ -245,6 +256,24 @@ public final class MainActivity extends Activity {
     /** What the page can ask the app for. Runs outside the main thread. */
     final class Ponte {
         @JavascriptInterface
+        public String lingua() {
+            return Lingua.atual();
+        }
+
+        /** Every sentence in English, whatever the language: the page also uses them to recognise what was written in the other one. */
+        @JavascriptInterface
+        public String textos() {
+            return Lingua.textos(getApplicationContext());
+        }
+
+        /** The page opens itself again right after this. */
+        @JavascriptInterface
+        public void mudarLingua(String lingua) {
+            runOnUiThread(() -> pronta = false);
+            Lingua.mudar(getApplicationContext(), lingua);
+        }
+
+        @JavascriptInterface
         public String dados() {
             return Dados.paraEcra(getApplicationContext());
         }
@@ -259,7 +288,7 @@ public final class MainActivity extends Activity {
         public void pedirCurvas(String dia) {
             LocalDate d = LocalDate.parse(dia);
             CURVAS.execute(() -> {
-                String erro = Dados.curvasRecentes(getApplicationContext(), d) ? null : !Chaves.existe(getApplicationContext(), Chaves.GARMIN) ? "Falta ligar o Garmin." : Dados.pedirCurvas(getApplicationContext(), Dados.rede, d);
+                String erro = Dados.curvasRecentes(getApplicationContext(), d) ? null : !Chaves.existe(getApplicationContext(), Chaves.GARMIN) ? Lingua.t("Falta ligar o Garmin.") : Dados.pedirCurvas(getApplicationContext(), Dados.rede, d);
                 js("curvasLidas('" + d + "'," + (erro == null ? "null" : JSONObject.quote(erro)) + ")");
             });
         }
@@ -381,7 +410,7 @@ public final class MainActivity extends Activity {
 
         @JavascriptInterface
         public void guardarCopia() {
-            if (Meus.ler(getFilesDir()).isEmpty()) dizer("copiaFeita('Ainda não há treinos para guardar.')");
+            if (Meus.ler(getFilesDir()).isEmpty()) copiaFeita(Lingua.t("Ainda não há treinos para guardar."));
             else runOnUiThread(() -> escolherFicheiro(true));
         }
 
@@ -407,7 +436,7 @@ public final class MainActivity extends Activity {
         @JavascriptInterface
         public void copiarRelatorio() {
             String texto = relatorio();
-            runOnUiThread(() -> getSystemService(ClipboardManager.class).setPrimaryClip(ClipData.newPlainText("Relatório", texto)));
+            runOnUiThread(() -> getSystemService(ClipboardManager.class).setPrimaryClip(ClipData.newPlainText(Lingua.t("Relatório"), texto)));
         }
 
         @JavascriptInterface

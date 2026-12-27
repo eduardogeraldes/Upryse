@@ -11,8 +11,8 @@ android {
         applicationId 'app.treinos'
         minSdk 29
         targetSdk 34 // from 35 on, Android draws underneath the system bars
-        versionCode 9
-        versionName '1.6'
+        versionCode 10
+        versionName '1.7'
         testInstrumentationRunner 'app.treinos.NoTelemovel'
     }
     signingConfigs {
@@ -53,4 +53,7 @@ dependencies {
     testImplementation 'com.vaadin.external.google:android-json:0.0.20131108.vaadin1' // Android's JSON, which is an empty stub on a computer
 }
 
-tasks.withType(Test).configureEach { systemProperty 'user.timezone', 'UTC' }
+tasks.withType(Test).configureEach {
+    systemProperty 'user.timezone', 'UTC'
+    inputs.files(fileTree('src/main'), fileTree('src/androidTest/assets')) // the tests read these files, so a change in one of them has to run the tests again
+}

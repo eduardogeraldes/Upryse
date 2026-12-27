@@ -8,7 +8,7 @@ Workouts come from [Lyfta](https://www.lyfta.app), or you can log them in the ap
 
 *Made-up data. Watch measurements come from Garmin; strength workouts come from Lyfta.*
 
-**The app itself is in European Portuguese for now.** Button names below are written as they appear on screen, with the English next to them.
+**In English and in European Portuguese.** Choose the language on the first screen, or later in **Settings**.
 
 **Want to look before you install?** Download [`docs/demo.html`](docs/demo.html) and open it in your browser. It is the real app with made-up data.
 
@@ -31,7 +31,7 @@ You need Android 10 or later and a Garmin watch connected to Garmin Connect™. 
 
 1. On this project's [**Releases**](../../releases/latest) page, download the `.apk` file and open it on your phone.
 2. Android asks you to allow installs from the app you opened the file with. Allow only that one.
-3. Open the app, tap **Ligar agora** (Connect now) and paste your keys. It takes about two minutes: [how to get the keys](docs/keys.md).
+3. Open the app, tap **Connect now** and paste your keys. It takes about two minutes: [how to get the keys](docs/keys.md).
 
 Everyone uses their own keys. The Garmin one lasts a year at most; when it runs out, the app tells you and you paste a new one.
 
@@ -39,31 +39,31 @@ New versions install over the old one and your data stays. To have GitHub tell y
 
 ## Log your workouts in the app (optional)
 
-If you do not use Lyfta, turn on **Registar na app** (Log in the app) under **Definições** (Settings). While it is off, nothing about it shows up in the app.
+If you do not use Lyfta, turn on **Log workouts here** in **Settings**. While it is off, nothing about it shows up in the app.
 
 ![Four screens of workout logging with made-up data: choosing a workout, a set under way, the rest countdown and the summary](docs/images/logging.png)
 
-- **Few taps.** Pick one of your usual workouts and it comes with the weight and reps to try already filled in. Change them if you need to and tap **Feita** (Done).
+- **Few taps.** Pick one of your usual workouts and it comes with the weight and reps to try already filled in. Change them if you need to and tap **Done**.
 - **Rest countdown.** It starts by itself after each set. When it ends the phone vibrates, even with the screen off. If Garmin Connect forwards this app's notifications, your watch vibrates too.
 - **How many more could you do?** You can answer with one tap, or ignore the question.
 - **Heart rate per set**, if you also start a Strength activity on the watch.
-- **Keep a copy.** These workouts exist only on your phone. **Guardar cópia** (Save a copy) writes them to a file, and **Repor cópia** (Restore a copy) reads it back.
+- **Keep a copy.** These workouts exist only on your phone. **Save a copy** writes them to a file, and **Restore a copy** reads it back.
 
 ## More charts, with your Garmin account (optional)
 
-The Garmin key is the official connection, and everything is built on it. There are four things it does not give: the stress curve, sleep stages, steps by the hour and race predictions. To get them, sign in to your account under **Definições › Mais gráficos** (Settings › More charts). Before you do, you should know:
+The Garmin key is the official connection, and everything is built on it. There are four things it does not give: the stress curve, sleep stages, steps by the hour and race predictions. To get them, sign in to your account under **Settings › More charts**. Before you do, you should know:
 
 - **It is not an official connection.** The app signs in the way Garmin's own app does. Garmin can close that door at any time; if it does, you lose only these charts.
 - You type your password on Garmin's own page, opened inside the app. The app neither reads nor stores it.
 - What it does store, encrypted, is an access token that renews itself. That token opens the whole account, but the app uses it only to read these four things.
 - If you usually sign in with Google or Apple, create a Garmin password first, under "Forgot password?".
-- **Desligar da conta Garmin** (Disconnect from Garmin) deletes the token and everything that came with it.
+- **Disconnect from Garmin** deletes the token and everything that came with it.
 
 ## Privacy
 
 - The app talks only to Garmin and Lyfta, and only to read. There is no other server and no usage tracking. Workouts you log in the app are not sent anywhere.
 - Your keys and the account token are encrypted with the Android Keystore. Your data sits in a private folder of the app. Nothing goes into backups.
-- **Definições › Apagar tudo desta app** (Settings › Delete everything) deletes the keys and the data, including the workouts you logged in the app.
+- **Settings › Delete everything in this app** deletes the keys and the data, including the workouts you logged in the app.
 - It asks Android for internet access, notifications, starting after a reboot (to update in the background), and exact alarms and vibration (for the rest countdown). It does not ask for your location, contacts or files.
 
 ## How the numbers are worked out
@@ -81,11 +81,13 @@ Anything your watch does not measure is left out. The app was made with a Foreru
 
 ## Something not working?
 
-**Definições › Copiar relatório** (Settings › Copy report) copies what the app asked for and the answers it got, without your keys, names or values. Open an issue and paste it there. **Never paste your keys.**
+**Settings › Copy report** copies what the app asked for and the answers it got, without your keys, names or values. Open an issue and paste it there. **Never paste your keys.**
 
 ## For developers
 
 This is an Android app in Java with no third-party libraries. The screens are a single page, [`app.html`](app/src/main/assets/app.html), which runs inside the app with no internet access. Names in the code are in Portuguese and comments are in English.
+
+The sentences on screen are written in Portuguese in the code, and [`en.json`](app/src/main/assets/en.json) has the English for each one. If you change a sentence, change it there too: the tests say what is missing.
 
 You need JDK 17 or later and Android SDK 36.
 
@@ -99,7 +101,7 @@ This installs a test version next to the real one. To run the tests that need no
 ./gradlew testReleaseUnitTest lintRelease
 ```
 
-- [`ProvaFit`](app/src/test/java/app/treinos/ProvaFit.java) tests the reader for the watch's files, [`ProvaExtras`](app/src/test/java/app/treinos/ProvaExtras.java) tests the account sign-in against a made-up server, [`ProvaMeus`](app/src/test/java/app/treinos/ProvaMeus.java) tests the workouts logged in the app, and [`ProvaContas`](app/src/test/java/app/treinos/ProvaContas.java) tests every calculation on made-up responses.
+- [`ProvaFit`](app/src/test/java/app/treinos/ProvaFit.java) tests the reader for the watch's files, [`ProvaExtras`](app/src/test/java/app/treinos/ProvaExtras.java) tests the account sign-in against a made-up server, [`ProvaMeus`](app/src/test/java/app/treinos/ProvaMeus.java) tests the workouts logged in the app, [`ProvaContas`](app/src/test/java/app/treinos/ProvaContas.java) tests every calculation on made-up responses, and [`ProvaLingua`](app/src/test/java/app/treinos/ProvaLingua.java) checks that every sentence is in both languages.
 - The tests in `app/src/androidTest` run on a phone or emulator, always with made-up data. Add `-PtestarFinal` to test the release version.
 - The internal name is `app.treinos`. Do not change it in a new version: it is how Android knows it is the same app.
 - To sign a release, put your key in `assinatura/` with an `assinatura.properties` file that has `ficheiro` (file), `nome` (alias) and `senha` (password). That folder never goes into Git.
