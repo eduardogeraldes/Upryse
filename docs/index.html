@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Your Garmin data and your Lyfta workouts, together on your Android phone.">
+<title>Stryde</title>
+<style>
+:root{--fundo:#f7f7f5;--texto:#161616;--fraco:#5f5f5b;--borda:#dcdcd8;--botao:#1b67c5}
+@media (prefers-color-scheme:dark){:root{--fundo:#111;--texto:#f3f3f1;--fraco:#a9a9a4;--borda:#333;--botao:#2a78d6}}
+body{margin:0;background:var(--fundo);color:var(--texto);font:17px/1.5 system-ui,sans-serif}
+main{max-width:1040px;margin:0 auto;padding:40px 20px;display:flex;flex-wrap:wrap;gap:48px;align-items:center;justify-content:center}
+.texto{flex:1 1 340px;max-width:480px}h1{font-size:44px;line-height:1.1;margin:16px 0 12px}p{margin:0 0 16px}ul{padding-left:20px;margin:0 0 24px}li{margin:6px 0}small,.fraco{color:var(--fraco);font-size:14px}
+a.botao{display:inline-block;background:var(--botao);color:#fff;padding:12px 20px;border-radius:12px;text-decoration:none;font-weight:600;margin:0 8px 16px 0}a{color:var(--botao)}
+iframe{width:390px;height:780px;border:1px solid var(--borda);border-radius:34px;flex:none;max-width:100%}
+@media (max-width:480px){iframe{display:none}}
+</style>
+<main>
+  <div class="texto">
+    <svg viewBox="18 18 72 72" width="72" height="72" aria-hidden="true"><rect x="18" y="18" width="72" height="72" rx="17" fill="#0B0B0D"/><g transform="translate(54 54) scale(0.7922999999999999) translate(-54 -54)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M47.9,26.13L81.4,26.13L73.96,38.13L47.9,38.13C46.24,38.13 44.9,39.47 44.9,41.13C44.9,42.79 46.24,44.13 47.9,44.13L58.32,44.13L50.88,56.13L47.9,56.13C39.62,56.13 32.9,49.41 32.9,41.13C32.9,32.85 39.62,26.13 47.9,26.13z" fill="#fff"/><path d="M60.1,81.87L26.6,81.87L34.04,69.87L60.1,69.87C61.76,69.87 63.1,68.53 63.1,66.87C63.1,65.21 61.76,63.87 60.1,63.87L49.68,63.87L57.12,51.87L60.1,51.87C68.38,51.87 75.1,58.59 75.1,66.87C75.1,75.15 68.38,81.87 60.1,81.87z" fill="#fff"/></g></svg>
+    <h1>Stryde</h1>
+    <p>Your Garmin data and your Lyfta workouts, together on your Android phone.</p>
+    <ul>
+      <li>Tells you whether you are ready to train, and why.</li>
+      <li>Opens up each number: sleep, HRV, heart rate, stress, steps.</li>
+      <li>Shows your sets per muscle and the heart rate of each one.</li>
+      <li>Only reads. Your data stays on your phone.</li>
+    </ul>
+    <a class="botao" href="demo.html">Open the demo</a>
+    <p class="fraco">The demo is the real app with made-up data. The app is in European Portuguese for now. Watch measurements come from Garmin; strength workouts come from Lyfta. This is an independent project, not affiliated with either company.</p>
+  </div>
+  <iframe src="demo.html" title="Demo of the app, with made-up data"></iframe>
+</main>
+</html>

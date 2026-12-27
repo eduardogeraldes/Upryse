@@ -1,0 +1,56 @@
+plugins { id 'com.android.application' version '8.13.2' }
+
+def assinatura = new Properties()
+def ficheiro = rootProject.file('assinatura/assinatura.properties')
+if (ficheiro.exists()) ficheiro.withInputStream { assinatura.load(it) }
+
+android {
+    namespace 'app.treinos'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'app.treinos'
+        minSdk 29
+        targetSdk 34 // a partir do 35 o Android desenha por baixo das barras do sistema
+        versionCode 8
+        versionName '1.5.1'
+        testInstrumentationRunner 'app.treinos.NoTelemovel'
+    }
+    signingConfigs {
+        minha {
+            if (assinatura.ficheiro) {
+                storeFile rootProject.file('assinatura/' + assinatura.ficheiro)
+                storePassword assinatura.senha
+                keyAlias assinatura.nome
+                keyPassword assinatura.senha
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard.pro'
+            if (assinatura.ficheiro) signingConfig signingConfigs.minha
+        }
+        debug { applicationIdSuffix '.teste' } // para se instalar ao lado da verdadeira
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    testOptions { unitTests.returnDefaultValues = true }
+    // -PtestarFinal corre os testes na app tal como é entregue, já reduzida e assinada.
+    if (project.hasProperty('testarFinal')) testBuildType 'release'
+    lint {
+        disable 'ApplySharedPref', 'UnusedAttribute', 'OldTargetApi', 'ExpiredTargetSdkVersion', 'GradleDependency', 'AndroidGradlePluginVersion'
+        checkDependencies false
+    }
+}
+
+// Só para os testes no computador: a app não leva bibliotecas de outros.
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'com.vaadin.external.google:android-json:0.0.20131108.vaadin1' // o JSON do Android, que no computador vem vazio
+}
+
+tasks.withType(Test).configureEach { systemProperty 'user.timezone', 'UTC' }

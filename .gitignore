@@ -1,0 +1,15 @@
+# Never publish: the key that signs the app
+assinatura/
+*.p12
+*.jks
+*.keystore
+
+local.properties
+.gradle/
+.kotlin/
+build/
+.idea/
+*.iml
+*.apk
+*.aab
+__pycache__/
