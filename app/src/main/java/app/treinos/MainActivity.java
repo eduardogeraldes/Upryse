@@ -273,6 +273,12 @@ public final class MainActivity extends Activity {
             Lingua.mudar(getApplicationContext(), lingua);
         }
 
+        /** The tutorial opens by itself only until the person has seen it. */
+        @JavascriptInterface
+        public void tutorialVisto() {
+            Dados.opcoes(MainActivity.this).edit().putBoolean("tutorial", true).commit();
+        }
+
         @JavascriptInterface
         public String dados() {
             return Dados.paraEcra(getApplicationContext());

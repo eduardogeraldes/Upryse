@@ -22,16 +22,20 @@ Workouts come from [Lyfta](https://www.lyfta.app), or you can log them in the ap
 - **What to train today**: which muscles have recovered, which of your usual workouts comes next, and the load that keeps your week balanced.
 - **When to ease off**: a notice when most of your lifts have dropped, together with what the watch says about your HRV, sleep and resting heart rate.
 - **Workout logging**, optional and off by default, for people who do not use Lyfta.
+- **A short tour** as soon as your first data arrives: what to do in the morning, and before, during and after training. You can repeat it in **Settings**.
 - **A morning notification and a widget**, both optional.
 - **More charts** if you sign in to your Garmin account: stress through the day, sleep stages, steps by the hour and race time predictions.
 
 ## Install
 
-You need Android 10 or later and a Garmin watch connected to Garmin Connect™. Lyfta is optional. Without a watch you can still log your workouts in the app.
+You need Android 10 or later and a Garmin watch connected to Garmin Connect™. Lyfta is optional. Without a Garmin you still get the strength side, with Lyfta or by logging your workouts in the app: tap **I do not have a Garmin** on the first screen.
 
 1. On this project's [**Releases**](../../releases/latest) page, download the `.apk` file and open it on your phone.
 2. Android asks you to allow installs from the app you opened the file with. Allow only that one.
-3. Open the app, tap **Connect now** and paste your keys. It takes about two minutes: [how to get the keys](docs/keys.md).
+3. Open the app, tap **Connect now** and follow the steps to paste your keys. It takes about two minutes: [how to get the keys](docs/keys.md).
+4. When your data arrives, the app shows you around.
+
+![Four steps of the tour with made-up data: whether you are ready, which weight to use, what to do at the gym and how the workout went](docs/images/tour.png)
 
 Everyone uses their own keys. The Garmin one lasts a year at most; when it runs out, the app tells you and you paste a new one.
 

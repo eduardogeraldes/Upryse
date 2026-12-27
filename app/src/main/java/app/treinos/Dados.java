@@ -74,7 +74,7 @@ final class Dados {
         JSONArray avisos = avisos(estado);
         boolean quer = opcoes(c).getBoolean("aviso", false), pode = Trabalho.podeAvisar(c);
         JSONObject resto = J.obj("avisos", avisos, "quando", quando, "nome", c.getString(R.string.nome), "versao", versao(c), "conta", Conta.estado(c),
-                "aviso", quer && pode, "aviso_bloqueado", quer && !pode,
+                "aviso", quer && pode, "aviso_bloqueado", quer && !pode, "tutorial", opcoes(c).getBoolean("tutorial", false),
                 "chaves", J.obj("garmin", Chaves.existe(c, Chaves.GARMIN), "lyfta", Chaves.existe(c, Chaves.LYFTA)),
                 "garmin", Contas.resumo(objeto(new File(c.getFilesDir(), GARMIN)), LocalDate.now()));
         String r = resto.toString();

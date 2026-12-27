@@ -51,7 +51,7 @@ final class NoRegisto {
             acabar(abrir());
             return;
         }
-        Dados.apagarTudo(c);
+        NoTelemovel.limpar(c);
         n.cancelAll();
         MainActivity a = abrir();
         if (caso.equals("guardar")) guardar();
@@ -383,6 +383,8 @@ final class NoRegisto {
         t.ver("o registo vem desligado e vazio", depois.remove("registo").toString().equals("{\"ligado\":false,\"atual\":null,\"treinos\":[]}"), antes.remove("versao") + " para " + depois.remove("versao"));
         Object registo = antes.remove("registo"); // 1.5 did not have it
         t.ver("e já era assim", registo == null || registo.toString().equals("{\"ligado\":false,\"atual\":null,\"treinos\":[]}"), registo);
+        antes.remove("tutorial");
+        t.ver("o tutorial ainda está por ver", Boolean.FALSE.equals(depois.remove("tutorial")), true); // 1.7 did not have it
         java.util.Set<String> campos = new java.util.TreeSet<>(), mudou = new java.util.TreeSet<>();
         for (JSONObject o : new JSONObject[] {antes, depois}) o.keys().forEachRemaining(campos::add);
         for (String x : campos) if (!String.valueOf(antes.opt(x)).equals(String.valueOf(depois.opt(x)))) mudou.add(x);

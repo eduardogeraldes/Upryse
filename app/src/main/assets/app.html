@@ -105,6 +105,17 @@ pre{margin:0;font:12px/1.55 ui-monospace,monospace;white-space:pre-wrap;overflow
 .rg-descanso{bottom:0;padding:0 16px 14px}.rg-descanso>div:not(.rg-esvazia){max-width:608px;margin-left:auto;margin-right:auto}.rg-esvazia{height:8px;margin:0 -16px 12px;background:var(--faixa)}.rg-esvazia i{display:block;height:100%;background:var(--c1)}.fim .rg-esvazia{background:var(--normal)}.rg-descanso>.rg-ainda{margin-bottom:12px}.rg-descanso>.rg-ainda:first-child{padding-top:12px}
 .rg-conta{display:flex;align-items:center;gap:8px}.rg-conta>div{flex:1;min-width:0}.rg-conta b{display:block;font-size:38px;line-height:1;font-variant-numeric:tabular-nums}.rg-conta span{display:block;font-size:17px;font-weight:650}.fim .rg-conta b{font-size:15px;font-weight:400;line-height:1.3;color:var(--texto2)}.rg-conta button{flex:none;min-width:58px;height:54px;padding:0 12px;border-radius:16px;background:var(--faixa);text-align:center;font-weight:600;font-variant-numeric:tabular-nums;touch-action:manipulation}.rg-conta button:active{background:var(--grelha)}
 @media (max-width:340px){.rg-numero input{font-size:32px}.rg-series button{font-size:11.5px}.rg-numero{grid-template-columns:60px 1fr 60px}.rg-conta b{font-size:32px}.rg-conta button{min-width:52px;padding:0 8px}.rg-tipo{gap:10px;padding:14px 12px}.rg-tipo .corpo svg{width:32px}.rg-chips{gap:6px}}
+#tu{position:fixed;inset:0;z-index:20;touch-action:none}.tu-aberto{overflow:hidden}.tu-aberto #pagina{padding-bottom:100vh}
+#tu>u{position:absolute;border-radius:20px;box-shadow:0 0 0 3px var(--c1),0 0 0 200vmax rgba(8,8,10,.72)}#tu>u.nada{box-shadow:0 0 0 200vmax rgba(8,8,10,.72)}#tu.anda>u{transition:top .26s,left .26s,width .26s,height .26s}#tu.anda>.tu-balao{transition:top .26s}
+.tu-balao{position:absolute;left:12px;right:12px;max-width:440px;max-height:calc(100% - 24px);margin:0 auto;padding:16px;overflow:auto;border-radius:24px;outline:0;background:var(--cartao);box-shadow:0 0 0 1px var(--grelha);touch-action:pan-y}
+.tu-balao>p{margin:0;font-size:15.5px}.tu-cima{display:flex;align-items:center;gap:12px;margin:14px 0 10px}.tu-cima>div{flex:1;min-width:0}.tu-cima small{display:block;font-size:13.5px;color:var(--texto2)}.tu-cima h2{margin:0;font-size:20px;line-height:1.25}.tu-cima .simples{align-self:flex-start;flex:none;min-width:48px;margin:-8px -4px 0 0;padding:0 4px;color:var(--texto2)}
+.tu-avanco{display:flex;gap:4px}.tu-avanco i{flex:1;height:5px;border-radius:3px;background:var(--faixa)}.tu-avanco .ja{background:var(--c1)}
+.tu-fundo{position:sticky;bottom:-16px;display:flex;gap:10px;margin:0 -16px -16px;padding:16px;background:var(--cartao)}.tu-fundo .principal{flex:1;margin:0}.tu-fundo>button:not(.principal){flex:none;width:52px;height:50px;border-radius:12px;display:grid;place-items:center;background:var(--faixa)}
+.tu-cores{display:flex;flex-wrap:wrap;gap:6px 11px;margin-top:10px;font-size:14px;font-weight:600}.tu-cores span{display:flex;align-items:center;gap:6px}.tu-cores i{width:16px;height:16px;border-radius:8px;border:4px solid var(--k)}
+.tu-lista{display:grid;gap:9px;margin-bottom:12px}.tu-lista>div{display:flex;align-items:center;gap:11px;font-size:14.5px;line-height:1.3}.tu-lista b{display:block;font-weight:600}.tu-lista span{color:var(--texto2)}.tu-lista .chip{width:34px;height:34px;border-radius:11px}
+.tu-desenho{display:block;width:100%;max-width:290px;height:auto;margin:4px auto 14px}
+.passo{display:flex;gap:12px;padding:7px 0}.passo>i{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:14px;background:var(--faixa);background:color-mix(in srgb,var(--c1) 16%,transparent);color:var(--c1);font-style:normal;font-weight:700;font-size:15px}.passo>div{flex:1;min-width:0;padding-top:3px;font-size:15px}.passo b{display:block;font-weight:600;font-size:15.5px}.passo span{display:block;font-size:14px;color:var(--texto2)}.passo .simples{min-height:44px;margin:-9px 0 -8px}.passo input{margin-top:-6px}.ligar+.ligar{margin-top:14px;padding-top:14px;border-top:1px solid var(--grelha)}.ligar>b{display:block;margin:4px 0;font-weight:600}
+@media (prefers-color-scheme:light){.passo>i{color:#1b69c4}}@media (prefers-reduced-motion:reduce){#tu.anda>u,#tu.anda>.tu-balao{transition:none}}
 </style>
 </head>
 <body>
@@ -709,21 +720,26 @@ const DETALHES = {
   } },
   definicoes: { fonte: () => "", titulo: () => txt("Definições"), ver(p) {
     const primeira = !APP.chaves.garmin && !APP.chaves.lyfta && !APP.conta.ligada; if (primeira) cartaoLingua(p);
-    if (!APP.chaves.garmin && !APP.chaves.lyfta && APP.registo.ligado) cartao(p, txt("Tens um relógio Garmin?"), txt("Cola a chave dele e a app mostra também o sono, a recuperação e a frequência cardíaca dos treinos. Se não tiveres, podes registar os treinos na mesma.")); else if (!APP.chaves.garmin && !APP.chaves.lyfta) cartao(p, txt("Liga as tuas contas"), txt("Cola a tua chave do Garmin e, se usares o Lyfta, a dele também. Só tens de fazer isto uma vez. As chaves ficam cifradas neste telemóvel."));
-    const s = cartao(p, txt("Ligações")), campos = {};
-    [["garmin", "Garmin", txt("Inicia sessão, cria uma chave com validade de um ano e copia‑a.")], ["lyfta", "Lyfta", txt("Opcional. Inicia sessão, cria uma chave e copia‑a.")]].forEach(([id, nome, ajuda]) => { const lb = el("label", txt(APP.chaves[id] ? "{0}: ligado ✓" : "{0}: por ligar", nome), s); lb.htmlFor = id; const i = campos[id] = el("input", null, s); i.type = "password"; i.id = id; i.autocomplete = "off"; i.placeholder = APP.chaves[id] ? txt("Cola aqui para trocar a chave") : txt("Cola aqui a chave"); const b = el("button", txt("Abrir a página do {0}", nome), s, "simples"); b.onclick = () => Android.abrirPagina(id); el("p", ajuda, s, "nota"); });
+    if (!APP.chaves.garmin && !APP.chaves.lyfta && APP.registo.ligado) cartao(p, txt("Tens um relógio Garmin?"), txt("Cola a chave dele e a app mostra também o sono, a recuperação e a frequência cardíaca dos treinos. Se não tiveres, podes registar os treinos na mesma."));
+    const s = cartao(p, txt("Ligações"), !APP.chaves.garmin && !APP.chaves.lyfta ? txt("Só tens de fazer isto uma vez. As chaves ficam cifradas neste telemóvel.") : ""), campos = {};
+    [["garmin", "Garmin", txt("Inicia sessão, cria uma chave com validade de um ano e copia‑a."), txt("Cria uma chave com validade de um ano e copia‑a logo: só aparece uma vez.")], ["lyfta", "Lyfta", txt("Inicia sessão, cria uma chave e copia‑a."), txt("Cria uma chave e copia‑a.")]].forEach(([id, nome, ajuda, cria]) => {
+      const tem = APP.chaves[id], q = el("div", null, s, "ligar"), i = campos[id] = el("input"), b = el("button", txt("Abrir a página do {0}", nome), null, "simples"), lb = el("label", txt("{0}: ligado ✓", nome)); lb.htmlFor = i.id = id; i.type = "password"; i.autocomplete = "off"; b.onclick = () => Android.abrirPagina(id);
+      if (tem) { i.placeholder = txt("Cola aqui para trocar a chave"); q.append(lb, i, b); el("p", ajuda, q, "nota"); return; }
+      el("b", id === "lyfta" ? txt("Lyfta, se o usares") : nome, q); i.placeholder = txt("Cola aqui a chave"); i.setAttribute("aria-label", txt("Chave do {0}", nome)); const d = passo(q, 1); d.append(b); el("span", txt("Inicia sessão, se te pedir."), d); passo(q, 2).append(cria); passo(q, 3).append(i);
+    });
     const g = el("button", txt("Guardar e atualizar"), s, "principal"); g.onclick = () => { const a = campos.garmin.value.trim(), b = campos.lyfta.value.trim(); if (!a && !b) { campos[APP.chaves.garmin ? "lyfta" : "garmin"].focus(); return; } Android.guardarChaves(a, b); carregar(); pilha.length = 0; ir("Hoje"); };
     if (APP.chaves.garmin || APP.conta.ligada) cartaoConta(p);
     const a = cartao(p, txt("Aviso de manhã"), txt("Uma notificação por dia, quando chegarem os dados da noite: quanto dormiste e se está tudo normal.")), t = el("button", null, a, "troca"); t.setAttribute("role", "switch"); t.setAttribute("aria-checked", !!APP.aviso); el("span", txt("Receber o aviso"), t); el("i", null, t); t.onclick = () => Android.aviso(!APP.aviso);
     if (APP.aviso_bloqueado) { el("p", txt("! O Android está a bloquear as notificações desta app. Toca no botão, liga as notificações e volta aqui: o aviso fica logo ligado."), a, "nota").style.color = "var(--texto)"; el("button", txt("Abrir as definições do Android"), a, "principal").onclick = () => Android.abrirNotificacoes(); }
     else if (APP.aviso) el("p", txt("Está ligado. Chega entre as 5\u00a0h e as 13\u00a0h, depois de o relógio passar os dados da noite para o telemóvel."), a, "nota");
-    rgDefinicoes(p); if (!primeira) cartaoLingua(p);
+    rgDefinicoes(p); if (!primeira || APP.registo.ligado) tuCartao(p); if (!primeira) cartaoLingua(p);
     const d = cartao(p, txt("Os teus dados"), txt("Ficam só neste telemóvel. A app fala diretamente com o Garmin e o Lyfta, e apenas para ler.")), x = el("button", txt("Apagar tudo desta app"), d, "simples mau"); x.style.color = "var(--mau)"; x.onclick = () => { if (x.dataset.certo) { Android.apagarTudo(); rg = rgVazio(); carregar(); desenhar(); } else { x.dataset.certo = 1; x.textContent = APP.registo.treinos.length ? txt("Toca outra vez para apagar tudo, treinos incluídos") : txt("Toca outra vez para apagar chaves e dados"); } };
     const r = cartao(p, txt("Alguma coisa não bate certo?"), txt("Copia o relatório e envia-o a quem te ajuda com a app. Diz o que a app pediu e que respostas teve, sem chaves, nomes nem os teus valores.")), cp = el("button", txt("Copiar relatório"), r, "simples"), q = el("details", null, r); cp.onclick = () => { Android.copiarRelatorio(); cp.textContent = txt("Copiado ✓"); };
     el("summary", txt("Ver o que leva ›"), q); const pre = el("pre", null, el("div", null, q)); q.ontoggle = () => { if (q.open) pre.textContent = Android.relatorio(); };
     el("p", txt("{0} {1}. App independente, sem ligação à Garmin nem ao Lyfta.", APP.nome, APP.versao), p, "nota");
   } },
 };
+const passo = (pai, n) => { const d = el("div", null, pai, "passo"); el("i", n, d).setAttribute("aria-hidden", "true"); return el("div", null, d); };
 // Every text on the page is written when it opens, so choosing another language opens it again. The window's name is what is left from one to the next: it says to come back here.
 function escolherLingua(p) { const e = el("div", null, p, "escolha"); e.id = "idioma"; [["pt", "Português"], ["en", "English"]].forEach(([l, n]) => { const b = el("button", n, e); b.lang = l; b.setAttribute("aria-pressed", l === LINGUA); b.onclick = () => { if (l === LINGUA) return; Android.mudarLingua(l); window.name = pilha.at(-1)?.tipo === "definicoes" ? "idioma" : ""; location.reload(); }; }); }
 const cartaoLingua = p => escolherLingua(cartao(p, txt("Idioma"), null, "idioma", "var(--c1)"));
@@ -1207,24 +1223,87 @@ Object.assign(DETALHES, {
     rgCampoNome(p, T); el("button", txt("Guardar treino"), p, "principal rg-grande").onclick = () => rgGravar(id); rgDeitar(p, id).classList.add("rg-centro");
   } },
 });
-let separador = "Hoje", ocupado = false, passo = ""; const pilha = [];
+// ---------- the tutorial: a tour over the real screens, told as a day with the app
+// It opens by itself once, as soon as there is something to show, and can be repeated from Settings. While the watch has given nothing and a notice says why, it waits: that comes first. Each step lights up one piece of the screen and says what to do with it; what the person does not have is left out.
+let tu = null, tuPedido = 0; // tu: { passos, k: the current one, raiz, luz, balao, vigia } while it is open
+const tuSozinho = () => APP.tutorial === false && !tu && !pilha.length && separador === "Hoje" && DIA === HOJE && !rg.treino && (G.dias.length > 0 || APP.lyfta.length > 0 && !APP.avisos.length); // without knowing whether it has been seen, it opens only on request
+const tuResto = () => [document.querySelector("header"), $("pagina"), $("separadores")];
+function tuCartao(p) { el("button", txt("Repetir o tutorial"), cartao(p, txt("Tutorial"), txt("O que fazer de manhã, antes, durante e depois do treino. Demora menos de um minuto."), "ideia", "var(--passos)"), "simples").onclick = tuAbre; }
+// Called with the Today screen open, so that it can look for the pieces that are there.
+function tuPassos() {
+  const na = s => document.querySelector("#pagina " + s), cartaoDe = t => [...document.querySelectorAll("#pagina section")].find(s => s.querySelector("h2")?.textContent === t), hoje = () => cartaoDe(txt("Treino para hoje")), ultimo = () => { const s = cartaoDe(txt("Últimos treinos")); return s?.querySelector(".linha") || s; };
+  const relogio = APP.chaves.garmin || G.dias.length > 0, regista = APP.registo.ligado, lyfta = !regista && (APP.chaves.lyfta || APP.lyfta.length > 0), plano = tiposDeTreino()[0], manha = txt("De manhã"), antes = txt("Antes do treino"), ginasio = { ecra: ["Hoje"], ic: "forca", cor: COR.forca, quando: txt("No ginásio") };
+  const l = [
+    na(".pronto") && { ecra: ["Hoje"], alvo: () => na(".pronto"), ic: "bateria", cor: "var(--normal)", quando: manha, titulo: txt("Vê se estás pronto"), ...(Object.values(PR).some(x => x.nota != null) ? { texto: txt("Uma nota que junta o teu sono, o coração e os últimos treinos."), mais: b => { const d = el("div", null, b, "tu-cores"); [[txt("Treina"), "var(--normal)"], [txt("Vai com calma"), "var(--aviso)"], [txt("Descansa"), "var(--critico)"]].forEach(([t, cor]) => { const s = pinta(el("span", null, d), cor); el("i", null, s); s.append(t); }); } } : { texto: txt("Usa o relógio a dormir. Ao fim de 8 noites tens aqui, todas as manhãs, uma nota que diz se deves treinar.") }) },
+    hoje() && { ecra: ["Hoje"], alvo: hoje, ic: "alvo", cor: "var(--c1)", quando: antes, ...(hoje().querySelector(".destaque") ? { titulo: txt("Vê o que treinar"), texto: txt("Aqui tens os músculos já recuperados e o treino que vem a seguir.") } : { titulo: txt("Vê quanto treinar"), texto: txt("A zona verde é o que te faz bem hoje. A barra azul é o que já fizeste.") }) },
+    plano && { ecra: ["Hoje", "plano"], alvo: () => na(".pl-ex"), ic: "peso", cor: COR.forca, quando: antes, titulo: txt("Já sabes que peso usar"), texto: txt("Cada exercício traz o peso e as repetições a tentar, pelo que fizeste nas últimas vezes.") },
+    regista ? !rg.treino && { ...ginasio, ecra: ["Força"], alvo: () => na(".rg-grande"), titulo: txt("Marca as séries aqui"), texto: relogio ? txt("Inicia a atividade Força no relógio e toca neste botão. Marcas cada série que fazes e a app conta o descanso.") : txt("Toca neste botão para começares. Marcas cada série que fazes e a app conta o descanso.") }
+      : lyfta ? relogio ? { ...ginasio, desenho: ["relogio", "telemovel"], titulo: txt("Relógio e Lyfta, mais nada"), texto: txt("No relógio, inicia a atividade Força e para-a no fim. No Lyfta, marca as séries. A app junta tudo sozinha.") } : { ...ginasio, desenho: ["telemovel"], titulo: txt("Marca as séries no Lyfta"), texto: txt("Como sempre fizeste. A app vai lá buscá-las.") }
+      : { ...ginasio, desenho: ["relogio"], titulo: txt("Inicia a atividade no relógio"), texto: txt("Força, corrida ou outra, e para-a no fim. A app vai buscá-la ao Garmin.") },
+    { ecra: ["Hoje"], alvo: ultimo, ic: "coracao", cor: "var(--fc)", quando: txt("Depois do treino"), titulo: txt("Vê como correu"), texto: (relogio || lyfta ? txt("Puxa a página para baixo para atualizar.") + " " : "") + (!relogio ? txt("O treino aparece aqui, com as séries, o volume e os recordes.") : regista || lyfta ? txt("O treino aparece aqui, com a frequência cardíaca de cada série.") : txt("A atividade aparece aqui, com o ritmo e a frequência cardíaca.")) },
+    { ecra: ["Hoje"], alvo: () => $("separadores"), ic: "series", cor: "var(--c1)", quando: txt("Quando quiseres"), titulo: txt("Cada separador, um assunto"), antes: b => { const d = el("div", null, b, "tu-lista"); [["Recuperação", txt("sono, HRV e stress"), "var(--sono)"], ["Carga", txt("se andas a treinar demais"), "var(--c1)"], ["Atividades", txt("corridas e outros treinos"), "var(--bateria)"], ["Força", txt("músculos, pesos e recordes"), COR.forca]].forEach(([n, t, cor]) => { const x = el("div", null, d); chip(n, cor, x); const m = el("div", null, x); el("b", txt(n), m); el("span", t, m); }); }, texto: txt("Toca nos valores para abrires os gráficos.") },
+    { ecra: ["Hoje"], alvo: () => $("definicoes"), ic: "certo", cor: "var(--normal)", quando: txt("E é tudo"), titulo: txt("Põe a app a teu gosto"), texto: txt("Aqui ligas o aviso da manhã, mudas o idioma e repetes este tutorial.") },
+  ];
+  return l.filter(Boolean);
+}
+// Watch + phone = this app, in flat shapes. On its own, one of them points to the app.
+function tuDesenho(pai, partes) {
+  const larg = 52 * partes.length + 56 + 44 * partes.length, s = svg("svg", { class: "tu-desenho", viewBox: `${(larg - 290) / 2} 0 290 92`, "aria-hidden": "true" }, pai); let x = 0;
+  const rect = (x, y, width, height, rx, fill) => svg("rect", { x, y, width, height, rx, fill }, s), traco = (d, stroke, larg, mais) => svg("path", { d, fill: "none", stroke, "stroke-width": larg, "stroke-linecap": "round", "stroke-linejoin": "round", ...mais }, s);
+  const faz = {
+    relogio() { rect(x + 13, 2, 26, 88, 9, "var(--c3)"); svg("circle", { cx: x + 26, cy: 46, r: 26, fill: "var(--texto)" }, s); svg("circle", { cx: x + 26, cy: 46, r: 20.5, fill: "#111" }, s); svg("path", { d: `M${x + 20.5} 36l15 10-15 10z`, fill: "#22c13b", stroke: "#22c13b", "stroke-width": 3, "stroke-linejoin": "round" }, s); },
+    telemovel() { rect(x + 1, 2, 50, 88, 11, "var(--texto)"); rect(x + 5, 7, 42, 78, 7, "var(--fundo)"); [22, 46, 70].forEach((y, k) => { svg("circle", { cx: x + 16, cy: y, r: 7, fill: COR.forca }, s); traco(`M${x + 12.8} ${y}l2.3 2.3 4.2-4.6`, "#fff", 2); rect(x + 27, y - 2.5, [15, 12, 15][k], 5, 2.5, "var(--c3)"); }); },
+  };
+  partes.forEach((p, k) => { faz[p](); x += 52; const m = x + 22; traco(partes.length < 2 ? `M${m - 9} 46h18M${m + 2} 39l7 7-7 7` : k + 1 < partes.length ? `M${m - 8} 46h16M${m} 38v16` : `M${m - 8} 41h16M${m - 8} 51h16`, "var(--texto2)", 4); x += 44; });
+  rect(x, 18, 56, 56, 14, "#0b0b0d"); svg("path", { d: "M47.9 26.13H81.4L73.96 38.13H47.9a3 3 0 0 0 0 6H58.32L50.88 56.13H47.9a15 15 0 0 1 0-30zM60.1 81.87H26.6L34.04 69.87H60.1a3 3 0 0 0 0-6H49.68L57.12 51.87H60.1a15 15 0 0 1 0 30z", fill: "#fff", transform: `translate(${x + 28} 46) scale(.6) translate(-54 -54)` }, s);
+}
+function tuAbre() {
+  if (tu) return; DIA = HOJE; ir("Hoje"); const raiz = el("div"), luz = el("u", null, raiz), balao = el("div", null, raiz, "tu-balao"); raiz.id = "tu"; balao.tabIndex = -1; [["role", "dialog"], ["aria-modal", "true"], ["aria-label", txt("Tutorial")]].forEach(([a, v]) => balao.setAttribute(a, v));
+  const vigia = new ResizeObserver(tuAgenda); tu = { passos: tuPassos(), k: 0, raiz, luz, balao, vigia }; raiz.onclick = e => { if (e.target === luz) tuAnda(1); }; raiz.onkeydown = e => { if (e.key === "Escape") tuFecha(); };
+  tuResto().forEach(e => e.inert = true); document.documentElement.classList.add("tu-aberto"); document.body.append(raiz); vigia.observe($("pagina")); vigia.observe(balao); tuMostra();
+}
+function tuFecha() { if (!tu) return; const { raiz, vigia } = tu; tu = null; cancelAnimationFrame(tuPedido); tuPedido = 0; vigia.disconnect(); raiz.remove(); tuResto().forEach(e => e.inert = false); document.documentElement.classList.remove("tu-aberto"); tuVisto(); ir("Hoje"); }
+// It counts as seen at the first tap, not when it opens: the first sync can end with the phone put away.
+function tuVisto() { if (APP.tutorial === false) { APP.tutorial = true; Android.tutorialVisto(); } }
+function tuAnda(n) { tuVisto(); const k = tu.k + n; if (k < 0 || k >= tu.passos.length) return tuFecha(); tu.k = k; tuMostra(); }
+function tuMostra() {
+  const { passos, k, balao } = tu, x = passos[k], [sep, tipo] = x.ecra; if (separador !== sep || pilha.at(-1)?.tipo !== tipo) { ir(sep); if (tipo) abrir(tipo); }
+  balao.replaceChildren(); balao.scrollTop = 0; const a = el("div", null, balao, "tu-avanco"); a.setAttribute("role", "img"); a.setAttribute("aria-label", txt("Passo {0} de {1}", k + 1, passos.length)); passos.forEach((_, i) => el("i", null, a, i <= k ? "ja" : ""));
+  const c = el("div", null, balao, "tu-cima"), fim = k === passos.length - 1; chip(x.ic, x.cor, c); const m = el("div", null, c); el("small", x.quando, m); el("h2", x.titulo, m); if (!fim) el("button", txt("Saltar"), c, "simples").onclick = tuFecha;
+  if (x.desenho) tuDesenho(balao, x.desenho); x.antes?.(balao); el("p", x.texto, balao); x.mais?.(balao); const f = el("div", null, balao, "tu-fundo"); if (k) { const b = el("button", null, f); b.setAttribute("aria-label", txt("Passo anterior")); svg("path", { d: "M15 5l-7 7 7 7" }, svg("svg", { class: "icone", viewBox: "0 0 24 24" }, b)); b.onclick = () => tuAnda(-1); }
+  el("button", fim ? txt("Já percebi") : txt("Seguinte"), f, "principal").onclick = () => tuAnda(1); tuPoe(); balao.focus({ preventScroll: true });
+}
+// The screen underneath can be drawn again at any time, for example when a sync ends: the light looks for its piece again.
+function tuAgenda() { if (tu && !tuPedido) tuPedido = requestAnimationFrame(tuPoe); }
+function tuPoe() {
+  tuPedido = 0; if (!tu) return; const { raiz, luz, balao } = tu, e = tu.passos[tu.k].alvo?.(), M = 12, alto = innerHeight; balao.style.maxHeight = ""; let h = balao.offsetHeight; const topo = document.querySelector("header").getBoundingClientRect().bottom + M, ve = () => e.getBoundingClientRect();
+  if (e && $("pagina").contains(e)) { const c = ve(), sobe = c.top - 6 - topo, falta = sobe < 0 ? sobe : Math.min(sobe, Math.max(0, c.bottom + 6 + 2 * M + h - alto)); if (Math.abs(falta) >= 1) scrollBy(0, falta); } // enough to fit the piece and the balloon below it
+  const c = e ? ve() : null, [dx, dy] = !e ? [0, 0] : e === $("separadores") ? [-4, -4] : e.matches(".linha,.pl-ex") ? [10, 0] : e === $("definicoes") ? [0, 0] : [6, 6], a = c ? { top: c.top - dy, left: c.left - dx, width: c.width + 2 * dx, height: c.height + 2 * dy } : { top: alto / 2, left: innerWidth / 2, width: 0, height: 0 }, raio = e ? parseFloat(getComputedStyle(e).borderTopLeftRadius) || 14 : 0;
+  for (const p in a) luz.style[p] = a[p] + "px"; luz.style.borderRadius = raio + Math.max(0, dy) + "px"; luz.className = e ? "" : "nada";
+  if (e) { balao.style.maxHeight = Math.max(240, a.top - 2 * M, alto - a.top - Math.min(a.height, 72) - 2 * M) + "px"; h = balao.offsetHeight; } // with little room its text scrolls, instead of hiding the piece it talks about
+  const cima = a.top - M - h, baixo = a.top + a.height + M;
+  balao.style.top = Math.max(M, !e ? (alto - h) / 2 : baixo + h + M <= alto ? baixo : cima > M - 1 ? cima : alto - h - M) + "px"; if (!raiz.classList.contains("anda")) requestAnimationFrame(() => raiz.classList.add("anda")); // the first time it does not come from anywhere
+}
+addEventListener("scroll", tuAgenda, { passive: true }); addEventListener("resize", tuAgenda);
+
+let separador = "Hoje", ocupado = false, passoAtual = ""; const pilha = [];
 function abrir(tipo, id) { pilha.push({ tipo, id, y: scrollY }); desenhar(); scrollTo(0, 0); }
 function ir(nome) { separador = nome; pilha.length = 0; quantos = 12; desenhar(); scrollTo(0, 0); }
-function voltar() { if (pilha.length) { if (rgSai()) return true; const y = pilha.pop().y; desenhar(); scrollTo(0, y); return true; } if (separador !== "Hoje") { ir("Hoje"); return true; } if (DIA !== HOJE) { DIA = HOJE; ir("Hoje"); return true; } return false; }
+function voltar() { if (tu) { tuAnda(-1); return true; } if (pilha.length) { if (rgSai()) return true; const y = pilha.pop().y; desenhar(); scrollTo(0, y); return true; } if (separador !== "Hoje") { ir("Hoje"); return true; } if (DIA !== HOJE) { DIA = HOJE; ir("Hoje"); return true; } return false; }
 // Under the title: where the data comes from and when. Garmin's rules ask for its name next to what the watch measured.
 function estado() {
   rgRodape(); $("atualizar").querySelector("svg").classList.toggle("roda", ocupado); const d = pilha.at(-1), daqui = rgFontes(G.dias.length, ["Hoje", "Força"].includes(separador) ? APP.lyfta : []);
-  $("quando").textContent = d ? (DETALHES[d.tipo].fonte || (() => "Garmin"))(d.id) : ocupado ? passo : [daqui, APP.quando && (daqui ? emFrase(quandoFoi(APP.quando)) : txt("Atualizado {0}", emFrase(quandoFoi(APP.quando))))].filter(Boolean).join(" · ");
+  $("quando").textContent = d ? (DETALHES[d.tipo].fonte || (() => "Garmin"))(d.id) : ocupado ? passoAtual : [daqui, APP.quando && (daqui ? emFrase(quandoFoi(APP.quando)) : txt("Atualizado {0}", emFrase(quandoFoi(APP.quando))))].filter(Boolean).join(" · ");
 }
 function desenhar() {
   const d = pilha.at(-1), p = $("pagina"); if (rgQuieto(d)) return estado(); emUso.clear(); p.replaceChildren(); $("voltar").hidden = !d; $("definicoes").hidden = !!d; $("atualizar").hidden = !!d || APP.registo.ligado && !APP.chaves.garmin && !APP.chaves.lyfta && !APP.conta.ligada; $("separadores").hidden = !!rgPintada;
   $("titulo").textContent = d ? DETALHES[d.tipo].titulo(d.id) : separador === "Hoje" ? nomeDia(DIA) : txt(separador); [...$("separadores").children].forEach(b => b.setAttribute("aria-selected", b.dataset.nome === separador));
-  if (d) DETALHES[d.tipo].ver(p, d.id); else { APP.avisos.forEach(a => el("div", a, p, "aviso")); if (APP.registo.ligado && rgVelho()) rgPergunta(p); if (!APP.chaves.garmin && !APP.chaves.lyfta && !APP.lyfta.length && !G.dias.length && !APP.registo.ligado && separador !== "Força") { const s = cartao(p, txt("Falta ligar as contas"), txt("Cola a tua chave do Garmin e, se usares o Lyfta, a dele também. É só uma vez.")); el("button", txt("Ligar agora"), s, "principal").onclick = () => abrir("definicoes"); escolherLingua(p); } else PAGINAS[separador](p); }
-  estado();
+  if (d) DETALHES[d.tipo].ver(p, d.id); else { APP.avisos.forEach(a => el("div", a, p, "aviso")); if (APP.registo.ligado && rgVelho()) rgPergunta(p); if (!APP.chaves.garmin && !APP.chaves.lyfta && !APP.lyfta.length && !G.dias.length && !APP.registo.ligado && separador !== "Força") { const s = cartao(p, txt("Três passos para começar")); [[txt("Liga o Garmin"), txt("Crias uma chave na página do Garmin e colas aqui. É só uma vez.")], [txt("Liga o Lyfta, se o usares"), txt("Da mesma forma. Traz os pesos e as repetições dos teus treinos.")], [txt("Dorme com o relógio"), txt("Ao fim de 8 noites, a app diz-te de manhã se estás pronto para treinar.")]].forEach(([t, sub], k) => { const d = passo(s, k + 1); el("b", t, d); el("span", sub, d); }); el("button", txt("Ligar agora"), s, "principal").onclick = () => abrir("definicoes"); el("button", txt("Não tenho Garmin"), s, "simples").onclick = () => ir("Força"); escolherLingua(p); } else PAGINAS[separador](p); }
+  estado(); tuAgenda();
 }
 // Called by the Android side.
-function progresso(t) { ocupado = true; passo = t; estado(); }
-function terminou() { ocupado = false; carregar(); const y = scrollY; if (pilha.at(-1)?.tipo !== "definicoes") { desenhar(); scrollTo(0, y); } else estado(); }
+function progresso(t) { ocupado = true; passoAtual = t; estado(); }
+function terminou() { ocupado = false; carregar(); const y = scrollY; if (pilha.at(-1)?.tipo !== "definicoes") { desenhar(); scrollTo(0, y); if (tuSozinho()) tuAbre(); } else estado(); }
 // Keeps whatever is already typed: someone going to the browser for the second key must not lose the first.
 function redesenhar() { carregar(); const y = scrollY, escrito = [...document.querySelectorAll("#pagina input")].map(i => i.value); desenhar(); document.querySelectorAll("#pagina input").forEach((i, n) => { if (escrito[n]) i.value = escrito[n]; }); scrollTo(0, y); }
 
@@ -1233,7 +1312,7 @@ $("voltar").onclick = voltar; $("definicoes").onclick = () => abrir("definicoes"
 // Pulling down with the page at the top also updates. At the top the browser handles only the gesture the other way (see .no-topo), so this one arrives whole.
 let puxa = null; const LIMITE = 72, noTopo = () => document.documentElement.classList.toggle("no-topo", scrollY <= 0), largar = () => { puxa = null; const e = $("puxar"); e.style.cssText = ""; e.hidden = true; e.className = ""; };
 addEventListener("scroll", noTopo, { passive: true }); noTopo();
-addEventListener("pointerdown", e => { largar(); if (e.isPrimary && e.pointerType === "touch" && scrollY <= 0 && !pilha.length && !ocupado && (APP.chaves.garmin || APP.chaves.lyfta) && !e.target.closest("nav,input")) puxa = { x: e.clientX, y: e.clientY, d: 0 }; });
+addEventListener("pointerdown", e => { largar(); if (!tu && e.isPrimary && e.pointerType === "touch" && scrollY <= 0 && !pilha.length && !ocupado && (APP.chaves.garmin || APP.chaves.lyfta) && !e.target.closest("nav,input")) puxa = { x: e.clientX, y: e.clientY, d: 0 }; });
 addEventListener("pointermove", e => {
   if (!puxa || !e.isPrimary) return; const dx = Math.abs(e.clientX - puxa.x), dy = e.clientY - puxa.y; if (!puxa.d && (dx > 12 && dx > dy || dy < -8)) { puxa = null; return; } if (!puxa.d && dy < 14) return;
   puxa.d = Math.max(1, (dy - 14) * .55); const m = $("puxar"), d = Math.min(LIMITE + 20, puxa.d); m.hidden = false; m.style.transition = "none"; m.style.transform = `translateY(${d}px) rotate(${d * 3}deg)`; m.className = puxa.d >= LIMITE ? "ja" : "";
@@ -1241,7 +1320,7 @@ addEventListener("pointermove", e => {
 addEventListener("pointerup", () => { const sim = puxa?.d >= LIMITE; largar(); if (sim) atualizar(); }); addEventListener("pointercancel", largar);
 let larg = innerWidth; addEventListener("resize", () => { if (innerWidth !== larg) { larg = innerWidth; desenhar(); } });
 document.documentElement.lang = LINGUA; [["voltar", "Voltar"], ["atualizar", "Atualizar"], ["definicoes", "Definições"]].forEach(([id, n]) => $(id).setAttribute("aria-label", txt(n)));
-carregar(); rgAbre(); const deLa = window.name === "idioma"; window.name = ""; if (deLa) abrir("definicoes"); else desenhar(); if (deLa) scrollTo(0, $("idioma").parentNode.offsetTop - 76); Android.pronto();
+carregar(); rgAbre(); const deLa = window.name === "idioma"; window.name = ""; if (deLa) abrir("definicoes"); else desenhar(); if (deLa) scrollTo(0, $("idioma").parentNode.offsetTop - 76); if (tuSozinho()) tuAbre(); Android.pronto();
 </script>
 </body>
 </html>

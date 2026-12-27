@@ -11,8 +11,8 @@ android {
         applicationId 'app.treinos'
         minSdk 29
         targetSdk 34 // from 35 on, Android draws underneath the system bars
-        versionCode 10
-        versionName '1.7'
+        versionCode 11
+        versionName '1.8'
         testInstrumentationRunner 'app.treinos.NoTelemovel'
     }
     signingConfigs {

@@ -28,7 +28,7 @@ import org.json.JSONTokener;
 public class NoTelemovel extends Instrumentation {
     private final Bundle resultado = new Bundle();
     private int falhas, n;
-    private String ecra; // "nao" skips the screen; "simples" only checks that the page engine works; "conta", "janela", "ingles" and "real" are the Garmin account connection; "registo-…" are the workouts logged in the app; "lingua-…" is its language
+    private String ecra; // "nao" skips the screen; "simples" only checks that the page engine works; "conta", "janela", "ingles" and "real" are the Garmin account connection; "registo-…" are the workouts logged in the app; "lingua-…" is its language; "tutorial-…" is the guided tour
 
     @Override
     public void onCreate(Bundle args) {
@@ -57,6 +57,7 @@ public class NoTelemovel extends Instrumentation {
                 List<String> pedidos = new ArrayList<>();
                 new NoRegisto(this, getTargetContext(), rede(respostas(), pedidos), pedidos).correr(ecra.substring(8));
             } else if (ecra.startsWith("lingua-")) new NaLingua(this, getTargetContext(), rede(respostas(), new ArrayList<>())).correr(ecra.substring(7));
+            else if (ecra.startsWith("tutorial-")) new NoTutorial(this, getTargetContext(), rede(respostas(), new ArrayList<>())).correr(ecra.substring(9));
             else if (ecra.equals("conta") || ecra.equals("janela") || ecra.startsWith("ingles") || ecra.equals("real")) conta(getTargetContext());
             else testar(getTargetContext());
         } catch (Throwable erro) {
@@ -64,6 +65,12 @@ public class NoTelemovel extends Instrumentation {
             resultado.putString("erro", android.util.Log.getStackTraceString(erro));
         }
         finish(falhas == 0 ? Activity.RESULT_OK : 1, resultado);
+    }
+
+    /** Leaves the app as new, with the tutorial already seen: it would cover the pages the other tests tap. */
+    static void limpar(Context c) {
+        Dados.apagarTudo(c);
+        Dados.opcoes(c).edit().putBoolean("tutorial", true).commit();
     }
 
     private JSONObject respostas() throws Exception {
@@ -74,7 +81,7 @@ public class NoTelemovel extends Instrumentation {
 
     private void conta(Context c) throws Exception {
         JSONObject respostas = respostas();
-        Dados.apagarTudo(c);
+        limpar(c);
         Chaves.guardar(c, Chaves.GARMIN, "chave-secreta-çã");
         Chaves.guardar(c, Chaves.LYFTA, "L");
         NaConta n = new NaConta(this, c, rede(respostas, new ArrayList<>()), respostas);
@@ -88,7 +95,7 @@ public class NoTelemovel extends Instrumentation {
         return (metodo, url, autorizacao) -> {
             pedidos.add(url);
             if (url.endsWith("/token")) {
-                if (!autorizacao.equals("ApiKey chave-secreta-çã")) throw new Rede.ErroHttp(401);
+                if (!autorizacao.matches("ApiKey chave-secreta-(çã)?")) throw new Rede.ErroHttp(401); // typed on the page, the app takes out the letters no key has
                 return "acesso".getBytes(StandardCharsets.UTF_8);
             }
             if (url.contains("/files/activity/")) {
@@ -108,7 +115,7 @@ public class NoTelemovel extends Instrumentation {
 
     private void testar(Context c) throws Exception {
         JSONObject respostas = respostas();
-        Dados.apagarTudo(c);
+        limpar(c);
         ver("sem chaves não atualiza", !Dados.precisa(c, LocalDateTime.now()), true);
         Chaves.guardar(c, Chaves.GARMIN, "chave-secreta-çã");
         Chaves.guardar(c, Chaves.LYFTA, "L");
