@@ -157,8 +157,8 @@ public class ProvaMeus {
         File a = pasta(), b = pasta(), f = new File(b, Meus.TREINOS);
         Meus.guardar(a, exemplo().toString());
         Meus.guardar(a, treino("b2", T0 - 86_400_000, T0 - 86_000_000, serie("Agachamento", 100, 5, 3, JSONObject.NULL)).toString());
-        String copia = Meus.copia(a, "Stryde");
-        ver("o que a cópia leva", new JSONObject(copia).getString("app") + " " + new JSONObject(copia).getInt("formato") + " " + new JSONObject(copia).getJSONArray("treinos").length(), "Stryde 1 2");
+        String copia = Meus.copia(a, "Upryse");
+        ver("o que a cópia leva", new JSONObject(copia).getString("app") + " " + new JSONObject(copia).getInt("formato") + " " + new JSONObject(copia).getJSONArray("treinos").length(), "Upryse 1 2");
         ver("repor num telemóvel novo", Meus.repor(b, entrada(copia)), "Entraram 2 treinos.");
         ver("ida e volta", linhas(noEcra(b)), linhas(noEcra(a)));
         ver("repor outra vez", Meus.repor(b, entrada(copia)), "Estes treinos já cá estavam.");

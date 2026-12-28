@@ -189,7 +189,7 @@ public class ProvaLingua {
         ver("ilegível", Meus.guardar(p, "{") + Meus.guardar(p, null), "Could not read this workout.".repeat(2));
         ver("guardar em inglês", Meus.guardar(p, semNome.put("lingua", "en").toString()), "");
         ver("fica com o nome e a língua", Meus.ler(p).get(0).getString("titulo") + " " + Meus.ler(p).get(0).getString("lingua"), "Workout en");
-        String copia = Meus.copia(p, "Stryde");
+        String copia = Meus.copia(p, "Upryse");
         ver("repor", Meus.repor(q, entrada(copia)), "Added 1 workout.");
         ver("a língua vai na cópia", Meus.ler(q).get(0).getString("lingua"), "en");
         ver("repor outra vez", Meus.repor(q, entrada(copia)), "These workouts were already here.");

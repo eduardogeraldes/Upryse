@@ -203,10 +203,10 @@ final class NaLingua {
         Descanso.cancelar(c);
 
         String r = Registo.relatorio(c);
-        t.ver("o relatório em inglês", r.startsWith("Report: Stryde ") && !r.matches("(?s).*[ãõçáéíóúâêôà].*"), "\n" + r);
+        t.ver("o relatório em inglês", r.startsWith("Report: Upryse ") && !r.matches("(?s).*[ãõçáéíóúâêôà].*"), "\n" + r);
         Lingua.mudar(c, "pt");
         r = Registo.relatorio(c);
-        t.ver("e em português", r.startsWith("Relatório: Stryde ") && r.contains("\nAviso de manhã: ligado\n"), r.substring(0, r.indexOf("\n\n")));
+        t.ver("e em português", r.startsWith("Relatório: Upryse ") && r.contains("\nAviso de manhã: ligado\n"), r.substring(0, r.indexOf("\n\n")));
         Dados.apagarTudo(c);
     }
 

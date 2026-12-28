@@ -886,13 +886,13 @@ final class NaPulseira {
         foto("autorizacoes-recado");
         Thread.sleep(2500);
         t.getUiAutomation().setOnAccessibilityEventListener(null);
-        t.ver("diz o que fazer só quando é preciso", primeira() ? recados.isEmpty() : recados.size() == 1 && recados.get(0).contains("Stryde"), recados + " sobre " + textos());
+        t.ver("diz o que fazer só quando é preciso", primeira() ? recados.isEmpty() : recados.size() == 1 && recados.get(0).contains("Upryse"), recados + " sobre " + textos());
         foto("autorizacoes");
         if (tocar("Get started|Começar", 5)) Thread.sleep(2500);
         if (procurar("Allow all|Permitir tudo") == null) { // newer versions only let the app open the first screen of Health Connect
             t.ver("pelo ecrã principal", tocar("App permissions|Permissões das apps", 40), textos());
             Thread.sleep(2500);
-            t.ver("a app na lista", tocar("Stryde", 40), textos());
+            t.ver("a app na lista", tocar("Upryse", 40), textos());
             Thread.sleep(2500);
         }
         t.ver("permitir lá", tocar("Allow all|Permitir tudo", 40), textos());

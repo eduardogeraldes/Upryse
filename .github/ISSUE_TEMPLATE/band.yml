@@ -23,7 +23,7 @@ body:
   - type: checkboxes
     id: arrived
     attributes:
-      label: What arrived in Stryde?
+      label: What arrived in Upryse?
       options:
         - label: Sleep
         - label: Heart rate

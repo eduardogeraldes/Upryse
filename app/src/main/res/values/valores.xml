@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string translatable="false" name="nome">Stryde</string>
+    <string translatable="false" name="nome">Upryse</string>
     <string translatable="false" name="vazio">–</string>
     <string translatable="false" name="hrv">HRV</string>
     <!-- Only what Android shows by itself, such as the list of widgets, in the phone's language. All the rest is in assets/en.json. -->
-    <string name="nome_widget">Stryde: recovery</string>
+    <string name="nome_widget">Upryse: recovery</string>
     <string name="sono">Sleep</string>
     <string name="fc">Resting HR</string>
     <string name="bateria">Body Battery</string>

@@ -1,4 +1,4 @@
-# Helping with Stryde
+# Helping with Upryse
 
 Everything helps, even without writing code. This page says what is missing, where it is in the code and how to test it.
 

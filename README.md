@@ -1,4 +1,4 @@
-# Stryde
+# Upryse
 
 **Your watch data and your strength workouts, together on your Android phone.** Made for Garmin, and it also works with [other brands](#other-watches-and-bands). It tells you whether you are ready to train, what to train next and with how much weight, and it matches the heart rate from your watch to the sets you logged.
 
@@ -40,23 +40,23 @@ You need Android 10 or later and a Garmin watch connected to Garmin Connect™, 
 
 Everyone uses their own keys. The Garmin one lasts a year at most; when it runs out, the app tells you and you paste a new one.
 
-New versions install over the old one and your data stays. To have GitHub tell you when one comes out, choose **Watch › Custom › Releases** at the top of this page.
+New versions install over the old one and your data stays. That includes the versions up to 1.9.1, when the app was called Stryde. To have GitHub tell you when one comes out, choose **Watch › Custom › Releases** at the top of this page.
 
 ## Other watches and bands
 
-On Android 14 or later, Stryde can read what your band's own app leaves in **Health Connect**, the health store that comes with Android. One connection covers every brand that writes there, such as Samsung, Xiaomi, Amazfit and Fitbit.
+On Android 14 or later, Upryse can read what your band's own app leaves in **Health Connect**, the health store that comes with Android. One connection covers every brand that writes there, such as Samsung, Xiaomi, Amazfit and Fitbit.
 
 1. In your band's app, look in the settings for **Health Connect** and turn on sharing.
-2. In Stryde, choose **Another brand** on the first screen, tap **Connect** and allow what you want it to read.
+2. In Upryse, choose **Another brand** on the first screen, tap **Connect** and allow what you want it to read.
 
 ![Four screens with made-up data: choosing your watch, the two steps to connect another brand, what has arrived and Today](docs/images/brands.png)
 
 - **You get** sleep, heart rate, steps, workouts, weight, readiness and training load, as far as your band's app shares them. Each brand decides what it writes.
 - **You do not get** Body Battery, stress, fitness age or race predictions, which only Garmin gives.
 - **Huawei Health** does not write to Health Connect by itself.
-- The data arrives when your band's app syncs, which may take a while. On phones without the latest Android updates, Stryde can read it only while it is open.
+- The data arrives when your band's app syncs, which may take a while. On phones without the latest Android updates, Upryse can read it only while it is open.
 - **No steps, distance or calories?** In Android's Health Connect settings, open **Data sources and priority** and check that your band's app is on the list. Android only adds up the apps that are there.
-- Stryde uses one watch at a time. If you add a Garmin key, the other connection is turned off.
+- Upryse uses one watch at a time. If you add a Garmin key, the other connection is turned off.
 
 This part is new and has been tested only on emulators, with made-up data. Do you have one of these? Tell us [**how it went with your band**](../../issues/new?template=band.yml), even if everything worked.
 
@@ -140,7 +140,7 @@ This installs a test version next to the real one. To run the tests that need no
 
 ## Notices
 
-Stryde is an independent project, made for fun. It is not affiliated with Garmin, Lyfta or any other brand named here, and none of them endorses it. Garmin, Garmin Connect and Body Battery are trademarks of Garmin Ltd. or its subsidiaries. Health Connect is a trademark of Google LLC. Other names belong to their owners.
+Upryse is an independent project, made for fun. It is not affiliated with Garmin, Lyfta or any other brand named here, and none of them endorses it. Garmin, Garmin Connect and Body Battery are trademarks of Garmin Ltd. or its subsidiaries. Health Connect is a trademark of Google LLC. Other names belong to their owners.
 
 The personal Garmin key is for your own, non-commercial use. Follow [Garmin's rules](https://developer.garmin.com/gc-developer-program/personal/personal-faq/) when you use it.
 
