@@ -1,6 +1,7 @@
 package app.treinos;
 
 import android.app.Activity;
+import android.content.pm.PackageManager;
 import android.health.connect.HealthConnectException;
 import android.health.connect.HealthConnectManager;
 import android.health.connect.InsertRecordsResponse;
@@ -43,7 +44,7 @@ import java.util.concurrent.TimeUnit;
 
 /**
  * Plays the part of a band's app: runs as the test app, and not as the app being tested, and writes to Health Connect. Says in the phone's log, under "Pulseira", how it went.
- * am start -n app.treinos.test/app.treinos.PulseiraFalsa --es caso (escreve|apaga|corrige|repouso)
+ * am start -n app.treinos.test/app.treinos.PulseiraFalsa --es caso (pede|escreve|apaga|corrige|repouso)
  */
 public class PulseiraFalsa extends Activity {
     /** Android gives health permissions only to apps that have a screen saying what they are for. */
@@ -58,7 +59,28 @@ public class PulseiraFalsa extends Activity {
     protected void onCreate(Bundle estado) {
         super.onCreate(estado);
         String caso = String.valueOf(getIntent().getStringExtra("caso"));
+        if (caso.equals("pede")) {
+            pede();
+            return;
+        }
         new Thread(() -> correr(caso), "pulseira").start();
+    }
+
+    /** Asks the way a band's app does. Newer versions of Health Connect only add up the apps that were allowed on its own screen. */
+    private void pede() {
+        try {
+            List<String> l = new ArrayList<>();
+            for (String p : getPackageManager().getPackageInfo(getPackageName(), PackageManager.GET_PERMISSIONS).requestedPermissions) if (p.startsWith("android.permission.health.WRITE_")) l.add(p);
+            requestPermissions(l.toArray(new String[0]), 1);
+        } catch (PackageManager.NameNotFoundException erro) {
+            throw new IllegalStateException(erro);
+        }
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int pedido, String[] nomes, int[] respostas) {
+        super.onRequestPermissionsResult(pedido, nomes, respostas);
+        finishAndRemoveTask();
     }
 
     private void correr(String caso) {

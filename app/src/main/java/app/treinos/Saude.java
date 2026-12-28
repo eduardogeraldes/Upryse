@@ -4,7 +4,9 @@ import android.app.ActivityManager;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.net.Uri;
 import android.os.Build;
+import android.provider.Settings;
 import java.util.ArrayList;
 import java.util.List;
 import org.json.JSONArray;
@@ -56,9 +58,12 @@ final class Saude {
         Dados.opcoes(c).edit().remove(LIGADA).commit();
     }
 
-    /** Android's screen with what this app may read. */
-    static Intent ecra(Context c) {
-        return new Intent("android.health.connect.action.MANAGE_HEALTH_PERMISSIONS").putExtra(Intent.EXTRA_PACKAGE_NAME, c.getPackageName());
+    /** Android's screens where the person changes what this app may read, the best one first. Newer versions refuse to open the first one from an app; the second is the start of Health Connect. */
+    static Intent[] ecras(Context c) {
+        return new Intent[] {
+                new Intent("android.health.connect.action.MANAGE_HEALTH_PERMISSIONS").putExtra(Intent.EXTRA_PACKAGE_NAME, c.getPackageName()),
+                new Intent("android.health.connect.action.HEALTH_HOME_SETTINGS"),
+                new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", c.getPackageName(), null))};
     }
 
     static String[] pedirFundo() {

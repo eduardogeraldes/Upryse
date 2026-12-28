@@ -99,6 +99,7 @@ final class NaPulseira {
             else if (caso.equals("aviso")) aviso();
             else if (caso.equals("repouso")) repouso();
             else if (caso.equals("comgarmin")) comGarmin();
+            else if (caso.equals("marca")) marca();
             else if (caso.equals("permitir")) permitir();
             else if (caso.equals("alguns")) alguns();
             else if (caso.equals("recusar")) recusar();
@@ -216,18 +217,25 @@ final class NaPulseira {
         long tempo = atualizar(rede);
         t.ver("primeira leitura sem avisos", avisos().length() == 0, avisos() + " em " + tempo + " ms");
         comparar(new TreeSet<>());
-        String antes = arrumado(Dados.objeto(ficheiro()));
+        String antes = lidos();
         tempo = atualizar(rede);
-        String depois = arrumado(Dados.objeto(ficheiro()));
+        String depois = lidos();
         t.ver("ler outra vez dá o mesmo", avisos().length() == 0 && antes.equals(depois), avisos() + " em " + tempo + " ms " + diferentes(antes, depois));
         for (int d : new int[] {1, 3}) { // as if the last time had been days ago: the window moves, and what was already good stays as it was
             JSONObject dados = Dados.objeto(ficheiro());
             J.por(dados, "ate", x.hoje.minusDays(d).toString());
             Dados.escrever(ficheiro(), dados.toString());
             atualizar(rede);
-            t.ver("ler " + d + " dias depois dá o mesmo", avisos().length() == 0 && arrumado(Dados.objeto(ficheiro())).equals(depois), diferentes(depois, arrumado(Dados.objeto(ficheiro()))));
+            t.ver("ler " + d + " dias depois dá o mesmo", avisos().length() == 0 && lidos().equals(depois), diferentes(depois, lidos()));
         }
         Dados.escrever(new File(c.getExternalFilesDir(null), "pulseira.json"), Dados.paraEcra(c)); // so the computer can look at what the phone produced
+    }
+
+    /** What the app has, without the calories: the part burned at rest is worked out by Android, which gives a little more or less depending on the dates asked for. */
+    private String lidos() {
+        JSONObject dados = Dados.objeto(ficheiro());
+        for (Iterator<String> i = dados.optJSONObject("dias").keys(); i.hasNext(); ) dados.optJSONObject("dias").optJSONObject(i.next()).remove("calorias");
+        return arrumado(dados);
     }
 
     /** The same data written always in the same order. */
@@ -717,7 +725,7 @@ final class NaPulseira {
                 Thread.sleep(1500);
                 return true;
             }
-            if (++voltas % 6 == 0 && raiz() != null && ANDROID.contentEquals(raiz().getPackageName())) t.comando("input swipe 500 1300 500 700 400");
+            if (++voltas % 6 == 0 && raiz() != null && ANDROID.contentEquals(raiz().getPackageName())) t.comando("input swipe 340 1150 340 550 600");
         }
         return false;
     }
@@ -811,6 +819,16 @@ final class NaPulseira {
         for (int i = 0; i < n.getChildCount(); i++) interruptores(n.getChild(i), l);
     }
 
+    /** The band's app asks to write, and is allowed with a finger. */
+    private void marca() throws Exception {
+        c.startActivity(new Intent().setClassName("app.treinos.test", "app.treinos.PulseiraFalsa").putExtra("caso", "pede").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+        esperar(60, () -> aFrente(ANDROID));
+        Thread.sleep(2500);
+        if (tocar("Get started|Começar", 5)) Thread.sleep(2500);
+        t.ver("a marca pede para escrever", tocar("Allow all|Permitir tudo", 40) && tocar("Allow|Permitir", 40), textos());
+        t.ver("e fica com autorização", esperar(30, () -> c.getPackageManager().checkPermission("android.permission.health.WRITE_STEPS", "app.treinos.test") == PackageManager.PERMISSION_GRANTED), "");
+    }
+
     /** Installed from a file and not from the Play Store: this is the way everybody goes through. */
     private void permitir() throws Exception {
         comoNova();
@@ -857,14 +875,30 @@ final class NaPulseira {
             tocar("Don.t allow|Não permitir|Cancel|Cancelar", 40);
             esperar(30, () -> aFrente(c.getPackageName()));
         }
+        // What the app says in a small message over Android's screen, when that screen is not the one with its own permissions.
+        List<String> recados = java.util.Collections.synchronizedList(new ArrayList<>());
+        t.getUiAutomation().setOnAccessibilityEventListener(e -> {
+            if (e.getEventType() == android.view.accessibility.AccessibilityEvent.TYPE_NOTIFICATION_STATE_CHANGED && String.valueOf(e.getClassName()).contains("Toast")) recados.add(e.getPackageName() + ": " + e.getText());
+        });
         carregar("Abrir as autorizações");
         t.ver("as autorizações do Android", esperar(60, () -> aFrente(ANDROID)), textos());
+        Thread.sleep(1000);
+        foto("autorizacoes-recado");
         Thread.sleep(2500);
+        t.getUiAutomation().setOnAccessibilityEventListener(null);
+        t.ver("diz o que fazer só quando é preciso", primeira() ? recados.isEmpty() : recados.size() == 1 && recados.get(0).contains("Stryde"), recados + " sobre " + textos());
         foto("autorizacoes");
+        if (tocar("Get started|Começar", 5)) Thread.sleep(2500);
+        if (procurar("Allow all|Permitir tudo") == null) { // newer versions only let the app open the first screen of Health Connect
+            t.ver("pelo ecrã principal", tocar("App permissions|Permissões das apps", 40), textos());
+            Thread.sleep(2500);
+            t.ver("a app na lista", tocar("Stryde", 40), textos());
+            Thread.sleep(2500);
+        }
         t.ver("permitir lá", tocar("Allow all|Permitir tudo", 40), textos());
         Thread.sleep(2000);
         foto("autorizacoes-tudo");
-        for (int i = 0; i < 4 && !aFrente(c.getPackageName()); i++) {
+        for (int i = 0; i < 7 && !aFrente(c.getPackageName()); i++) {
             t.comando("input keyevent KEYCODE_BACK");
             Thread.sleep(2500);
         }

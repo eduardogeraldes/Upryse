@@ -22,6 +22,7 @@ import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.widget.Toast;
 import java.io.File;
 import java.io.IOException;
 import java.security.GeneralSecurityException;
@@ -382,11 +383,16 @@ public final class MainActivity extends Activity {
         @JavascriptInterface
         public void abrirSaude() {
             runOnUiThread(() -> {
-                try {
-                    startActivity(Saude.ecra(MainActivity.this));
-                    naSaude = true;
-                } catch (ActivityNotFoundException | SecurityException erro) {
-                    Registo.erro("sem ecrã de permissões", erro);
+                Intent[] ecras = Saude.ecras(MainActivity.this);
+                for (int i = 0; i < ecras.length; i++) {
+                    try {
+                        startActivity(ecras[i]);
+                        naSaude = true;
+                        if (i > 0) Toast.makeText(MainActivity.this, Lingua.t("Abre «Permissões das apps» e escolhe {0}.", getString(R.string.nome)), Toast.LENGTH_LONG).show();
+                        return;
+                    } catch (ActivityNotFoundException | SecurityException erro) {
+                        Registo.erro("sem ecrã de permissões", erro);
+                    }
                 }
             });
         }
