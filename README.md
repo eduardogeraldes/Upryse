@@ -1,12 +1,12 @@
 # Stryde
 
-**Your Garmin data and your strength workouts, together on your Android phone.** It tells you whether you are ready to train, what to train next and with how much weight, and it matches the heart rate from your watch to the sets you logged.
+**Your watch data and your strength workouts, together on your Android phone.** Made for Garmin, and it also works with [other brands](#other-watches-and-bands). It tells you whether you are ready to train, what to train next and with how much weight, and it matches the heart rate from your watch to the sets you logged.
 
-Workouts come from [Lyfta](https://www.lyfta.app), or you can log them in the app itself. From Garmin and Lyfta it only reads. There is no server, no account to create and no ads: your data goes to your phone and stays there.
+Workouts come from [Lyfta](https://www.lyfta.app), or you can log them in the app itself. It only reads your health data and never changes it. There is no server, no account to create and no ads: your data goes to your phone and stays there.
 
-![Four screens of the app with made-up data: Today, Next workout, Heart rate and Recovered muscles](docs/images/screens.png)
+![Four screens of the app with made-up data: Today, Analysis, Next workout and Recovered muscles](docs/images/screens.png)
 
-*Made-up data. Watch measurements come from Garmin; strength workouts come from Lyfta.*
+*Made-up data. Watch measurements in these pictures come from Garmin; strength workouts come from Lyfta.*
 
 **In English and in European Portuguese.** Choose the language on the first screen, or later in **Settings**.
 
@@ -15,6 +15,7 @@ Workouts come from [Lyfta](https://www.lyfta.app), or you can log them in the ap
 ## What it does
 
 - **Readiness, from 0 to 100**, based on sleep, HRV, recent load, resting heart rate and the previous three nights.
+- **Your week in one page**: one sentence that sums it up, how your sleep, heart, load and strength are going, and at most three things to do about it, each with the reason.
 - **Your day in detail**: the heart rate curve, with your sleep and workouts marked on it. Slide your finger along it to see the time and the value.
 - **A page for each metric**: sleep, HRV, stress, Body Battery, steps, intensity, calories, fitness age, VO2 max and weight, each with its trend and the average for the period.
 - **Strength**: sets per muscle on a body map, personal records, progress for each exercise and the heart rate of each set.
@@ -28,11 +29,11 @@ Workouts come from [Lyfta](https://www.lyfta.app), or you can log them in the ap
 
 ## Install
 
-You need Android 10 or later and a Garmin watch connected to Garmin Connect™. Lyfta is optional. Without a Garmin you still get the strength side, with Lyfta or by logging your workouts in the app: tap **I do not have a Garmin** on the first screen.
+You need Android 10 or later and a Garmin watch connected to Garmin Connect™, or Android 14 or later and a watch or band from [another brand](#other-watches-and-bands). Lyfta is optional. Without a watch you still get the strength side, with Lyfta or by logging your workouts in the app.
 
 1. On this project's [**Releases**](../../releases/latest) page, download the `.apk` file and open it on your phone.
 2. Android asks you to allow installs from the app you opened the file with. Allow only that one.
-3. Open the app, tap **Connect now** and follow the steps to paste your keys. It takes about two minutes: [how to get the keys](docs/keys.md).
+3. Open the app and choose what you wear on your wrist. With **Garmin**, follow the steps to paste your keys, which takes about two minutes: [how to get the keys](docs/keys.md). With **Another brand**, see [the two steps below](#other-watches-and-bands).
 4. When your data arrives, the app shows you around.
 
 ![Four steps of the tour with made-up data: whether you are ready, which weight to use, what to do at the gym and how the workout went](docs/images/tour.png)
@@ -40,6 +41,24 @@ You need Android 10 or later and a Garmin watch connected to Garmin Connect™. 
 Everyone uses their own keys. The Garmin one lasts a year at most; when it runs out, the app tells you and you paste a new one.
 
 New versions install over the old one and your data stays. To have GitHub tell you when one comes out, choose **Watch › Custom › Releases** at the top of this page.
+
+## Other watches and bands
+
+On Android 14 or later, Stryde can read what your band's own app leaves in **Health Connect**, the health store that comes with Android. One connection covers every brand that writes there, such as Samsung, Xiaomi, Amazfit and Fitbit.
+
+1. In your band's app, look in the settings for **Health Connect** and turn on sharing.
+2. In Stryde, choose **Another brand** on the first screen, tap **Connect** and allow what you want it to read.
+
+![Four screens with made-up data: choosing your watch, the two steps to connect another brand, what has arrived and Today](docs/images/brands.png)
+
+- **You get** sleep, heart rate, steps, workouts, weight, readiness and training load, as far as your band's app shares them. Each brand decides what it writes.
+- **You do not get** Body Battery, stress, fitness age or race predictions, which only Garmin gives.
+- **Huawei Health** does not write to Health Connect by itself.
+- The data arrives when your band's app syncs, which may take a while. On phones without the latest Android updates, Stryde can read it only while it is open.
+- **No steps, distance or calories?** In Android's Health Connect settings, open **Data sources and priority** and check that your band's app is on the list. Android only adds up the apps that are there.
+- Stryde uses one watch at a time. If you add a Garmin key, the other connection is turned off.
+
+This part is new and has been tested only on an emulator, with made-up data. If something is missing with your band, open an issue with the report from **Settings › Copy report**. It carries no health values.
 
 ## Log your workouts in the app (optional)
 
@@ -65,15 +84,17 @@ The Garmin key is the official connection, and everything is built on it. There 
 
 ## Privacy
 
-- The app talks only to Garmin and Lyfta, and only to read. There is no other server and no usage tracking. Workouts you log in the app are not sent anywhere.
+- Over the internet the app talks only to Garmin and Lyfta, and only to read. What it reads from Health Connect never leaves the phone. There is no other server and no usage tracking. Workouts you log in the app are not sent anywhere.
 - Your keys and the account token are encrypted with the Android Keystore. Your data sits in a private folder of the app. Nothing goes into backups.
 - **Settings › Delete everything in this app** deletes the keys and the data, including the workouts you logged in the app.
-- It asks Android for internet access, notifications, starting after a reboot (to update in the background), and exact alarms and vibration (for the rest countdown). It does not ask for your location, contacts or files.
+- It asks Android for internet access, notifications, starting after a reboot (to update in the background), and exact alarms and vibration (for the rest countdown). The health permissions are asked for only if you connect another brand. It does not ask for your location, contacts or files.
 
 ## How the numbers are worked out
 
-- **Readiness**: a weighted average of sleep 30%, HRV 25%, recent load 20%, resting heart rate 15% and the previous three nights 10%. It needs 8 nights with the watch. It is this app's own score, not Garmin's.
+- **Readiness**: a weighted average of sleep 30%, HRV 25%, recent load 20%, resting heart rate 15% and the previous three nights 10%. It needs 8 nights with the watch. Without a sleep score, the hours of sleep are used. It is this app's own score, not Garmin's.
 - **Fitness, fatigue and freshness**: estimated from the minutes in each heart rate zone, with 42-day and 7-day averages.
+- **Other brands**: the resting heart rate is the one the brand writes or, if it writes none, the calmest half hour of the day. Heart rate zones go from 50% to 90% of a maximum of 190, or of the highest minute seen in your workouts if it is higher.
+- **Your week**: the last 7 days against the 4 weeks before. Sleep counts as less than usual from 25 minutes down, HRV as different from 6% and resting heart rate from 2 bpm. Load is called very high above one and a half times your usual, and very low below half. The limits are this app's own rules of thumb, except the 7 hours of sleep, which come from [this consensus statement](https://pmc.ncbi.nlm.nih.gov/articles/PMC4434546/). Without enough days, an area says so and gives no advice.
 - **Sets per muscle**: the muscle is worked out from the exercise name. The rules are in `REGRAS`, in `app.html`.
 - **1RM**: the Epley formula, only up to 12 reps.
 - **Next time**: your sets are compared with that same formula, stretched to 20 reps. The weight goes up when the next one should still give you enough reps, at least 8 if you usually do 8 or more. Until then, it asks for the same reps in every set, and then for one more. After a drop it aims halfway back. After two drops, or a break of more than three weeks, it suggests less weight. With a readiness below 40 it suggests the same as last time.
@@ -105,14 +126,14 @@ This installs a test version next to the real one. To run the tests that need no
 ./gradlew testReleaseUnitTest lintRelease
 ```
 
-- [`ProvaFit`](app/src/test/java/app/treinos/ProvaFit.java) tests the reader for the watch's files, [`ProvaExtras`](app/src/test/java/app/treinos/ProvaExtras.java) tests the account sign-in against a made-up server, [`ProvaMeus`](app/src/test/java/app/treinos/ProvaMeus.java) tests the workouts logged in the app, [`ProvaContas`](app/src/test/java/app/treinos/ProvaContas.java) tests every calculation on made-up responses, and [`ProvaLingua`](app/src/test/java/app/treinos/ProvaLingua.java) checks that every sentence is in both languages.
+- [`ProvaFit`](app/src/test/java/app/treinos/ProvaFit.java) tests the reader for the watch's files, [`ProvaExtras`](app/src/test/java/app/treinos/ProvaExtras.java) tests the account sign-in against a made-up server, [`ProvaMeus`](app/src/test/java/app/treinos/ProvaMeus.java) tests the workouts logged in the app, [`ProvaContas`](app/src/test/java/app/treinos/ProvaContas.java) tests every calculation on made-up responses, [`ProvaPulseira`](app/src/test/java/app/treinos/ProvaPulseira.java) tests what comes from other brands, and [`ProvaLingua`](app/src/test/java/app/treinos/ProvaLingua.java) checks that every sentence is in both languages.
 - The tests in `app/src/androidTest` run on a phone or emulator, always with made-up data. Add `-PtestarFinal` to test the release version.
 - The internal name is `app.treinos`. Do not change it in a new version: it is how Android knows it is the same app.
 - To sign a release, put your key in `assinatura/` with an `assinatura.properties` file that has `ficheiro` (file), `nome` (alias) and `senha` (password). That folder never goes into Git.
 
 ## Notices
 
-Stryde is an independent project, made for fun. It is not affiliated with Garmin or Lyfta, and neither company endorses it. Garmin, Garmin Connect and Body Battery are trademarks of Garmin Ltd. or its subsidiaries.
+Stryde is an independent project, made for fun. It is not affiliated with Garmin, Lyfta or any other brand named here, and none of them endorses it. Garmin, Garmin Connect and Body Battery are trademarks of Garmin Ltd. or its subsidiaries. Health Connect is a trademark of Google LLC. Other names belong to their owners.
 
 The personal Garmin key is for your own, non-commercial use. Follow [Garmin's rules](https://developer.garmin.com/gc-developer-program/personal/personal-faq/) when you use it.
 

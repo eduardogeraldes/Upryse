@@ -73,10 +73,11 @@ final class Dados {
                 .format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm", Locale.ROOT)) : null;
         JSONArray avisos = avisos(estado);
         boolean quer = opcoes(c).getBoolean("aviso", false), pode = Trabalho.podeAvisar(c);
-        JSONObject resto = J.obj("avisos", avisos, "quando", quando, "nome", c.getString(R.string.nome), "versao", versao(c), "conta", Conta.estado(c),
+        JSONObject dados = objeto(new File(c.getFilesDir(), GARMIN));
+        JSONObject resto = J.obj("avisos", avisos, "quando", quando, "nome", c.getString(R.string.nome), "versao", versao(c), "conta", Conta.estado(c), "saude", Saude.estado(c, dados),
                 "aviso", quer && pode, "aviso_bloqueado", quer && !pode, "tutorial", opcoes(c).getBoolean("tutorial", false),
                 "chaves", J.obj("garmin", Chaves.existe(c, Chaves.GARMIN), "lyfta", Chaves.existe(c, Chaves.LYFTA)),
-                "garmin", Contas.resumo(objeto(new File(c.getFilesDir(), GARMIN)), LocalDate.now()));
+                "garmin", Contas.resumo(dados, LocalDate.now()));
         String r = resto.toString();
         // These are already saved in the screen's format; joining them as text avoids reading them again.
         return r.substring(0, r.length() - 1) + ",\"previsoes\":" + ler(new File(c.getFilesDir(), Conta.PREVISOES), "{}") + ",\"lyfta\":" + ler(new File(c.getFilesDir(), LYFTA), "[]")
@@ -104,23 +105,25 @@ final class Dados {
         }
     }
 
-    static boolean temChaves(Context c) {
-        return Chaves.existe(c, Chaves.GARMIN) || Chaves.existe(c, Chaves.LYFTA);
+    /** Whether there is anywhere to read from. */
+    static boolean temLigacoes(Context c) {
+        return Chaves.existe(c, Chaves.GARMIN) || Chaves.existe(c, Chaves.LYFTA) || Saude.ligada(c);
     }
 
     /** In the background, every 3 hours is enough; in the morning, every hour until the night's data arrives. */
     static boolean precisa(Context c, LocalDateTime agora) {
-        if (!temChaves(c)) return false;
+        if (!Chaves.existe(c, Chaves.GARMIN) && !Chaves.existe(c, Chaves.LYFTA) && !Saude.podeLer(c)) return false;
         long minutos = (System.currentTimeMillis() - objeto(new File(c.getFilesDir(), ESTADO)).optLong("tentou")) / 60_000;
-        boolean faltaNoite = agora.getHour() >= 5 && agora.getHour() < 13 && J.num(objeto(new File(c.getFilesDir(), GARMIN)), 2, "dias." + agora.toLocalDate() + ".sono") == null;
+        boolean faltaNoite = (Chaves.existe(c, Chaves.GARMIN) || Saude.podeLer(c)) && agora.getHour() >= 5 && agora.getHour() < 13 && J.num(objeto(new File(c.getFilesDir(), GARMIN)), 2, "dias." + agora.toLocalDate() + ".sono") == null;
         return minutos < 0 || minutos >= (faltaNoite ? 45 : 170);
     }
 
-    static void atualizar(Context c, Rede rede, Consumer<String> progresso) {
+    /** Returns true if the person left halfway through reading the band, which then has to be read again. */
+    static boolean atualizar(Context c, Rede rede, Consumer<String> progresso) {
         synchronized (UM_DE_CADA_VEZ) {
             List<JSONArray> avisos = new ArrayList<>();
-            if (!temChaves(c)) return;
-            boolean algum = false;
+            if (!temLigacoes(c)) return false;
+            boolean algum = false, aMeio = false;
             if (Chaves.existe(c, Chaves.GARMIN)) {
                 try {
                     garmin(c, rede, progresso, avisos);
@@ -128,12 +131,22 @@ final class Dados {
                 } catch (IOException | RuntimeException | GeneralSecurityException erro) {
                     avisos.add(explicar("Garmin", erro));
                 }
+            } else if (Saude.podeLer(c)) {
+                try {
+                    saude(c, progresso, avisos);
+                    algum = true;
+                } catch (Leitura.Fechada erro) {
+                    aMeio = true;
+                    Registo.nota(Lingua.t("Saúde Connect: a app fechou a meio"));
+                } catch (IOException | RuntimeException | LinkageError erro) {
+                    avisos.add(explicarSaude(erro));
+                }
             }
             if (Chaves.existe(c, Chaves.LYFTA)) {
                 try {
                     progresso.accept(Lingua.t("A ler os treinos do Lyfta…"));
                     lyfta(c, rede);
-                    algum = true;
+                    algum |= !aMeio && (!Saude.ligada(c) || Saude.podeLer(c)); // with the band still to read, the data is not from now
                 } catch (IOException | RuntimeException erro) {
                     avisos.add(explicar("Lyfta", erro));
                 }
@@ -154,6 +167,7 @@ final class Dados {
                 Registo.erro("estado não guardado", erro);
             }
             Registo.guardar(c);
+            return aMeio;
         }
     }
 
@@ -165,6 +179,13 @@ final class Dados {
         if (Rede.semLigacao(erro)) return Lingua.guardada("Sem ligação ao {0}. Estás a ver os últimos dados guardados.", nome);
         Registo.erro(nome, erro);
         return Lingua.guardada("Não consegui atualizar o {0} ({1}).", nome, erro.getClass().getSimpleName());
+    }
+
+    /** Health Connect is not the same on every phone, so a function that is missing there is one more way of failing, and not a crash. */
+    private static JSONArray explicarSaude(Throwable erro) {
+        if (erro instanceof Leitura.Fechada) return Lingua.guardada("Não consegui ler os dados da Saúde Connect. Tenta mais tarde.");
+        Registo.erro("Saúde Connect", erro);
+        return Lingua.guardada("Não consegui ler a Saúde Connect ({0}).", erro.getClass().getSimpleName());
     }
 
     private static String chave(Context c, String nome) throws IOException {
@@ -241,10 +262,73 @@ final class Dados {
     }
 
     private static synchronized void guardarCurvas(Context c, Garmin g, LocalDate dia) throws IOException {
-        File f = ficheiroCurvas(c, dia);
-        if (!f.getParentFile().isDirectory() && !f.getParentFile().mkdirs()) throw new IOException("sem espaço");
         String curvas = g.curvas(dia).toString();
-        if (Chaves.existe(c, Chaves.GARMIN)) escrever(f, curvas); // they may have deleted everything in the meantime
+        if (Chaves.existe(c, Chaves.GARMIN)) gravar(ficheiroCurvas(c, dia), curvas); // they may have deleted everything in the meantime
+    }
+
+    private static void gravar(File f, String texto) throws IOException {
+        if (!f.getParentFile().isDirectory() && !f.getParentFile().mkdirs()) throw new IOException("sem espaço");
+        escrever(f, texto);
+    }
+
+    // ---------- Other brands ----------
+
+    private static void saude(Context c, Consumer<String> progresso, List<JSONArray> avisos) throws IOException {
+        File f = new File(c.getFilesDir(), GARMIN);
+        JSONObject dados = objeto(f);
+        Leitura l = new Leitura(c);
+        String antes = "" + dados.opt("lidas") + dados.opt("tentadas");
+        try {
+            avisos.addAll(l.atualizar(dados, LocalDate.now(), progresso));
+        } finally {
+            if (Saude.ligada(c)) escrever(f, dados.toString()); // what was read before it failed is good
+        }
+        // With something new allowed, the days already opened are missing it.
+        if (!antes.equals("" + dados.opt("lidas") + dados.opt("tentadas"))) for (String n : new String[] {CURVAS, Conta.EXTRAS}) apagar(new File(c.getFilesDir(), n));
+        progresso.accept(Lingua.t("A ler a frequência cardíaca…"));
+        for (int k = 0; k < 7; k++) if (!curvasRecentes(c, LocalDate.now().minusDays(k))) curvasDaSaude(c, l, LocalDate.now().minusDays(k));
+    }
+
+    private static synchronized void curvasDaSaude(Context c, Leitura l, LocalDate dia) throws IOException {
+        String curvas = l.curvas(dia).toString();
+        if (Saude.ligada(c)) gravar(ficheiroCurvas(c, dia), curvas);
+    }
+
+    /** The curves, or the stages and steps by the hour, of a day opened on the screen. Returns null if it went well, or the explanation. */
+    static String pedirSaude(Context c, LocalDate dia, boolean fases) {
+        File f = fases ? Conta.ficheiro(c, dia) : ficheiroCurvas(c, dia);
+        if (recente(f, dia, fases ? new String[] {"fases", "passos"} : new String[] {"fc"})) return null;
+        try {
+            if (!fases) {
+                curvasDaSaude(c, new Leitura(c), dia);
+                return null;
+            }
+            String texto = new Leitura(c).fases(dia).toString();
+            synchronized (Dados.class) {
+                if (Saude.ligada(c)) gravar(f, texto);
+            }
+            return null;
+        } catch (IOException | RuntimeException | LinkageError erro) {
+            return Lingua.ler(explicarSaude(erro));
+        }
+    }
+
+    /** What came from the watch, for when it stops being that one. The workouts logged in the app stay. */
+    static void esquecerRelogio(Context c) {
+        synchronized (UM_DE_CADA_VEZ) {
+            synchronized (Dados.class) {
+                for (String n : new String[] {CURVAS, FORCA, Conta.EXTRAS}) apagar(new File(c.getFilesDir(), n));
+                for (String n : new String[] {GARMIN, SESSOES}) {
+                    File f = new File(c.getFilesDir(), n);
+                    if (f.exists() && !f.delete()) android.util.Log.w("Treinos", "não apaguei " + n);
+                }
+            }
+            try {
+                Meus.juntar(c.getFilesDir());
+            } catch (IOException | RuntimeException erro) {
+                Registo.erro("treinos da app por juntar", erro);
+            }
+        }
     }
 
     /** Fetches the curves for a day opened on the screen. Returns null if it went well, or the explanation. */

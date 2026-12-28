@@ -70,7 +70,7 @@ final class NaLingua {
         return js("LINGUA + ' ' + document.documentElement.lang + ': ' + [...document.querySelectorAll('nav button')].map(x => x.textContent).join(' ')");
     }
 
-    private static final String EM_PT = "pt pt: Hoje Recuperação Carga Atividades Força", EM_EN = "en en: Today Recovery Load Activities Strength";
+    private static final String EM_PT = "pt pt: Hoje Análise Recuperação Treinos Força", EM_EN = "en en: Today Analysis Recovery Workouts Strength";
 
     /** What a new installation chooses, from the phone's language. */
     private void nova(String certa) throws Exception {

@@ -93,7 +93,7 @@ final class NoRegisto {
         t.ver("liga", registo().getBoolean("ligado"), true);
         Rede nenhuma = (m, u, a) -> { throw new AssertionError("pediu " + u); };
         Dados.atualizar(c, nenhuma, x -> {});
-        t.ver("sem contas não pede nada à internet", !Dados.precisa(c, LocalDateTime.now()) && !Dados.temChaves(c) && !new File(c.getFilesDir(), Dados.ESTADO).exists(), true);
+        t.ver("sem contas não pede nada à internet", !Dados.precisa(c, LocalDateTime.now()) && !Dados.temLigacoes(c) && !new File(c.getFilesDir(), Dados.ESTADO).exists(), true);
 
         long antes = System.nanoTime();
         for (int i = 0; i < 50; i++) p.guardarAtual(A_MEIO.replace("3}", i + "}"));
@@ -383,8 +383,11 @@ final class NoRegisto {
         t.ver("o registo vem desligado e vazio", depois.remove("registo").toString().equals("{\"ligado\":false,\"atual\":null,\"treinos\":[]}"), antes.remove("versao") + " para " + depois.remove("versao"));
         Object registo = antes.remove("registo"); // 1.5 did not have it
         t.ver("e já era assim", registo == null || registo.toString().equals("{\"ligado\":false,\"atual\":null,\"treinos\":[]}"), registo);
-        antes.remove("tutorial");
-        t.ver("o tutorial ainda está por ver", Boolean.FALSE.equals(depois.remove("tutorial")), true); // 1.7 did not have it
+        Object visto = antes.remove("tutorial"); // 1.7 did not have it
+        t.ver("o tutorial fica como estava", (visto == null ? Boolean.FALSE : visto).equals(depois.remove("tutorial")), visto);
+        Object saude = antes.remove("saude"); // 1.8 did not have it
+        JSONObject agora = (JSONObject) depois.remove("saude");
+        t.ver("a ligação às outras marcas vem desligada", saude != null ? saude.toString().equals(String.valueOf(agora)) : agora != null && !agora.getBoolean("ligada") && (!agora.getBoolean("existe") || agora.getJSONArray("apps").length() == 0), agora);
         java.util.Set<String> campos = new java.util.TreeSet<>(), mudou = new java.util.TreeSet<>();
         for (JSONObject o : new JSONObject[] {antes, depois}) o.keys().forEachRemaining(campos::add);
         for (String x : campos) if (!String.valueOf(antes.opt(x)).equals(String.valueOf(depois.opt(x)))) mudou.add(x);

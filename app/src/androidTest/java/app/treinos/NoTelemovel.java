@@ -57,6 +57,7 @@ public class NoTelemovel extends Instrumentation {
                 List<String> pedidos = new ArrayList<>();
                 new NoRegisto(this, getTargetContext(), rede(respostas(), pedidos), pedidos).correr(ecra.substring(8));
             } else if (ecra.startsWith("lingua-")) new NaLingua(this, getTargetContext(), rede(respostas(), new ArrayList<>())).correr(ecra.substring(7));
+            else if (ecra.startsWith("pulseira-")) new NaPulseira(this, getTargetContext(), rede(respostas(), new ArrayList<>())).correr(ecra.substring(9));
             else if (ecra.startsWith("tutorial-")) new NoTutorial(this, getTargetContext(), rede(respostas(), new ArrayList<>())).correr(ecra.substring(9));
             else if (ecra.equals("conta") || ecra.equals("janela") || ecra.startsWith("ingles") || ecra.equals("real")) conta(getTargetContext());
             else testar(getTargetContext());
@@ -199,7 +200,7 @@ public class NoTelemovel extends Instrumentation {
             texto = js(web, "document.body.innerText");
         }
         ver("o ecrã mostra os dados", texto.contains("Esta semana") && texto.contains("7 h 32"), texto.length() + " caracteres");
-        for (String s : new String[] {"Recuperação", "Carga", "Atividades", "Força"}) {
+        for (String s : new String[] {"Análise", "Recuperação", "Carga", "Atividades", "Força"}) {
             String r = js(web, "ir('" + s + "'); document.querySelectorAll('#pagina svg').length + ' gráficos'");
             ver("separador " + s, r.matches("[1-9][0-9]* gráficos"), r);
         }

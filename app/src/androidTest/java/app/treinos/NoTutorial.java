@@ -126,11 +126,11 @@ final class NoTutorial {
         Dados.apagarTudo(c);
         abrir();
         String texto = js("document.getElementById('pagina').innerText").replaceAll("\\s+", " ");
-        t.ver("o primeiro ecrã diz o que fazer", texto.matches("Três passos para começar 1 Liga o Garmin .* 2 Liga o Lyfta, se o usares .* 3 Dorme com o relógio .* Ligar agora ?Não tenho Garmin Português English"), texto);
+        t.ver("o primeiro ecrã diz o que fazer", texto.matches(".*O que usas no pulso\\? ?Garmin .*Outra marca ?Samsung.*Não uso relógio ?Só os treinos de força.*Português English"), texto);
         t.ver("sem nada para mostrar o tutorial não abre", js("!!tu").equals("false") && !estaVisto(), js("APP.tutorial"));
         foto("tutorial-inicio");
-        tocar(botao("Ligar agora"));
-        t.ver("Ligar agora abre as contas", esperar("pilha.length === 1 && !!document.getElementById('garmin')"), js("document.getElementById('titulo').textContent"));
+        tocar("document.querySelector('.rg-tipo')");
+        t.ver("Garmin abre as contas", esperar("pilha.length === 1 && !!document.getElementById('garmin')"), js("document.getElementById('titulo').textContent"));
         foto("tutorial-ligar");
         js("document.getElementById('garmin').value = 'chave-secreta-çã'; document.getElementById('lyfta').value = 'L'; " + botao("Guardar e atualizar") + ".scrollIntoView({ block: 'center' }); 1");
         Thread.sleep(1500);

@@ -31,12 +31,14 @@ public final class Widget extends AppWidgetProvider {
         RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.widget);
         v.setTextViewText(R.id.nome_sono, Lingua.t("Sono"));
         v.setTextViewText(R.id.nome_fc, Lingua.t("FC repouso"));
-        v.setTextViewText(R.id.nome_bateria, Lingua.t("Bateria"));
+        // Only Garmin has Body Battery: with the other brands its place goes to the steps.
+        Double bateria = Contas.ultimo(dias, hoje, "bateria_max"), passos = bateria == null ? Contas.ultimo(dias, hoje, "passos") : null;
+        v.setTextViewText(R.id.nome_bateria, passos != null ? Lingua.t("Passos") : Lingua.t("Bateria"));
         Double sono = Contas.ultimo(dias, hoje, "sono");
         v.setTextViewText(R.id.sono, sono == null ? "–" : Contas.horas(sono));
         v.setTextViewText(R.id.hrv, inteiro(Contas.ultimo(dias, hoje, "hrv")));
         v.setTextViewText(R.id.fc, inteiro(Contas.ultimo(dias, hoje, "fc_repouso")));
-        v.setTextViewText(R.id.bateria, inteiro(Contas.ultimo(dias, hoje, "bateria_max")));
+        v.setTextViewText(R.id.bateria, inteiro(passos != null ? passos : bateria));
         List<String> maus = new ArrayList<>();
         String frase = Contas.frase(dados, hoje);
         List<JSONObject> sinais = J.lista(Contas.sinais(dias, hoje));

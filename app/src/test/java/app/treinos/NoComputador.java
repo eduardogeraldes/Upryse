@@ -29,6 +29,13 @@ public class NoComputador {
     }
 
     @Test
+    public void outrasMarcas() throws Exception {
+        ProvaPulseira.main(new String[0]);
+        assertEquals(0, ProvaPulseira.falhas);
+        assertTrue(ProvaPulseira.certos > 0);
+    }
+
+    @Test
     public void linguas() throws Exception {
         ProvaLingua.main(new String[0]);
         assertEquals(0, ProvaLingua.falhas);

@@ -10,8 +10,10 @@ import java.time.Instant;
 import java.time.LocalTime;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.TreeMap;
@@ -135,6 +137,11 @@ final class Registo {
         linha(s, Lingua.t("Garmin: chave {0}, conta {1}", simOuNao(Chaves.existe(c, Chaves.GARMIN)), conta.optBoolean("ligada") ? Lingua.t("ligada") : conta.optBoolean("recusada") ? Lingua.t("recusada") : Lingua.t("não"))
                 + (conta.isNull("pausa") ? "" : ", " + Lingua.t("em pausa até às {0}", conta.optString("pausa"))));
         linha(s, Lingua.t("Lyfta: chave {0}", simOuNao(Chaves.existe(c, Chaves.LYFTA))));
+        JSONObject saude = Saude.estado(c, garmin);
+        if (saude.optBoolean("ligada")) {
+            linha(s, Lingua.t("Saúde Connect: dados de {0}", saude.optJSONArray("apps").length() == 0 ? "?" : String.join(", ", nomes(saude.optJSONArray("apps")))));
+            linha(s, Lingua.t("Pode ler: {0}", String.join(", ", Saude.permitidas(c)).toLowerCase(Locale.ROOT)) + (Saude.pode(c, Saude.HISTORICO) ? ", +" + Lingua.t("histórico") : "") + (Saude.pode(c, Saude.FUNDO) ? ", +" + Lingua.t("com a app fechada") : ""));
+        }
         linha(s, Lingua.t("Aviso de manhã: {0}", Dados.opcoes(c).getBoolean("aviso", false) && !Trabalho.podeAvisar(c) ? Lingua.t("bloqueado pelo Android") : ligado(Dados.opcoes(c).getBoolean("aviso", false))));
         linha(s, Lingua.t("Dados de {0}, última tentativa {1}", hora(estado.optLong("quando")), hora(estado.optLong("tentou"))));
         JSONArray avisos = Dados.avisos(estado);
@@ -152,6 +159,12 @@ final class Registo {
 
     private static void linha(StringBuilder s, String texto) {
         s.append(texto).append('\n');
+    }
+
+    private static List<String> nomes(JSONArray l) {
+        List<String> saida = new ArrayList<>();
+        for (int i = 0; i < l.length(); i++) saida.add(l.optString(i));
+        return saida;
     }
 
     private static String simOuNao(boolean sim) {

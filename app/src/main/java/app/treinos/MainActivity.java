@@ -35,13 +35,14 @@ public final class MainActivity extends Activity {
     private static final String PAGINA = "file:///android_asset/app.html";
     private static final ExecutorService FILA = Executors.newSingleThreadExecutor(), CURVAS = Executors.newSingleThreadExecutor(), EXTRAS = Executors.newSingleThreadExecutor();
     private static final int ENTRAR = 2, GUARDAR = 3, REPOR = 4;
-    private static final int PEDIR_AVISO = 1, PEDIR_DESCANSO = 2;
+    private static final int PEDIR_AVISO = 1, PEDIR_DESCANSO = 2, PEDIR_SAUDE = 3, PEDIR_FUNDO = 4;
     private static long ultimaQueda;
     private static int tarefa = -1; // where the app is already open
     private WebView web;
     private boolean pronta;
     private String porDizer; // what the page was not ready to hear yet
     private volatile boolean ocupada;
+    private boolean naSaude; // went to Android's screen with what the app may read, and has not come back yet
 
     @Override
     @SuppressLint("SetJavaScriptEnabled") // loads only the page included in the app, with no internet access
@@ -110,10 +111,21 @@ public final class MainActivity extends Activity {
     }
 
     @Override
+    protected void onStop() {
+        super.onStop();
+        if (!isChangingConfigurations()) Saude.saiu(); // turning the phone is not leaving
+    }
+
+    @Override
     protected void onResume() {
         super.onResume();
         Trabalho.confirmar(this); // may be coming from the Android settings, where notifications were turned on
         Descanso.vista(this);
+        if (naSaude) {
+            naSaude = false;
+            if (Saude.existe(this) && !Saude.permitidas(this).isEmpty()) respondeuSaude();
+            else dizer("redesenhar()"); // everything may have been taken back there
+        }
         if (pronta) atualizarSeAntigo();
     }
 
@@ -144,7 +156,9 @@ public final class MainActivity extends Activity {
         js("redesenhar()"); // background work or the Android settings may have changed something
         if (ocupada) return;
         long quando = Dados.objeto(new File(getFilesDir(), Dados.ESTADO)).optLong("quando");
-        if (Dados.temChaves(this) && Math.abs(System.currentTimeMillis() - quando) > 20 * 60_000) atualizar();
+        // Health Connect is on the phone itself: asking more often costs nothing and shows what the band has just handed over.
+        boolean soSaude = Saude.ligada(this) && !Chaves.existe(this, Chaves.GARMIN);
+        if (Dados.temLigacoes(this) && Math.abs(System.currentTimeMillis() - quando) > (soSaude ? 3 : 20) * 60_000) atualizar();
     }
 
     private void progresso(String frase) {
@@ -155,10 +169,11 @@ public final class MainActivity extends Activity {
         ocupada = true;
         progresso(Lingua.t("A atualizar…"));
         FILA.execute(() -> {
-            Dados.atualizar(getApplicationContext(), Dados.rede, this::progresso);
+            boolean aMeio = Dados.atualizar(getApplicationContext(), Dados.rede, this::progresso);
             Widget.atualizar(getApplicationContext());
             ocupada = false;
             js("terminou()");
+            if (aMeio && web != null && Saude.podeLer(getApplicationContext())) runOnUiThread(this::atualizarSeAntigo); // came back before this one had stopped
         });
     }
 
@@ -230,8 +245,23 @@ public final class MainActivity extends Activity {
     public void onRequestPermissionsResult(int pedido, String[] nomes, int[] respostas) {
         super.onRequestPermissionsResult(pedido, nomes, respostas);
         if (respostas.length == 0) return; // there was already a question open: the answer that counts is the one to that
+        if (pedido == PEDIR_SAUDE) {
+            respondeuSaude();
+            return;
+        }
         Trabalho.confirmar(this);
         js("redesenhar()"); // if it was not allowed, the page explains and has a button to the settings
+    }
+
+    /** It is connected if the person allowed something, even if it was not everything. The page says what is missing. */
+    private void respondeuSaude() {
+        boolean sim = !Saude.permitidas(this).isEmpty();
+        if (sim) {
+            Saude.ligar(this);
+            Trabalho.agendar(getApplicationContext());
+        }
+        dizer("saudeRespondeu(" + sim + ")"); // Android may have closed the app behind its own screen
+        if (sim) atualizar();
     }
 
     /** Android asks only once or twice. After that it says no straight away, showing nothing, and it can be turned on only in the settings. Returns false if there was already permission. */
@@ -246,6 +276,16 @@ public final class MainActivity extends Activity {
         if (pedirNotificacoes(PEDIR_AVISO)) return;
         Trabalho.confirmar(this);
         js("redesenhar()");
+    }
+
+    /** It stops counting right away; deleting waits for an update that may be halfway through. */
+    private void largarSaude() {
+        Saude.desligar(this);
+        FILA.execute(() -> {
+            Dados.esquecerRelogio(getApplicationContext());
+            Widget.atualizar(getApplicationContext());
+            js("redesenhar()");
+        });
     }
 
     /** Pasting sometimes brings spaces and invisible characters that a key never has. */
@@ -294,7 +334,7 @@ public final class MainActivity extends Activity {
         public void pedirCurvas(String dia) {
             LocalDate d = LocalDate.parse(dia);
             CURVAS.execute(() -> {
-                String erro = Dados.curvasRecentes(getApplicationContext(), d) ? null : !Chaves.existe(getApplicationContext(), Chaves.GARMIN) ? Lingua.t("Falta ligar o Garmin.") : Dados.pedirCurvas(getApplicationContext(), Dados.rede, d);
+                String erro = Dados.curvasRecentes(getApplicationContext(), d) ? null : Saude.ligada(getApplicationContext()) ? Dados.pedirSaude(getApplicationContext(), d, false) : !Chaves.existe(getApplicationContext(), Chaves.GARMIN) ? Lingua.t("Falta ligar o Garmin.") : Dados.pedirCurvas(getApplicationContext(), Dados.rede, d);
                 js("curvasLidas('" + d + "'," + (erro == null ? "null" : JSONObject.quote(erro)) + ")");
             });
         }
@@ -309,7 +349,7 @@ public final class MainActivity extends Activity {
         public void pedirExtras(String dia) {
             LocalDate d = LocalDate.parse(dia);
             EXTRAS.execute(() -> {
-                String erro = Conta.pedir(getApplicationContext(), Dados.rede, d);
+                String erro = Saude.ligada(getApplicationContext()) ? Dados.pedirSaude(getApplicationContext(), d, true) : Conta.pedir(getApplicationContext(), Dados.rede, d);
                 js("extrasLidos('" + d + "'," + (erro == null ? "null" : JSONObject.quote(erro)) + "," + Conta.estado(getApplicationContext()) + ")");
             });
         }
@@ -325,10 +365,41 @@ public final class MainActivity extends Activity {
             Conta.sair(getApplicationContext());
         }
 
+        /** The other brands: opens Android's screen where the person chooses what the app may read. */
+        @JavascriptInterface
+        public void ligarSaude() {
+            runOnUiThread(() -> {
+                if (Saude.existe(MainActivity.this)) requestPermissions(Saude.pedir(), PEDIR_SAUDE);
+            });
+        }
+
+        @JavascriptInterface
+        public void pedirFundo() {
+            runOnUiThread(() -> requestPermissions(Saude.pedirFundo(), PEDIR_FUNDO));
+        }
+
+        /** After two refusals Android stops asking, and this is the only way left. */
+        @JavascriptInterface
+        public void abrirSaude() {
+            runOnUiThread(() -> {
+                try {
+                    startActivity(Saude.ecra(MainActivity.this));
+                    naSaude = true;
+                } catch (ActivityNotFoundException | SecurityException erro) {
+                    Registo.erro("sem ecrã de permissões", erro);
+                }
+            });
+        }
+
+        @JavascriptInterface
+        public void desligarSaude() {
+            largarSaude();
+        }
+
         @JavascriptInterface
         public void pronto() {
             runOnUiThread(() -> {
-                if (Dados.temChaves(MainActivity.this)) Trabalho.agendar(getApplicationContext());
+                if (Dados.temLigacoes(MainActivity.this)) Trabalho.agendar(getApplicationContext());
                 pronta = true;
                 atualizarSeAntigo();
                 if (porDizer != null) js(porDizer);
@@ -347,6 +418,7 @@ public final class MainActivity extends Activity {
                 if (!limpa(garmin).isEmpty()) {
                     Chaves.guardar(MainActivity.this, Chaves.GARMIN, limpa(garmin));
                     Chaves.apagar(MainActivity.this, Chaves.ACESSO);
+                    if (Saude.ligada(MainActivity.this)) largarSaude(); // one watch at a time
                 }
                 if (!limpa(lyfta).isEmpty()) Chaves.guardar(MainActivity.this, Chaves.LYFTA, limpa(lyfta));
             } catch (GeneralSecurityException erro) {

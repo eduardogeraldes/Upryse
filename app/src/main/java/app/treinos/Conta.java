@@ -34,7 +34,7 @@ final class Conta {
         return new File(c.getFilesDir(), EXTRAS);
     }
 
-    private static File ficheiro(Context c, LocalDate dia) {
+    static File ficheiro(Context c, LocalDate dia) {
         return new File(pasta(c), dia + ".json");
     }
 
