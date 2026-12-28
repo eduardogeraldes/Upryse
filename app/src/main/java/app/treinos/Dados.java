@@ -118,6 +118,13 @@ final class Dados {
         return minutos < 0 || minutos >= (faltaNoite ? 45 : 170);
     }
 
+    /** For the background. It waits for a reading that is already running before asking whether one is due, so as not to read the same thing twice. */
+    static void atualizarSePreciso(Context c, Rede rede) {
+        synchronized (UM_DE_CADA_VEZ) {
+            if (precisa(c, LocalDateTime.now())) atualizar(c, rede, t -> {});
+        }
+    }
+
     /** Returns true if the person left halfway through reading the band, which then has to be read again. */
     static boolean atualizar(Context c, Rede rede, Consumer<String> progresso) {
         synchronized (UM_DE_CADA_VEZ) {

@@ -17,9 +17,6 @@ All of these are only with other brands. Pull requests are welcome.
 
 | Problem | Where to look |
 | --- | --- |
-| **The oldest day comes in half.** Without permission for past data, Android only lets the app read from 30 days before you connected, counted to the minute. That first day then has too few steps and may have no night. Leaving it out would be better. | `atualizar` and `totais`, in [`Leitura.java`](app/src/main/java/app/treinos/Leitura.java) |
-| **Calories on a day without the band.** If you only logged your weight that day, the app shows the calories Android makes up for a body at rest. The check that drops them expects nothing else on that day. | `totais`, in [`Leitura.java`](app/src/main/java/app/treinos/Leitura.java) |
-| **The last week can be read twice** right after connecting, because the background job and the screen both start. The job checks whether a reading is due before it waits for the one already running, and not after. It only costs a few seconds. | `onStartJob`, in [`Trabalho.java`](app/src/main/java/app/treinos/Trabalho.java), and `atualizar`, in [`Dados.java`](app/src/main/java/app/treinos/Dados.java) |
 | **Nobody has measured the first reading** with a year of real data, or with a band that saves the heart rate every second. | `coracao`, in [`Leitura.java`](app/src/main/java/app/treinos/Leitura.java) |
 | **Huawei Health** does not write to Health Connect by itself. Any other way has to be read-only and must not ask for the account password. | Open an issue first |
 

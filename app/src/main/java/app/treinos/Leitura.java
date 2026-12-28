@@ -146,6 +146,9 @@ final class Leitura {
             if (guardada == null) dias.remove(vespera.toString());
             else J.por(dias, vespera.toString(), guardada);
         }
+        // Without permission for older data, Android starts 30 days before the person allowed it, and that day comes cut in half.
+        if (!seguida && !curta && !permitidas.contains(Saude.HISTORICO)) Pulseira.semMeioDia(dias, de, hoje);
+        Pulseira.semInventadas(dias);
         Pulseira.repouso(dias);
         if (!apps.isEmpty()) J.por(dados, "apps", quemDeu());
         if (falhas.length() == 0 && curta) return List.of(); // the days further back are still missing
@@ -192,7 +195,7 @@ final class Leitura {
                 });
                 // Android makes up the calories at rest, even for days without a band, and the first Android 14 sometimes makes them a thousand times too many.
                 Double calorias = J.num(valores, 0, "calorias");
-                if (calorias != null && (valores.length() == 1 || calorias > CALORIAS_MAXIMAS)) valores.remove("calorias");
+                if (calorias != null && (Pulseira.semPulseira(valores) || calorias > CALORIAS_MAXIMAS)) valores.remove("calorias");
                 if (valores.length() == 0) continue;
                 JSONObject d = Pulseira.dia(dias, g.getStartTime().toLocalDate());
                 for (Iterator<String> i = valores.keys(); i.hasNext(); ) {

@@ -39,7 +39,7 @@ public final class Trabalho extends JobService {
     public boolean onStartJob(JobParameters p) {
         fio = new Thread(() -> {
             try {
-                if (Dados.precisa(this, LocalDateTime.now())) Dados.atualizar(this, Dados.rede, t -> {});
+                Dados.atualizarSePreciso(this, Dados.rede);
                 avisar(this, LocalDateTime.now());
                 Widget.atualizar(this);
             } finally {

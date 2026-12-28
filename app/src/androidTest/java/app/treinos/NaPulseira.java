@@ -858,6 +858,18 @@ final class NaPulseira {
         if (!primeira()) t.ver("recusar os mais antigos e a app fechada", maisDuas(false), textos());
         lido("só com o sono e os passos liga");
         t.ver("ficou só isso", Saude.permitidas(c).toString().equals("[SLEEP, STEPS]"), Saude.permitidas(c));
+        maisAntigo();
+    }
+
+    /** Without permission for older data, Android starts in the middle of a day. That one must not show up. */
+    private void maisAntigo() throws Exception {
+        JSONObject dias = Dados.objeto(ficheiro()).optJSONObject("dias");
+        TreeSet<String> nomes = new TreeSet<>();
+        for (Iterator<String> i = dias.keys(); i.hasNext(); ) nomes.add(i.next());
+        int k = (int) java.time.temporal.ChronoUnit.DAYS.between(LocalDate.parse(nomes.first()), x.hoje);
+        Double app = J.num(dias.optJSONObject(nomes.first()), 0, "passos"), certo = null;
+        for (Campo campo : campos()) if (campo.nome.equals("passos")) certo = campo.valor.de(k);
+        t.ver("o dia mais antigo está inteiro", app != null && certo != null && Math.abs(app - certo) <= 1, "há " + k + " dias, " + nomes.size() + " dias, passos " + app + ", deviam ser " + certo + ", sono " + dias.optJSONObject(nomes.first()).opt("sono"));
     }
 
     private void recusar() throws Exception {

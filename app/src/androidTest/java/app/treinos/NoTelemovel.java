@@ -114,6 +114,30 @@ public class NoTelemovel extends Instrumentation {
         };
     }
 
+    /** The screen is reading and the background job starts: the job waits, sees that there is nothing left to do and asks for nothing. */
+    private void aoMesmoTempo(Context c, Rede rede) throws Exception {
+        File estado = new File(c.getFilesDir(), Dados.ESTADO);
+        java.util.concurrent.atomic.AtomicInteger ecra = new java.util.concurrent.atomic.AtomicInteger(), fundo = new java.util.concurrent.atomic.AtomicInteger();
+        Rede doFundo = (m, u, a) -> {
+            fundo.incrementAndGet();
+            return rede.pedir(m, u, a);
+        };
+        estado.delete();
+        boolean precisava = Dados.precisa(c, LocalDateTime.now());
+        Thread t = new Thread(() -> Dados.atualizar(c, (m, u, a) -> {
+            if (ecra.incrementAndGet() == 1) android.os.SystemClock.sleep(1500);
+            return rede.pedir(m, u, a);
+        }, x -> {}));
+        t.start();
+        while (ecra.get() == 0) Thread.sleep(20);
+        Dados.atualizarSePreciso(c, doFundo);
+        t.join();
+        ver("o trabalho de fundo não lê outra vez o que o ecrã acabou de ler", precisava && fundo.get() == 0, ecra.get() + " pedidos do ecrã, " + fundo.get() + " do fundo");
+        estado.delete();
+        Dados.atualizarSePreciso(c, doFundo);
+        ver("mas lê quando faz falta", fundo.get() > 0, fundo.get());
+    }
+
     private void testar(Context c) throws Exception {
         JSONObject respostas = respostas();
         limpar(c);
@@ -140,6 +164,7 @@ public class NoTelemovel extends Instrumentation {
         Dados.atualizar(c, rede, passos::add);
         ver("da segunda vez pede menos", pedidos.size() - primeira < primeira && !pedidos.subList(primeira, pedidos.size()).toString().contains("/token"), pedidos.size() - primeira);
         ver("acabou de atualizar, não precisa", !Dados.precisa(c, LocalDateTime.of(2026, 1, 1, 20, 0)), true);
+        aoMesmoTempo(c, rede);
 
         Dados.atualizar(c, (m, u, a) -> {
             if (u.contains("garmin") && !u.endsWith("/token") && expirado[0]) {

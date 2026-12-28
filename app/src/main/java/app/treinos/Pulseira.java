@@ -25,6 +25,7 @@ final class Pulseira {
     private static final long NOITE_MINIMA = 2 * HORA; // less than this is a nap
     private static final int MEIAS_POR_DIA = 12, LEITURAS = 3; // with less than this there is no telling what the resting heart rate was
     private static final long LONGE = 5 * MINUTO; // a reading says nothing about what happened further away than this
+    private static final int SEM_AUTORIZACAO = 30; // how many days back Android lets an app read without asking for older data
     static final int FC_MAXIMA = 190; // nobody told us their maximum: this one until a higher one shows up
     private static final String[] DA_NOITE = {"sono", "profundo", "leve", "rem", "acordado", "deitou", "levantou", "sono_acordou"};
 
@@ -458,6 +459,33 @@ final class Pulseira {
         JSONObject d = dias.optJSONObject(dia.toString());
         if (d == null) J.por(dias, dia.toString(), d = new JSONObject());
         return d;
+    }
+
+    /** Whether nothing in this day came from wearing the band. The weight comes from scales or is typed in. */
+    static boolean semPulseira(JSONObject dia) {
+        for (Iterator<String> i = dia.keys(); i.hasNext(); ) {
+            String campo = i.next();
+            if (!campo.equals("calorias") && !campo.equals("peso")) return false;
+        }
+        return true;
+    }
+
+    /** Android makes up the calories at rest for any day. On a day without the band they mean nothing, and older versions of the app kept them. */
+    static void semInventadas(JSONObject dias) {
+        for (Iterator<String> i = dias.keys(); i.hasNext(); ) {
+            JSONObject d = dias.optJSONObject(i.next());
+            if (d.has("calorias") && semPulseira(d)) d.remove("calorias");
+        }
+    }
+
+    /** Takes out the first day read, if that is where Android stopped the reading: 30 days back or more, and after the day asked for. */
+    static void semMeioDia(JSONObject dias, LocalDate pedido, LocalDate hoje) {
+        String primeiro = null;
+        for (Iterator<String> i = dias.keys(); i.hasNext(); ) {
+            String d = i.next();
+            if (d.compareTo(pedido.toString()) >= 0 && (primeiro == null || d.compareTo(primeiro) < 0)) primeiro = d;
+        }
+        if (primeiro != null && primeiro.compareTo(pedido.toString()) > 0 && primeiro.compareTo(hoje.minusDays(SEM_AUTORIZACAO).toString()) <= 0) dias.remove(primeiro);
     }
 
     /** Stores the value; if there is none, leaves what was there. */

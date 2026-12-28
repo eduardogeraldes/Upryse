@@ -339,6 +339,41 @@ public class ProvaPulseira {
         ver("sem dias", linhas(nada), "{}");
     }
 
+    // ---------- What Android makes up or cuts ----------
+
+    private static void inventadas() throws JSONException {
+        JSONObject dias = J.obj("2026-03-01", J.obj("calorias", 1700.0, "peso", 74.0), "2026-03-02", J.obj("calorias", 1700.0), "2026-03-03", J.obj("calorias", 2400.0, "passos", 8000.0),
+                "2026-03-04", J.obj("calorias", 2300.0, "peso", 74.0, "sono", 7.5), "2026-03-05", J.obj("peso", 73.0), "2026-03-06", J.obj("calorias", 2100.0, "fc_min", 50.0));
+        Pulseira.semInventadas(dias);
+        ver("só contam as calorias dos dias com pulseira", linhas(dias), "{\"2026-03-01\":{\"peso\":74},\"2026-03-02\":{},\"2026-03-03\":{\"calorias\":2400,\"passos\":8000},"
+                + "\"2026-03-04\":{\"calorias\":2300,\"peso\":74,\"sono\":7.5},\"2026-03-05\":{\"peso\":73},\"2026-03-06\":{\"calorias\":2100,\"fc_min\":50}}");
+        ver("um dia só com o peso e as calorias", Pulseira.semPulseira(J.obj("peso", 74.0, "calorias", 1700.0)), true);
+        ver("um dia com passos", Pulseira.semPulseira(J.obj("peso", 74.0, "calorias", 1700.0, "passos", 10.0)), false);
+    }
+
+    /** The days left after reading from "pedido" to 2026-03-31, when the ones in "lidos" have data. */
+    private static String restam(String pedido, String... lidos) throws JSONException {
+        JSONObject dias = new JSONObject();
+        for (String d : lidos) J.por(dias, d, J.obj("passos", 900.0));
+        Pulseira.semMeioDia(dias, LocalDate.parse(pedido), LocalDate.parse("2026-03-31"));
+        return new java.util.TreeSet<>(chaves(dias)).toString();
+    }
+
+    private static List<String> chaves(JSONObject o) {
+        List<String> l = new ArrayList<>();
+        o.keys().forEachRemaining(l::add);
+        return l;
+    }
+
+    private static void meioDia() throws JSONException {
+        ver("o dia em que o Android começa sai", restam("2026-02-14", "2026-03-01", "2026-03-02", "2026-03-31"), "[2026-03-02, 2026-03-31]");
+        ver("também se a leitura for uns dias depois", restam("2026-02-14", "2026-02-24", "2026-02-25", "2026-03-31"), "[2026-02-25, 2026-03-31]");
+        ver("quem tem a pulseira há menos tempo não perde nada", restam("2026-02-14", "2026-03-02", "2026-03-03"), "[2026-03-02, 2026-03-03]");
+        ver("se o Android deu tudo o que se pediu, fica tudo", restam("2026-02-14", "2026-02-14", "2026-02-15"), "[2026-02-14, 2026-02-15]");
+        ver("os dias de antes do que se pediu não contam", restam("2026-02-14", "2025-12-01", "2026-03-01", "2026-03-02"), "[2025-12-01, 2026-03-02]");
+        ver("sem dias não faz nada", restam("2026-02-14"), "[]");
+    }
+
     // ---------- Curves ----------
 
     static List<double[]> cada(String de, int segundos, int quantas, double... valores) {
@@ -929,6 +964,8 @@ public class ProvaPulseira {
         medias();
         coracao();
         repouso();
+        inventadas();
+        meioDia();
         curvas();
         repetidos();
         atividades();
