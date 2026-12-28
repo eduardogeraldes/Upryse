@@ -1,0 +1,43 @@
+name: How it went with my band
+description: For watches and bands that are not Garmin. Tell us also when everything works.
+body:
+  - type: input
+    id: band
+    attributes:
+      label: Which watch or band do you have?
+      placeholder: Xiaomi Smart Band 9
+    validations:
+      required: true
+  - type: input
+    id: app
+    attributes:
+      label: Which app do you use with it?
+      placeholder: Mi Fitness
+  - type: input
+    id: phone
+    attributes:
+      label: Phone and Android version
+      placeholder: Galaxy S23, Android 15
+    validations:
+      required: true
+  - type: checkboxes
+    id: arrived
+    attributes:
+      label: What arrived in Stryde?
+      options:
+        - label: Sleep
+        - label: Heart rate
+        - label: Steps
+        - label: Workouts
+        - label: Weight
+  - type: textarea
+    id: odd
+    attributes:
+      label: Is anything missing or different from your band's app?
+      description: Say it in words. You do not need to share your values.
+  - type: textarea
+    id: report
+    attributes:
+      label: Report from the app
+      description: In the app, Settings › Copy report. It has no keys, names or values of yours.
+      render: text

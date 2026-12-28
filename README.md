@@ -58,7 +58,7 @@ On Android 14 or later, Stryde can read what your band's own app leaves in **Hea
 - **No steps, distance or calories?** In Android's Health Connect settings, open **Data sources and priority** and check that your band's app is on the list. Android only adds up the apps that are there.
 - Stryde uses one watch at a time. If you add a Garmin key, the other connection is turned off.
 
-This part is new and has been tested only on an emulator, with made-up data. If something is missing with your band, open an issue with the report from **Settings › Copy report**. It carries no health values.
+This part is new and has been tested only on emulators, with made-up data. Do you have one of these? Tell us [**how it went with your band**](../../issues/new?template=band.yml), even if everything worked.
 
 ## Log your workouts in the app (optional)
 
@@ -107,6 +107,13 @@ Anything your watch does not measure is left out. The app was made with a Foreru
 ## Something not working?
 
 **Settings › Copy report** copies what the app asked for and the answers it got, without your keys, names or values. Open an issue and paste it there. **Never paste your keys.**
+
+## Help wanted
+
+The app was made around one Garmin watch, so other brands are where help counts the most:
+
+- **Have a Samsung, Xiaomi, Amazfit, Fitbit or another band?** Try it and tell us [how it went](../../issues/new?template=band.yml). No code needed.
+- **Write code?** [CONTRIBUTING.md](CONTRIBUTING.md) has the known problems, where each one is and how to test with a fake band. Pull requests are welcome, and GitHub runs the tests on each one.
 
 ## For developers
 
