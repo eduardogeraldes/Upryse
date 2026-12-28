@@ -388,6 +388,8 @@ final class NoRegisto {
         Object saude = antes.remove("saude"); // 1.8 did not have it
         JSONObject agora = (JSONObject) depois.remove("saude");
         t.ver("a ligação às outras marcas vem desligada", saude != null ? saude.toString().equals(String.valueOf(agora)) : agora != null && !agora.getBoolean("ligada") && (!agora.getBoolean("existe") || agora.getJSONArray("apps").length() == 0), agora);
+        Object nome = antes.remove("nome"), novo = depois.remove("nome"); // Stryde until 1.9.1
+        t.ver("o nome é o desta versão", novo.equals(c.getApplicationInfo().loadLabel(c.getPackageManager()).toString()), nome + " para " + novo);
         java.util.Set<String> campos = new java.util.TreeSet<>(), mudou = new java.util.TreeSet<>();
         for (JSONObject o : new JSONObject[] {antes, depois}) o.keys().forEachRemaining(campos::add);
         for (String x : campos) if (!String.valueOf(antes.opt(x)).equals(String.valueOf(depois.opt(x)))) mudou.add(x);
